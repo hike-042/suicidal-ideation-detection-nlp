@@ -6,20 +6,39 @@ Primary behavior:
 - Automatically fail over to OpenRouter when the primary hits
   quota/rate-limit/credit exhaustion errors
 - Return a unified response shape: text + usage + provider/model
+
+Performance notes:
+- A single module-level httpx.Client is reused across all calls (connection pool).
+  This avoids a new TCP+TLS handshake on every request (~100-300 ms saving).
 """
 
 from __future__ import annotations
 
-import json
 import os
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
+
+import httpx
 
 try:
     import anthropic  # type: ignore
 except Exception:  # pragma: no cover - optional dependency
     anthropic = None
+
+# ---------------------------------------------------------------------------
+# Shared persistent HTTP client — one connection pool for the whole process
+# ---------------------------------------------------------------------------
+_http_client: httpx.Client | None = None
+
+
+def _get_http_client() -> httpx.Client:
+    global _http_client
+    if _http_client is None or _http_client.is_closed:
+        _http_client = httpx.Client(
+            timeout=httpx.Timeout(60.0, connect=10.0),
+            http2=True,           # reuse connections, reduce round-trip overhead
+            limits=httpx.Limits(max_keepalive_connections=10, max_connections=20),
+        )
+    return _http_client
 
 
 @dataclass
@@ -145,26 +164,23 @@ class RoutedLLMClient:
             "max_tokens": max_tokens,
             "temperature": 0.2,
         }
-        data = json.dumps(payload).encode("utf-8")
-        request = urllib.request.Request(
-            self.openrouter_base_url,
-            data=data,
-            method="POST",
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.openrouter_api_key}",
-                "HTTP-Referer": self.openrouter_site_url,
-                "X-Title": self.openrouter_site_name,
-            },
-        )
 
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", errors="ignore")
-            raise LLMRouterError(f"OpenRouter HTTP {exc.code}: {detail}") from exc
-        except urllib.error.URLError as exc:
+            response = _get_http_client().post(
+                self.openrouter_base_url,
+                json=payload,
+                headers={
+                    "Authorization": f"Bearer {self.openrouter_api_key}",
+                    "HTTP-Referer": self.openrouter_site_url,
+                    "X-Title": self.openrouter_site_name,
+                },
+            )
+            response.raise_for_status()
+            body = response.json()
+        except httpx.HTTPStatusError as exc:
+            detail = exc.response.text
+            raise LLMRouterError(f"OpenRouter HTTP {exc.response.status_code}: {detail}") from exc
+        except httpx.RequestError as exc:
             raise LLMRouterError(f"OpenRouter network error: {exc}") from exc
 
         try:

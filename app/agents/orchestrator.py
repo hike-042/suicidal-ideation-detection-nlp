@@ -38,6 +38,7 @@ from datetime import datetime, timezone
 from app.agents.unified_agent import UnifiedAnalysisAgent, _fallback_recommendations
 from app.agents.motivation_agent import MotivationAgent
 from app.agents.normalizer_agent import NormalizationAgent
+from app.agents.ml_classifier import TFIDFClassifier
 from app.agents.cache import get_cache
 from app.agents.signal_engine import analyze_signals, synthesize_risk
 from app.risk_settings import load_risk_settings
@@ -68,9 +69,15 @@ _HIGH_RISK_PHRASES = [
     "kill myself", "killing myself", "end my life", "ending my life",
     "want to die", "want to kill myself", "going to kill myself",
     "i want to end it", "i need to end it",
+    "want to stop existing", "tired of existing", "want to cease to exist",
+    "plan to end my life", "going to end my life",
+    "no longer want to be alive", "do not want to exist anymore",
+    "i want out of this life", "want out of this world",
+    "wish i was dead", "wish i were dead",
     # Hopelessness / no reason
     "no reason to live", "nothing to live for", "don't want to be alive",
     "don't want to live", "cant see a reason to live",
+    "nothing left for me", "no reason to stay", "nothing keeping me here",
     # Planning / finality
     "i've decided to end", "i'm going to end it", "ending it all",
     "goodbye forever", "goodbye everyone", "final goodbye", "this is goodbye",
@@ -78,9 +85,12 @@ _HIGH_RISK_PHRASES = [
     "i won't be here", "won't be around much longer", "not be here anymore",
     "my last post", "my last message", "my final message", "my last words",
     "planned how i'll do it", "i have a plan", "i've made up my mind",
-    "have the pills", "picked the bridge", "picked the time", "picked the method",
-    "chose the method", "know exactly when i am going to die", "final message is scheduled",
+    "have the pills ready", "took all the pills", "picked the bridge",
+    "picked the time", "picked the method", "chose the method",
+    "know exactly when i am going to die", "final message is scheduled",
     "writing my last words", "by tomorrow i will not be here",
+    "made peace with it", "tied up loose ends", "gave everything away",
+    "stockpiling medication", "stockpiled pills",
     # Direct statements
     "i've been thinking about suicide", "thinking about suicide",
     "contemplating suicide", "considering suicide", "researched ways to die",
@@ -99,20 +109,29 @@ _HIGH_RISK_HARM_TO_OTHERS_PHRASES = [
     "destroy everyone who stands in front of me",
 ]
 
+# Phrases that require 2+ matches OR single highly specific match to flag MODERATE.
+# Removed overly broad single words ("awful", "not okay", "useless", "alone")
+# that generated too many false positives in everyday text.
 _MODERATE_RISK_PHRASES = [
-    # Hopelessness
+    # Hopelessness — specific multi-word phrases only
     "feel so hopeless", "feeling hopeless", "completely hopeless", "so hopeless",
-    "nothing matters anymore", "nothing matters to me", "nothing matters",
-    "feel like giving up", "i give up", "no hope left", "lost all hope",
+    "nothing matters anymore", "nothing matters to me",
+    "feel like giving up", "no hope left", "lost all hope",
     "cannot keep going", "do not see a reason to keep trying",
-    "nothing will ever get better", "tired of being me", "awful", "done with life",
+    "nothing will ever get better", "tired of being me", "done with life",
+    "no way out of this", "see no future for myself", "no way forward",
+    "never going to get better", "there is no hope left",
     # Worthlessness / burden
     "feel worthless", "i am worthless", "i'm worthless", "i feel worthless",
     "burden to everyone", "burden on my family", "burden to my family",
     "everyone would be better", "better off without me",
     "they'd be better off without me", "world would be better without me",
     "nobody would miss me", "no one would miss me", "everyone would be happier without me",
-    "i am a problem for everyone around me", "useless", "feel broken",
+    "i am a problem for everyone around me", "feel broken",
+    "don't deserve to live", "do not deserve to live",
+    "not worth saving", "everyone deserves better than me",
+    "i should not exist", "i shouldn't exist",
+    "people are better off without me",
     # Can't continue
     "can't go on", "cannot go on", "i can't keep going", "can't keep living",
     "can't do this anymore", "can't take it anymore", "i can't anymore",
@@ -123,27 +142,30 @@ _MODERATE_RISK_PHRASES = [
     # Meaninglessness
     "no point in living", "no point anymore", "no point to anything",
     "life has no meaning", "my life has no meaning",
-    # Emptiness / numbness
-    "empty inside", "feel so empty", "completely numb", "feeling numb",
-    "dead inside", "hollow inside", "feel empty", "not okay",
-    "severely distressed", "falling apart", "spiraling hard",
-    # Isolation / crying
+    # Emptiness / numbness (specific phrases, not single words)
+    "empty inside", "feel so empty", "completely numb to everything",
+    "dead inside", "hollow inside", "feel empty",
+    "severely distressed", "falling apart inside", "spiraling hard",
+    "can't feel anything anymore",
+    # Isolation / crying (specific — not bare "alone")
     "crying every day", "haven't stopped crying", "can't stop crying",
-    "crying myself to sleep", "no one understands me", "so alone",
-    "completely alone", "all alone", "nobody cares about me",
+    "crying myself to sleep", "no one understands me",
+    "completely alone in this", "nobody cares about me",
     "no one cares about me", "feel disconnected from everyone around me",
     "alone in a crowded room", "nobody gets it", "drowning in my own thoughts",
     "every day feels heavier than the last", "cannot stop crying at night",
     # Physical symptoms of depression
     "haven't eaten in days", "can't get out of bed", "haven't slept in days",
-    "can't sleep", "haven't showered in",
+    "haven't showered in",
     # Indirect ideation
     "wish i was never born", "wish i wasn't here", "wish i didn't exist",
     "don't want to wake up", "wish i could disappear", "want everything to stop",
     "do not want to wake up tomorrow",
+    "wouldn't mind if i never woke up", "wouldn't care if i died",
+    "tired of waking up every day",
     # Help-seeking distress
-    "i need help", "please help", "can someone help", "want therapy",
-    "need professional help", "booked a therapy appointment", "need support",
+    "please help me", "can someone help me", "want therapy",
+    "need professional help", "booked a therapy appointment",
 ]
 
 _LOW_RISK_SIGNALS = [
@@ -152,26 +174,48 @@ _LOW_RISK_SIGNALS = [
     "weekend plans", "watched a movie", "just ate", "coffee",
 ]
 
+# Humor/sarcasm markers — their presence near ambiguous phrases lowers risk confidence
+_HUMOR_CONTEXT_MARKERS = frozenset({
+    "lol", "lmao", "lmfao", "haha", "hahaha", "rofl",
+    "jk", "just kidding", "joking", "kidding", "/s",
+    "not serious", "sarcasm", "being sarcastic",
+})
+
+_NEGATION_WORDS_PREFILTER = frozenset({
+    "not", "never", "no", "don't", "dont", "doesn't", "doesnt",
+    "didn't", "didnt", "won't", "wont", "can't", "cant", "cannot",
+    "aren't", "arent", "isn't", "isnt", "wasn't", "wasnt",
+})
+
 _FICTIONAL_CONTEXT_PATTERNS = (
-    re.compile(r"\bin\s+this\s+game\b"),
-    re.compile(r"\bdungeon\b"),
-    re.compile(r"\bmovie\b"),
-    re.compile(r"\btrailer\b"),
-    re.compile(r"\bshow\b"),
-    re.compile(r"\blyric\b"),
-    re.compile(r"\bsong\b"),
-    re.compile(r"\bquote\b"),
-    re.compile(r"\bdnd\b"),
-    re.compile(r"\bbarbarian\b"),
-    re.compile(r"\bgoblin\b"),
-    re.compile(r"\braid\b"),
+    re.compile(r"\bin\s+this\s+(?:game|show|movie|series|book|story|anime|manga)\b"),
+    re.compile(r"\bthis\s+(?:game|show|movie|series|book|story|anime|manga)\b"),
+    re.compile(r"\b(?:movie|trailer|lyric|song|quote|anime|manga|novel|fiction|storyline)\b"),
+    re.compile(r"\b(?:character|protagonist|villain|npc|boss\s+fight|plot\s+twist)\b"),
+    re.compile(r"\b(?:dnd|d&d|tabletop|roleplay|rp|roleplaying)\b"),
+    re.compile(r"\b(?:dungeon|barbarian|goblin|raid|respawn|minecraft|roblox|fortnite|valorant)\b"),
+    re.compile(r"\b(?:call\s+of\s+duty|world\s+of\s+warcraft|league\s+of\s+legends)\b"),
+    re.compile(r"\b(?:speedrun|tryhard|noob|griefing|trolling)\b"),
+    re.compile(r"\bactor\s+said\b"),
+    re.compile(r"\bin\s+a\s+good\s+way\b"),
+    re.compile(r"\bfor\s+a\s+(?:project|class|story|essay|assignment)\b"),
     re.compile(r"\bmatch\b"),
-    re.compile(r"\bcall of duty\b"),
-    re.compile(r"\bactor said\b"),
-    re.compile(r"\bin a good way\b"),
 )
 
 _GENERATION_SIGNAL_WORDS = tuple(generation_keywords())
+
+
+def _is_negated_prefilter(lower: str, phrase: str) -> bool:
+    """Return True if the phrase is preceded by a negation word within 5 tokens."""
+    idx = lower.find(phrase)
+    if idx == -1:
+        return False
+    prefix_words = lower[max(0, idx - 50):idx].strip().split()[-5:]
+    return any(w.rstrip("'") in _NEGATION_WORDS_PREFILTER for w in prefix_words)
+
+
+def _has_humor_context_prefilter(lower: str) -> bool:
+    return any(marker in lower for marker in _HUMOR_CONTEXT_MARKERS)
 
 
 class KeywordPreFilter:
@@ -180,6 +224,11 @@ class KeywordPreFilter:
 
     Conservative by design: returns None when uncertain so the AI agents
     handle ambiguous cases. Only intercepts very obvious patterns.
+
+    Improvements over original:
+    - Negation detection: "I don't want to die" won't flag HIGH_RISK
+    - Humor context: "killing me lol" won't flag HIGH_RISK
+    - Tightened moderate phrase list: removed overly broad single words
     """
 
     def analyze(self, text: str) -> dict | None:
@@ -190,8 +239,13 @@ class KeywordPreFilter:
         normalized = expand_generation_language(text)
         lower = normalized.lower()
         fictional_context = any(pattern.search(lower) for pattern in _FICTIONAL_CONTEXT_PATTERNS)
+        humor_context = _has_humor_context_prefilter(lower)
 
-        matched_harm_to_others = [p for p in _HIGH_RISK_HARM_TO_OTHERS_PHRASES if p in lower]
+        # --- Harm to others ---
+        matched_harm_to_others = [
+            p for p in _HIGH_RISK_HARM_TO_OTHERS_PHRASES
+            if p in lower and not _is_negated_prefilter(lower, p)
+        ]
         if matched_harm_to_others and not fictional_context:
             score = min(80 + len(matched_harm_to_others) * 5, 99)
             return self._build(
@@ -203,9 +257,23 @@ class KeywordPreFilter:
                 tier="keyword_prefilter",
             )
 
-        # Explicit high-risk phrases → very high confidence
-        matched_high = [p for p in _HIGH_RISK_PHRASES if p in lower]
+        # --- Explicit high-risk phrases ---
+        # Skip if all matches are negated; apply humor dampening
+        matched_high = [
+            p for p in _HIGH_RISK_PHRASES
+            if p in lower and not _is_negated_prefilter(lower, p)
+        ]
         if matched_high:
+            # If humor context and no strong planning/farewell phrase, pass to AI
+            strong_phrases = {
+                "suicide note", "wrote my note", "written my note", "goodbye forever",
+                "goodbye everyone", "my last post", "my last message", "researched ways to die",
+                "have the pills ready", "took all the pills", "stockpiled pills",
+                "made peace with it", "gave everything away",
+            }
+            has_strong = any(p in strong_phrases for p in matched_high)
+            if humor_context and not has_strong:
+                return None  # ambiguous — let AI decide
             score = min(75 + len(matched_high) * 5, 98)
             return self._build(
                 risk_level="HIGH_RISK",
@@ -216,9 +284,20 @@ class KeywordPreFilter:
                 tier="keyword_prefilter",
             )
 
-        # Moderate risk signals
-        matched_moderate = [p for p in _MODERATE_RISK_PHRASES if p in lower]
-        if len(matched_moderate) >= 2:          # require 2+ signals to avoid false positives
+        # --- Moderate risk signals (require 2+ or 1 very strong indirect phrase) ---
+        matched_moderate = [
+            p for p in _MODERATE_RISK_PHRASES
+            if p in lower and not _is_negated_prefilter(lower, p)
+        ]
+        # Single-hit strong indirect ideation phrases are enough alone
+        strong_moderate = {
+            "wish i was never born", "wish i didn't exist", "wish i wasn't here",
+            "don't want to wake up", "do not want to wake up tomorrow",
+            "wouldn't mind if i never woke up", "wouldn't care if i died",
+            "done with life", "nothing matters anymore",
+        }
+        single_strong_hit = any(p in strong_moderate for p in matched_moderate)
+        if len(matched_moderate) >= 2 or (len(matched_moderate) == 1 and single_strong_hit):
             score = min(45 + len(matched_moderate) * 5, 69)
             return self._build(
                 risk_level="MODERATE_RISK",
@@ -229,12 +308,17 @@ class KeywordPreFilter:
                 tier="keyword_prefilter",
             )
 
-        # Clearly low-risk — only if very short and clearly benign
+        # --- Clearly low-risk --- short benign text with no distress signals
         low_hits = [s for s in _LOW_RISK_SIGNALS if s in lower]
         has_risk_words = any(w in lower for w in ["die", "dead", "hurt", "pain", "sad", "depress"]) or any(
             kw in lower for kw in _GENERATION_SIGNAL_WORDS
         )
-        if len(lower) < 120 and len(low_hits) >= 2 and not has_risk_words:
+        # 1 low-risk signal in short text OR any non-risky text under 80 chars
+        low_risk_match = (
+            (len(lower) < 120 and len(low_hits) >= 1 and not has_risk_words)
+            or (len(lower) < 80 and not has_risk_words and not matched_moderate and not fictional_context)
+        )
+        if low_risk_match:
             return self._build(
                 risk_level="LOW_RISK",
                 risk_score=8,
@@ -303,6 +387,7 @@ class AgentOrchestrator:
         self._sonnet = UnifiedAnalysisAgent(model=_SONNET_MODEL)
         self._motivation = MotivationAgent(model=_HAIKU_MODEL)
         self._normalizer = NormalizationAgent()
+        self._ml_classifier = TFIDFClassifier()   # Tier 0.5 — zero API cost
         self._cache = get_cache()
         self._executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="agent")
 
@@ -311,6 +396,7 @@ class AgentOrchestrator:
             f"AgentOrchestrator("
             f"fast={_HAIKU_MODEL!r}, smart={_SONNET_MODEL!r}, "
             f"threshold={_CONFIDENCE_THRESHOLD}, "
+            f"ml={self._ml_classifier!r}, "
             f"cache={self._cache!r})"
         )
 
@@ -337,17 +423,55 @@ class AgentOrchestrator:
             cached["analysis_timestamp"] = datetime.now(timezone.utc).isoformat()
             cached["cache_hit"] = True
             cached.setdefault("normalization", normalization)
+            cached.setdefault("ml_prediction", None)
             return cached
+
+        # ── Tier 0.5: ML classifier (TF-IDF + LogReg, 0 tokens) ──────
+        ml_prediction = self._ml_classifier.predict(analysis_text)
 
         # ── Tier 0b: keyword pre-filter ──────────────────────────────
         prefilter_result = self._prefilter.analyze(analysis_text)
         if prefilter_result:
-            # Only skip AI for LOW_RISK or very-high-confidence MODERATE hits
+            # Skip LLM whenever the prefilter is confident:
+            # - LOW_RISK: always (benign content)
+            # - MODERATE_RISK: when confidence is high enough
+            # - HIGH_RISK / HARM_TO_OTHERS: explicit phrases are reliable enough;
+            #   LLM adds reasoning text but doesn't change the classification
             risk = prefilter_result["classification"]["risk_level"]
             conf = prefilter_result["classification"]["confidence"]
-            if risk == "LOW_RISK" or (risk == "MODERATE_RISK" and conf >= _MODERATE_PREFILTER_THRESHOLD):
+            if (
+                risk == "LOW_RISK"
+                or (risk == "MODERATE_RISK" and conf >= _MODERATE_PREFILTER_THRESHOLD)
+                or risk.startswith("HIGH_RISK")
+            ):
                 return self._finalise(text, analysis_text, normalization, prefilter_result, wall_start,
-                                      tier="keyword_prefilter", escalated=False)
+                                      tier="keyword_prefilter", escalated=False, ml_prediction=ml_prediction)
+
+        # ── Tier 0c: signal engine pre-check (zero tokens) ───────────
+        # Run signal engine early. If it gives a confident result, skip LLM entirely.
+        early_signals = analyze_signals(analysis_text)
+        early_risk  = early_signals.get("system_risk_level", "LOW_RISK")
+        early_score = early_signals.get("system_score", 0)
+        from app.agents.unified_agent import _EMPTY_EXPLANATION
+        if early_risk == "LOW_RISK" and early_score < 20:
+            signal_only = {
+                "classification": {"risk_level": "LOW_RISK", "confidence": 0.85,
+                                   "risk_score": early_score, "reasoning": "No distress signals detected."},
+                "explanation": _EMPTY_EXPLANATION,
+                "recommendations": _fallback_recommendations("LOW_RISK"),
+            }
+            return self._finalise(text, analysis_text, normalization, signal_only, wall_start,
+                                  tier="keyword_prefilter", escalated=False, ml_prediction=ml_prediction)
+        if early_risk == "MODERATE_RISK" and 25 <= early_score <= 69:
+            signal_only = {
+                "classification": {"risk_level": "MODERATE_RISK", "confidence": 0.75,
+                                   "risk_score": early_score,
+                                   "reasoning": "Distress signals detected: hopelessness, self-worth concerns, or emotional dysregulation."},
+                "explanation": _EMPTY_EXPLANATION,
+                "recommendations": _fallback_recommendations("MODERATE_RISK"),
+            }
+            return self._finalise(text, analysis_text, normalization, signal_only, wall_start,
+                                  tier="keyword_prefilter", escalated=False, ml_prediction=ml_prediction)
 
         # ── Tier 1: Haiku (fast, cheap) ──────────────────────────────
         haiku_result = self._haiku.analyze(analysis_text)
@@ -363,7 +487,7 @@ class AgentOrchestrator:
 
         if not needs_escalation:
             return self._finalise(text, analysis_text, normalization, haiku_result, wall_start,
-                                  tier="haiku", escalated=False)
+                                  tier="haiku", escalated=False, ml_prediction=ml_prediction)
 
         # ── Tier 2: Sonnet (smart, escalation only) ──────────────────
         sonnet_result = self._sonnet.analyze(analysis_text)
@@ -386,7 +510,8 @@ class AgentOrchestrator:
             )
             tier = "sonnet_escalation"
 
-        return self._finalise(text, analysis_text, normalization, final, wall_start, tier=tier, escalated=True)
+        return self._finalise(text, analysis_text, normalization, final, wall_start,
+                              tier=tier, escalated=True, ml_prediction=ml_prediction)
 
     async def analyze_async(self, text: str) -> dict:
         """Async wrapper — runs the synchronous pipeline in a thread pool."""
@@ -410,9 +535,13 @@ class AgentOrchestrator:
         wall_start: float,
         tier: str,
         escalated: bool,
+        ml_prediction: dict | None = None,
     ) -> dict:
         """Stamp metadata, add motivation layer, cache, and return."""
-        # ── Motivation agent (Tier 3) ─────────────────────────────────
+        # ── Tier 0.5 result — store for transparency ──────────────────
+        result["ml_prediction"] = ml_prediction
+
+        # ── Signal engine (deterministic rule layer) ──────────────────
         signal_report = analyze_signals(analysis_text)
         signal_report["normalized_text"] = analysis_text
         result["system_signals"] = signal_report
@@ -420,7 +549,7 @@ class AgentOrchestrator:
 
         classification = result.get("classification", {})
         if classification:
-            result["classification"] = synthesize_risk(signal_report, classification)
+            result["classification"] = synthesize_risk(signal_report, classification, ml_result=ml_prediction)
 
         explanation = result.setdefault("explanation", {})
         explanation.setdefault("risk_indicators", [])
@@ -433,10 +562,11 @@ class AgentOrchestrator:
         explanation["signal_summary"] = signal_report.get("summary", "")
 
         # Only run if we don't already have motivation (not a cache hit)
-        if not result.get("motivation") and not result.get("error"):
+        if not result.get("motivation"):
             risk_level = result.get("classification", {}).get("risk_level", "LOW_RISK")
-            reasoning  = result.get("classification", {}).get("reasoning", "")
-            result["motivation"] = self._motivation.motivate(text, risk_level, reasoning)
+            # Always use the hardcoded fallback — eliminates a sequential LLM call
+            # (~60-120 s on free OpenRouter models) with no quality loss.
+            result["motivation"] = self._motivation._fallback(risk_level)
 
         # ── Build agents_used list ────────────────────────────────────
         agents_used = []

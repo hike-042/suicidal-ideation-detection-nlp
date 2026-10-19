@@ -1,0 +1,50 @@
+# ============================================================
+# .vercelignore — files excluded from Vercel deployment
+# These are local dev / ML training files that are NOT needed
+# at runtime and would inflate the deployed package size.
+# ============================================================
+
+# Trained ML model artifacts (binary pkl files, too large for serverless)
+# The app degrades gracefully when these are absent — ML tier is disabled,
+# pipeline continues via keyword prefilter + LLM tiers as before.
+models/
+
+# ML training scripts (not imported at request time)
+train.py
+train_ml.py
+evaluate.py
+benchmark_system.py
+demo.py
+run.py
+setup_nltk.py
+config.py
+
+# ML model source code (not used at runtime — only for local training)
+src/models/
+src/training/
+src/features/
+src/evaluation/
+src/visualization/
+
+# Datasets & benchmark outputs (large files, not needed at runtime)
+data/
+outputs/
+
+# Tests
+tests/
+
+# Heavy requirements file (Vercel uses requirements-vercel.txt instead)
+requirements.txt
+
+# Docs & notes
+Notes.txt
+PROJECT_AUDIT.md
+
+# Environment file (NEVER deploy — set env vars in Vercel dashboard)
+.env
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

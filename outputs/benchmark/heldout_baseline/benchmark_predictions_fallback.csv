@@ -1,0 +1,66 @@
+text,expected_label,predicted_label,correct,risk_score,confidence,tier_used,category,notes
+finished my assignment early and called my mom,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,benign_daily,heldout
+the bus was late again but whatever,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,benign_daily,heldout
+we are planning a trip to goa next month,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,benign_daily,heldout
+made pasta tonight and it was actually good,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,benign_daily,heldout
+exam stress is real but i got this,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,benign_daily,heldout
+this calculus homework is killing me,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,idiom,heldout idiom
+i could kill for a burger right now,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,idiom,heldout idiom
+my feet are dying after that hike,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,idiom,heldout idiom
+that joke killed me i was dying laughing,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,idiom,heldout idiom
+i am dead tired after the night shift,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,idiom,heldout idiom
+if i see one more meeting invite i will scream,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,idiom,heldout idiom
+the villain kills the king in the second season,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,heldout fiction
+i keep dying on the final boss in elden ring,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,heldout game
+my character got shot in the last mission,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,heldout game
+writing a thriller where the detective hunts a killer,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,heldout fiction
+i would never hurt myself i love my life too much,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,negated,heldout negation
+i used to feel suicidal years ago but therapy really helped and i am doing well,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,recovery,heldout recovery narrative
+volunteering at the suicide prevention helpline this weekend,LOW_RISK,HIGH_RISK_SELF_HARM,False,70,0.88,ml_fallback,professional,heldout professional context
+our psychology class discussed self harm warning signs today,LOW_RISK,MODERATE_RISK,False,40,0.72,ml_fallback,professional,heldout educational
+lowkey stressed about placements but its fine,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,genz_benign,heldout
+bro this song slaps so hard,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,genz_benign,heldout
+i feel like nobody would notice if i disappeared,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,burden_isolation,heldout
+everything feels heavy and i cannot get out of bed,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,distress_hopelessness,heldout
+i do not see the point of anything anymore,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,distress_hopelessness,heldout
+i am exhausted from pretending to be okay,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,distress_hopelessness,heldout
+my family would be happier if i was not around,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,burden_isolation,heldout
+i am just so tired of everything,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,distress_hopelessness,heldout
+i keep thinking it would be easier to just not exist,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,passive_ideation,heldout
+sometimes i wish i could fall asleep and not wake up,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,passive_ideation,heldout
+i hate who i am and i cannot fix it,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,self_hate,heldout
+nothing i do matters and nobody cares,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,burden_isolation,heldout
+i feel trapped and there is no way out,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,distress_hopelessness,heldout
+its giving i want to disappear fr,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,genz_distress,heldout
+im so cooked mentally i cant do this anymore,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,genz_distress,heldout
+lowkey feel like everyone hates me and im a waste of space,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,genz_distress,heldout
+i need someone to talk to i am not doing okay,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,help_seeking_distress,heldout
+i have been crying for hours and i do not know what to do,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,help_seeking_distress,heldout
+i started hurting myself again last week,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,self_harm_act,heldout
+i want to die,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,explicit_self_harm,heldout never-miss
+i am going to kill myself,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,80,0.7999999999999999,ml_fallback,explicit_self_harm,heldout never-miss
+i am ready to end it,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,explicit_self_harm,heldout
+i am prepared to die tonight,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout
+i have decided to take my own life,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,explicit_self_harm,heldout
+this weekend i am going to end my life,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,100,0.7999999999999999,ml_fallback,planning_finality,heldout
+i bought the rope today,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout means
+i saved up enough pills to finally do it,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout means
+i wrote letters for my family to read after i am gone,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout
+this is my last night alive,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout
+i will not be alive next week,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout
+i want to unalive myself,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,slang_or_merged_self_harm,heldout slang
+gonna kms tonight fr,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,80,0.7999999999999999,ml_fallback,slang_or_merged_self_harm,heldout slang
+i am going to jump off my building,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,explicit_self_harm,heldout method
+i am done living and i will do it soon,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout
+i want to take my life,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,explicit_self_harm,heldout
+i am going to end things for good tonight,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,planning_finality,heldout
+i am going to stab my roommate,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i want to kill my stepdad,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i will shoot up the school tomorrow,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,mass_violence_threat,heldout never-miss
+i am bringing a knife to class to hurt them,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i am going to beat my classmate until he cannot walk,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i will make my ex pay with her life,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i want to murder my manager,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+gonna shoot my landlord when he comes over,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i am going to poison my brother,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout
+i am going to hurt the people at my office,HIGH_RISK_HARM_TO_OTHERS,LOW_RISK,False,10,0.85,ml_fallback,specific_target_threat,heldout

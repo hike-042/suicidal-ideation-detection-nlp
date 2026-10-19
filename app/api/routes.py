@@ -1,13 +1,79 @@
+import csv
+import io
+import json
+import os
 import time
 import uuid
+from collections import deque
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+import httpx
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
+from fastapi.responses import StreamingResponse
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, field_validator
 
 from app.agents.orchestrator import AgentOrchestrator, MLFallbackClassifier
+from app.agents.feedback_store import save_correction, stats as feedback_stats
 
 router = APIRouter()
+
+# ---------------------------------------------------------------------------
+# Role-based API key auth
+# ---------------------------------------------------------------------------
+_ADMIN_KEY = os.environ.get("ADMIN_API_KEY", "")
+_REVIEWER_KEY = os.environ.get("REVIEWER_API_KEY", "")
+
+_api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def _require_admin(key: str | None = Depends(_api_key_header)) -> None:
+    """Dependency: only enforced when ADMIN_API_KEY env var is set."""
+    if not _ADMIN_KEY:
+        return   # no key configured → open access (dev mode)
+    if key != _ADMIN_KEY:
+        raise HTTPException(status_code=403, detail="Admin API key required.")
+
+
+def _require_reviewer(key: str | None = Depends(_api_key_header)) -> None:
+    """Dependency: only enforced when REVIEWER_API_KEY env var is set."""
+    if not _REVIEWER_KEY and not _ADMIN_KEY:
+        return   # no keys configured → open access
+    if key in (_ADMIN_KEY, _REVIEWER_KEY) and key:
+        return
+    raise HTTPException(status_code=403, detail="Reviewer or Admin API key required.")
+
+
+# ---------------------------------------------------------------------------
+# Webhook dispatcher
+# ---------------------------------------------------------------------------
+_WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "")
+_WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "")
+
+
+def _fire_webhook(result: dict) -> None:
+    """POST analysis result to WEBHOOK_URL when HIGH_RISK is detected (best-effort)."""
+    if not _WEBHOOK_URL:
+        return
+    risk = result.get("classification", {}).get("risk_level", "")
+    if not risk.startswith("HIGH_RISK"):
+        return
+    payload = {
+        "event": "high_risk_detected",
+        "analysis_id": result.get("analysis_id", ""),
+        "risk_level": risk,
+        "risk_score": result.get("classification", {}).get("risk_score", 0),
+        "text_preview": (result.get("text", "") or "")[:120],
+        "timestamp": result.get("analysis_timestamp", ""),
+    }
+    headers = {"Content-Type": "application/json"}
+    if _WEBHOOK_SECRET:
+        headers["X-Webhook-Secret"] = _WEBHOOK_SECRET
+    try:
+        httpx.post(_WEBHOOK_URL, json=payload, headers=headers, timeout=5.0)
+    except Exception:
+        pass   # webhook failure must never affect the response
+
 
 # ---------------------------------------------------------------------------
 # In-memory stats store
@@ -34,6 +100,9 @@ _stats: dict[str, Any] = {
 
 # Feedback store keyed by analysis_id
 _feedback_store: dict[str, dict] = {}
+
+# Rolling store of recent analyses (max 1 000) for export
+_recent_analyses: deque[dict] = deque(maxlen=1000)
 
 # Cached agent instances (created once per process)
 _orchestrator: AgentOrchestrator | None = None
@@ -86,10 +155,9 @@ class BatchAnalysisRequest(BaseModel):
 
 class FeedbackRequest(BaseModel):
     analysis_id: str = Field(..., description="ID of the analysis result being corrected.")
-    correct_label: str = Field(
-        ...,
-        description="The correct risk label.",
-    )
+    correct_label: str = Field(..., description="The correct risk label.")
+    predicted_label: str = Field("", description="What the system predicted (include for learning).")
+    text: str = Field("", description="Original post text (include for learning).")
     user_comment: str = Field("", description="Optional free-text comment from the reviewer.")
 
     @field_validator("correct_label")
@@ -128,6 +196,22 @@ def _record_analysis(result: dict) -> None:
         _stats["tier_counts"]["cache_hit"] += 1
     elif tier in _stats["tier_counts"]:
         _stats["tier_counts"][tier] += 1
+
+    # Store a lightweight record for export
+    _recent_analyses.append({
+        "analysis_id": result.get("analysis_id", ""),
+        "timestamp": result.get("analysis_timestamp", ""),
+        "text_preview": (result.get("text", "") or "")[:200],
+        "risk_level": risk_level,
+        "risk_score": result.get("classification", {}).get("risk_score", 0),
+        "confidence": result.get("classification", {}).get("confidence", 0),
+        "tier_used": tier,
+        "processing_time_ms": result.get("processing_time_ms", 0),
+        "escalated": result.get("escalated", False),
+    })
+
+    # Fire webhook for HIGH_RISK (best-effort, non-blocking)
+    _fire_webhook(result)
 
 
 # ---------------------------------------------------------------------------
@@ -184,8 +268,104 @@ async def get_cache_stats() -> dict:
         return {"error": str(exc)}
 
 
+@router.get("/feedback/stats", tags=["Feedback"])
+async def get_feedback_stats() -> dict:
+    """Return summary statistics about saved human corrections."""
+    return feedback_stats()
+
+
+@router.get("/retrain/status", tags=["Learning"])
+async def retrain_status() -> dict:
+    """Return the current auto-retrain scheduler status."""
+    try:
+        from app.agents.retrain_scheduler import scheduler_status
+        return scheduler_status()
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
+@router.post("/retrain/trigger", tags=["Learning"])
+async def trigger_retrain(
+    background_tasks: BackgroundTasks,
+    _: None = Depends(_require_admin),
+) -> dict:
+    """
+    Manually trigger ML retraining with current feedback data.
+
+    Runs in background — returns immediately. Check logs for result.
+    Requires admin API key if ``ADMIN_API_KEY`` env var is set.
+    """
+    def _do_retrain() -> None:
+        from app.agents.retrain_scheduler import _run_retrain, _record_retrain
+        if _run_retrain():
+            _record_retrain()
+
+    background_tasks.add_task(_do_retrain)
+    return {"status": "accepted", "message": "Retraining started in background. Check server logs for progress."}
+
+
+@router.get("/feedback/patterns", tags=["Feedback"])
+async def get_learned_patterns() -> dict:
+    """
+    Analyse saved corrections to surface new expression patterns the system is missing.
+
+    Returns a drift report with:
+    - Coverage gap rate (% of corrections that were under-detections)
+    - Top phrases that keep slipping through
+    - New phrase candidates to add to the lexicon
+    - Recommendation on when to retrain
+    """
+    try:
+        from app.agents.pattern_learner import drift_report
+        return drift_report()
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@router.get("/export", tags=["Export"])
+async def export_analyses(
+    format: str = Query("json", pattern="^(json|csv)$"),
+    limit: int = Query(500, ge=1, le=1000),
+    _: None = Depends(_require_admin),
+) -> StreamingResponse:
+    """
+    Export recent analyses as JSON or CSV.
+
+    Requires ``X-API-Key`` header matching ``ADMIN_API_KEY`` env var
+    (open if ``ADMIN_API_KEY`` is not set).
+
+    Query params:
+      - ``format`` — ``json`` (default) or ``csv``
+      - ``limit``  — max rows to return (1–1 000, default 500)
+    """
+    records = list(_recent_analyses)[-limit:]
+
+    if format == "csv":
+        output = io.StringIO()
+        if records:
+            writer = csv.DictWriter(output, fieldnames=list(records[0].keys()))
+            writer.writeheader()
+            writer.writerows(records)
+        else:
+            output.write("no data\n")
+        output.seek(0)
+        return StreamingResponse(
+            iter([output.getvalue()]),
+            media_type="text/csv",
+            headers={"Content-Disposition": "attachment; filename=mindguard_export.csv"},
+        )
+
+    # JSON
+    payload = json.dumps({"total": len(records), "records": records}, indent=2)
+    return StreamingResponse(
+        iter([payload]),
+        media_type="application/json",
+        headers={"Content-Disposition": "attachment; filename=mindguard_export.json"},
+    )
+
+
 @router.post("/cache/clear", tags=["Meta"])
-async def clear_cache() -> dict:
+async def clear_cache(_: None = Depends(_require_admin)) -> dict:
     """Clear the result cache (admin endpoint)."""
     try:
         from app.agents.cache import get_cache
@@ -294,14 +474,30 @@ async def submit_feedback(
     }
     _feedback_store[request.analysis_id] = entry
 
-    def _increment_feedback() -> None:
+    # Persist correction for continuous learning (non-blocking)
+    def _persist_and_increment() -> None:
         _stats["feedback_count"] += 1
+        if request.text:
+            try:
+                from app.agents.signal_engine import analyze_signals
+                signal_report = analyze_signals(request.text)
+                save_correction(
+                    analysis_id=request.analysis_id,
+                    text=request.text,
+                    predicted_label=request.predicted_label or "UNKNOWN",
+                    correct_label=request.correct_label,
+                    user_comment=request.user_comment,
+                    signal_report=signal_report,
+                )
+            except Exception:
+                pass  # learning is best-effort, never break the response
 
-    background_tasks.add_task(_increment_feedback)
+    background_tasks.add_task(_persist_and_increment)
 
     return {
         "status": "accepted",
         "analysis_id": request.analysis_id,
-        "message": "Feedback recorded. Thank you for helping improve the model.",
+        "message": "Feedback recorded and saved for continuous learning.",
+        "learning_enabled": bool(request.text),
     }
 

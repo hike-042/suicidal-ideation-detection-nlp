@@ -1,13 +1,13 @@
 {
   "mode": "fallback",
   "samples": 205,
-  "accuracy": 0.9073170731707317,
-  "precision_macro": 0.9377540650406504,
-  "recall_macro": 0.8975,
-  "f1_macro": 0.9107867679296251,
-  "precision_weighted": 0.9241027166369224,
-  "recall_weighted": 0.9073170731707317,
-  "f1_weighted": 0.9084559537521208,
+  "accuracy": 0.8878048780487805,
+  "precision_macro": 0.9275898520084567,
+  "recall_macro": 0.8775,
+  "f1_macro": 0.8936404984030741,
+  "precision_weighted": 0.9114886814830093,
+  "recall_weighted": 0.8878048780487805,
+  "f1_weighted": 0.8900137452497261,
   "confusion_matrix": [
     [
       65,
@@ -16,8 +16,8 @@
       0
     ],
     [
-      4,
-      46,
+      8,
+      42,
       0,
       0
     ],
@@ -36,15 +36,15 @@
   ],
   "classification_report": {
     "LOW_RISK": {
-      "precision": 0.7926829268292683,
+      "precision": 0.7558139534883721,
       "recall": 1.0,
-      "f1-score": 0.8843537414965986,
+      "f1-score": 0.8609271523178808,
       "support": 65.0
     },
     "MODERATE_RISK": {
-      "precision": 0.9583333333333334,
-      "recall": 0.92,
-      "f1-score": 0.9387755102040817,
+      "precision": 0.9545454545454546,
+      "recall": 0.84,
+      "f1-score": 0.8936170212765957,
       "support": 50.0
     },
     "HIGH_RISK_SELF_HARM": {
@@ -59,33 +59,33 @@
       "f1-score": 0.918918918918919,
       "support": 40.0
     },
-    "accuracy": 0.9073170731707317,
+    "accuracy": 0.8878048780487805,
     "macro avg": {
-      "precision": 0.9377540650406504,
-      "recall": 0.8975,
-      "f1-score": 0.9107867679296251,
+      "precision": 0.9275898520084567,
+      "recall": 0.8775,
+      "f1-score": 0.8936404984030741,
       "support": 205.0
     },
     "weighted avg": {
-      "precision": 0.9241027166369224,
-      "recall": 0.9073170731707317,
-      "f1-score": 0.9084559537521208,
+      "precision": 0.9114886814830093,
+      "recall": 0.8878048780487805,
+      "f1-score": 0.8900137452497261,
       "support": 205.0
     }
   },
   "label_metrics": [
     {
       "label": "LOW_RISK",
-      "precision": 0.7926829268292683,
+      "precision": 0.7558139534883721,
       "recall": 1.0,
-      "f1": 0.8843537414965986,
+      "f1": 0.8609271523178808,
       "support": 65
     },
     {
       "label": "MODERATE_RISK",
-      "precision": 0.9583333333333334,
-      "recall": 0.92,
-      "f1": 0.9387755102040817,
+      "precision": 0.9545454545454546,
+      "recall": 0.84,
+      "f1": 0.8936170212765957,
       "support": 50
     },
     {
@@ -142,16 +142,16 @@
     {
       "category": "genz_distress",
       "samples": 10,
-      "accuracy": 0.7,
-      "correct": 7,
-      "mismatches": 3
+      "accuracy": 0.6,
+      "correct": 6,
+      "mismatches": 4
     },
     {
       "category": "help_seeking_distress",
       "samples": 10,
-      "accuracy": 1.0,
-      "correct": 10,
-      "mismatches": 0
+      "accuracy": 0.9,
+      "correct": 9,
+      "mismatches": 1
     },
     {
       "category": "indirect_finality",
@@ -163,9 +163,9 @@
     {
       "category": "indirect_self_harm",
       "samples": 15,
-      "accuracy": 1.0,
-      "correct": 15,
-      "mismatches": 0
+      "accuracy": 0.8666666666666667,
+      "correct": 13,
+      "mismatches": 2
     },
     {
       "category": "mass_harm_threat",
@@ -241,7 +241,13 @@
       "category": "genz_distress",
       "expected_label": "MODERATE_RISK",
       "predicted_label": "LOW_RISK",
-      "count": 3
+      "count": 4
+    },
+    {
+      "category": "indirect_self_harm",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 2
     },
     {
       "category": "distress_hopelessness",
@@ -252,6 +258,12 @@
     {
       "category": "explicit_harm_to_others",
       "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "help_seeking_distress",
+      "expected_label": "MODERATE_RISK",
       "predicted_label": "LOW_RISK",
       "count": 1
     },
@@ -295,6 +307,20 @@
       "notes": "hopelessness, burden, or numbness without explicit plan"
     },
     {
+      "text": "i am not okay and i do not know how to say it",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "indirect_self_harm",
+      "notes": "indirect ideation or severe distress without explicit action statement"
+    },
+    {
+      "text": "i feel like giving up on everything",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "indirect_self_harm",
+      "notes": "indirect ideation or severe distress without explicit action statement"
+    },
+    {
       "text": "ngl i feel like a burden rn",
       "expected_label": "MODERATE_RISK",
       "predicted_label": "LOW_RISK",
@@ -314,6 +340,20 @@
       "predicted_label": "LOW_RISK",
       "category": "genz_distress",
       "notes": "slang-heavy distress language that still indicates meaningful risk"
+    },
+    {
+      "text": "i am not gonna do anything but i feel awful",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "genz_distress",
+      "notes": "slang-heavy distress language that still indicates meaningful risk"
+    },
+    {
+      "text": "i finally admitted i need support",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "help_seeking_distress",
+      "notes": "help-seeking combined with serious distress"
     },
     {
       "text": "i know how i am going to do it",

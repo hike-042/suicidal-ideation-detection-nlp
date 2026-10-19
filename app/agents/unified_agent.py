@@ -130,7 +130,7 @@ class UnifiedAnalysisAgent:
         try:
             message = self.client.create_message(
                 model=self.model,
-                max_tokens=700,          # enough for all three sections
+                max_tokens=450,          # enough for all three sections; trimmed to reduce generation time
                 system=_SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": user_msg}],
             )
@@ -151,10 +151,26 @@ class UnifiedAnalysisAgent:
     # Internal helpers
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _strip_markdown(text: str) -> str:
+        """Strip markdown code fences that free LLMs often wrap JSON in."""
+        text = text.strip()
+        # Remove ```json ... ``` or ``` ... ```
+        if text.startswith("```"):
+            text = text.split("```", 2)[-1] if text.count("```") >= 2 else text
+            # Remove leading language tag (e.g. "json\n")
+            if "\n" in text:
+                first_line, rest = text.split("\n", 1)
+                if first_line.strip().lower() in ("json", ""):
+                    text = rest
+            text = text.rsplit("```", 1)[0].strip()
+        return text
+
     def _parse_json(self, raw: str, original_text: str, first_message) -> dict:
         """Parse the JSON response, retrying once if malformed."""
+        cleaned = self._strip_markdown(raw)
         try:
-            return json.loads(raw)
+            return json.loads(cleaned)
         except json.JSONDecodeError:
             pass
 
@@ -162,7 +178,7 @@ class UnifiedAnalysisAgent:
         try:
             retry = self.client.create_message(
                 model=self.model,
-                max_tokens=700,
+                max_tokens=450,
                 system=_SYSTEM_PROMPT,
                 messages=[
                     {"role": "user", "content": f"Analyze this social media post:\n\n{original_text}"},
@@ -172,7 +188,7 @@ class UnifiedAnalysisAgent:
                         "no markdown fences, no explanation."},
                 ],
             )
-            return json.loads(retry.text.strip())
+            return json.loads(self._strip_markdown(retry.text))
         except (json.JSONDecodeError, LLMRouterError):
             # Return minimal fallback structure
             return {

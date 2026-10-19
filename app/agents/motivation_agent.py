@@ -22,6 +22,33 @@ import json
 import time
 from app.agents.llm_router import RoutedLLMClient
 
+
+def _fix_mojibake(text: str) -> str:
+    """Fix common UTF-8 mojibake produced by free LLMs trained on badly-encoded data."""
+    replacements = [
+        ("\u00e2\u20ac\u201d", "\u2014"),   # â€" → —
+        ("\u00e2\u20ac\u2122", "\u2019"),   # â€™ → '
+        ("\u00e2\u20ac\u02dc", "\u2018"),   # â€˜ → '
+        ("\u00e2\u20ac\u0153", "\u201c"),   # â€œ → "
+        ("\u00e2\u20ac\u009d", "\u201d"),   # â€  → "
+        ("\u00e2\u20ac\u00a6", "\u2026"),   # â€¦ → …
+        ("\u00e2\u20ac\u201c", "\u2013"),   # â€" → –
+    ]
+    for bad, good in replacements:
+        text = text.replace(bad, good)
+    return text
+
+
+def _fix_dict_encoding(obj):
+    """Recursively fix mojibake strings in a parsed JSON structure."""
+    if isinstance(obj, str):
+        return _fix_mojibake(obj)
+    if isinstance(obj, list):
+        return [_fix_dict_encoding(item) for item in obj]
+    if isinstance(obj, dict):
+        return {k: _fix_dict_encoding(v) for k, v in obj.items()}
+    return obj
+
 # ---------------------------------------------------------------------------
 # System prompt
 # ---------------------------------------------------------------------------
@@ -115,8 +142,21 @@ class MotivationAgent:
             )
             raw = message.text.strip()
 
+            # Strip markdown fences free LLMs often wrap JSON in
+            def _strip_md(t: str) -> str:
+                t = t.strip()
+                if t.startswith("```"):
+                    t = t.split("```", 2)[-1] if t.count("```") >= 2 else t
+                    if "\n" in t:
+                        first, rest = t.split("\n", 1)
+                        if first.strip().lower() in ("json", ""):
+                            t = rest
+                    t = t.rsplit("```", 1)[0].strip()
+                return t
+
+            cleaned = _strip_md(raw)
             try:
-                result = json.loads(raw)
+                result = json.loads(cleaned)
             except json.JSONDecodeError:
                 # Single retry asking for clean JSON
                 retry = self.client.create_message(
@@ -132,6 +172,17 @@ class MotivationAgent:
                     ],
                 )
                 result = json.loads(retry.text.strip())
+
+            # Fix encoding corruption from free LLMs
+            result = _fix_dict_encoding(result)
+
+            # Normalise fields that the LLM sometimes returns as a single string
+            if isinstance(result.get("daily_wellness_tips"), str):
+                result["daily_wellness_tips"] = [result["daily_wellness_tips"]]
+            if isinstance(result.get("affirmations"), str):
+                result["affirmations"] = [result["affirmations"]]
+            if isinstance(result.get("coping_strategies"), str):
+                result["coping_strategies"] = []
 
             result["model"] = message.model
             result["provider"] = message.provider
