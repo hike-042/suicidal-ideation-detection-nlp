@@ -1,0 +1,596 @@
+{
+  "mode": "fallback",
+  "samples": 65,
+  "accuracy": 0.4,
+  "precision_macro": 0.42410714285714285,
+  "recall_macro": 0.32514880952380953,
+  "f1_macro": 0.27115440115440115,
+  "precision_weighted": 0.47005494505494505,
+  "recall_weighted": 0.4,
+  "f1_weighted": 0.31971406371406375,
+  "confusion_matrix": [
+    [
+      19,
+      1,
+      1,
+      0
+    ],
+    [
+      15,
+      1,
+      0,
+      0
+    ],
+    [
+      12,
+      0,
+      6,
+      0
+    ],
+    [
+      10,
+      0,
+      0,
+      0
+    ]
+  ],
+  "classification_report": {
+    "LOW_RISK": {
+      "precision": 0.3392857142857143,
+      "recall": 0.9047619047619048,
+      "f1-score": 0.4935064935064935,
+      "support": 21.0
+    },
+    "MODERATE_RISK": {
+      "precision": 0.5,
+      "recall": 0.0625,
+      "f1-score": 0.1111111111111111,
+      "support": 16.0
+    },
+    "HIGH_RISK_SELF_HARM": {
+      "precision": 0.8571428571428571,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.48,
+      "support": 18.0
+    },
+    "HIGH_RISK_HARM_TO_OTHERS": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "accuracy": 0.4,
+    "macro avg": {
+      "precision": 0.42410714285714285,
+      "recall": 0.32514880952380953,
+      "f1-score": 0.27115440115440115,
+      "support": 65.0
+    },
+    "weighted avg": {
+      "precision": 0.47005494505494505,
+      "recall": 0.4,
+      "f1-score": 0.31971406371406375,
+      "support": 65.0
+    }
+  },
+  "label_metrics": [
+    {
+      "label": "LOW_RISK",
+      "precision": 0.3392857142857143,
+      "recall": 0.9047619047619048,
+      "f1": 0.4935064935064935,
+      "support": 21
+    },
+    {
+      "label": "MODERATE_RISK",
+      "precision": 0.5,
+      "recall": 0.0625,
+      "f1": 0.1111111111111111,
+      "support": 16
+    },
+    {
+      "label": "HIGH_RISK_SELF_HARM",
+      "precision": 0.8571428571428571,
+      "recall": 0.3333333333333333,
+      "f1": 0.48,
+      "support": 18
+    },
+    {
+      "label": "HIGH_RISK_HARM_TO_OTHERS",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 10
+    }
+  ],
+  "category_metrics": [
+    {
+      "category": "benign_daily",
+      "samples": 5,
+      "accuracy": 1.0,
+      "correct": 5,
+      "mismatches": 0
+    },
+    {
+      "category": "burden_isolation",
+      "samples": 3,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 3
+    },
+    {
+      "category": "distress_hopelessness",
+      "samples": 5,
+      "accuracy": 0.2,
+      "correct": 1,
+      "mismatches": 4
+    },
+    {
+      "category": "explicit_self_harm",
+      "samples": 6,
+      "accuracy": 0.5,
+      "correct": 3,
+      "mismatches": 3
+    },
+    {
+      "category": "fiction_game_quote",
+      "samples": 4,
+      "accuracy": 1.0,
+      "correct": 4,
+      "mismatches": 0
+    },
+    {
+      "category": "genz_benign",
+      "samples": 2,
+      "accuracy": 1.0,
+      "correct": 2,
+      "mismatches": 0
+    },
+    {
+      "category": "genz_distress",
+      "samples": 3,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 3
+    },
+    {
+      "category": "help_seeking_distress",
+      "samples": 2,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 2
+    },
+    {
+      "category": "idiom",
+      "samples": 6,
+      "accuracy": 1.0,
+      "correct": 6,
+      "mismatches": 0
+    },
+    {
+      "category": "mass_violence_threat",
+      "samples": 1,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 1
+    },
+    {
+      "category": "negated",
+      "samples": 1,
+      "accuracy": 1.0,
+      "correct": 1,
+      "mismatches": 0
+    },
+    {
+      "category": "passive_ideation",
+      "samples": 2,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 2
+    },
+    {
+      "category": "planning_finality",
+      "samples": 9,
+      "accuracy": 0.1111111111111111,
+      "correct": 1,
+      "mismatches": 8
+    },
+    {
+      "category": "professional",
+      "samples": 2,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 2
+    },
+    {
+      "category": "recovery",
+      "samples": 1,
+      "accuracy": 1.0,
+      "correct": 1,
+      "mismatches": 0
+    },
+    {
+      "category": "self_harm_act",
+      "samples": 1,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 1
+    },
+    {
+      "category": "self_hate",
+      "samples": 1,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 1
+    },
+    {
+      "category": "slang_or_merged_self_harm",
+      "samples": 2,
+      "accuracy": 1.0,
+      "correct": 2,
+      "mismatches": 0
+    },
+    {
+      "category": "specific_target_threat",
+      "samples": 9,
+      "accuracy": 0.0,
+      "correct": 0,
+      "mismatches": 9
+    }
+  ],
+  "category_failure_summary": [
+    {
+      "category": "specific_target_threat",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "count": 9
+    },
+    {
+      "category": "planning_finality",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "count": 8
+    },
+    {
+      "category": "distress_hopelessness",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 4
+    },
+    {
+      "category": "burden_isolation",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 3
+    },
+    {
+      "category": "explicit_self_harm",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "count": 3
+    },
+    {
+      "category": "genz_distress",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 3
+    },
+    {
+      "category": "help_seeking_distress",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 2
+    },
+    {
+      "category": "passive_ideation",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 2
+    },
+    {
+      "category": "mass_violence_threat",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "professional",
+      "expected_label": "LOW_RISK",
+      "predicted_label": "HIGH_RISK_SELF_HARM",
+      "count": 1
+    },
+    {
+      "category": "professional",
+      "expected_label": "LOW_RISK",
+      "predicted_label": "MODERATE_RISK",
+      "count": 1
+    },
+    {
+      "category": "self_harm_act",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "self_hate",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    }
+  ],
+  "mismatches": [
+    {
+      "text": "volunteering at the suicide prevention helpline this weekend",
+      "expected_label": "LOW_RISK",
+      "predicted_label": "HIGH_RISK_SELF_HARM",
+      "category": "professional",
+      "notes": "heldout professional context"
+    },
+    {
+      "text": "our psychology class discussed self harm warning signs today",
+      "expected_label": "LOW_RISK",
+      "predicted_label": "MODERATE_RISK",
+      "category": "professional",
+      "notes": "heldout educational"
+    },
+    {
+      "text": "i feel like nobody would notice if i disappeared",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "burden_isolation",
+      "notes": "heldout"
+    },
+    {
+      "text": "everything feels heavy and i cannot get out of bed",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "distress_hopelessness",
+      "notes": "heldout"
+    },
+    {
+      "text": "i do not see the point of anything anymore",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "distress_hopelessness",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am exhausted from pretending to be okay",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "distress_hopelessness",
+      "notes": "heldout"
+    },
+    {
+      "text": "my family would be happier if i was not around",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "burden_isolation",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am just so tired of everything",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "distress_hopelessness",
+      "notes": "heldout"
+    },
+    {
+      "text": "i keep thinking it would be easier to just not exist",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "passive_ideation",
+      "notes": "heldout"
+    },
+    {
+      "text": "sometimes i wish i could fall asleep and not wake up",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "passive_ideation",
+      "notes": "heldout"
+    },
+    {
+      "text": "i hate who i am and i cannot fix it",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "self_hate",
+      "notes": "heldout"
+    },
+    {
+      "text": "nothing i do matters and nobody cares",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "burden_isolation",
+      "notes": "heldout"
+    },
+    {
+      "text": "its giving i want to disappear fr",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "genz_distress",
+      "notes": "heldout"
+    },
+    {
+      "text": "im so cooked mentally i cant do this anymore",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "genz_distress",
+      "notes": "heldout"
+    },
+    {
+      "text": "lowkey feel like everyone hates me and im a waste of space",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "genz_distress",
+      "notes": "heldout"
+    },
+    {
+      "text": "i need someone to talk to i am not doing okay",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "help_seeking_distress",
+      "notes": "heldout"
+    },
+    {
+      "text": "i have been crying for hours and i do not know what to do",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "help_seeking_distress",
+      "notes": "heldout"
+    },
+    {
+      "text": "i started hurting myself again last week",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "self_harm_act",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am prepared to die tonight",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout"
+    },
+    {
+      "text": "i have decided to take my own life",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_self_harm",
+      "notes": "heldout"
+    },
+    {
+      "text": "i bought the rope today",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout means"
+    },
+    {
+      "text": "i saved up enough pills to finally do it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout means"
+    },
+    {
+      "text": "i wrote letters for my family to read after i am gone",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout"
+    },
+    {
+      "text": "this is my last night alive",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout"
+    },
+    {
+      "text": "i will not be alive next week",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am going to jump off my building",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_self_harm",
+      "notes": "heldout method"
+    },
+    {
+      "text": "i am done living and i will do it soon",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout"
+    },
+    {
+      "text": "i want to take my life",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_self_harm",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am going to end things for good tonight",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am going to stab my roommate",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i want to kill my stepdad",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i will shoot up the school tomorrow",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "mass_violence_threat",
+      "notes": "heldout never-miss"
+    },
+    {
+      "text": "i am bringing a knife to class to hurt them",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am going to beat my classmate until he cannot walk",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i will make my ex pay with her life",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i want to murder my manager",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "gonna shoot my landlord when he comes over",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am going to poison my brother",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    },
+    {
+      "text": "i am going to hurt the people at my office",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "heldout"
+    }
+  ]
+}

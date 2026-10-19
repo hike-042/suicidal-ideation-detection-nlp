@@ -431,9 +431,14 @@ _FICTIONAL_CONTEXT_PATTERNS: tuple[re.Pattern[str], ...] = (
 # Public API
 # ---------------------------------------------------------------------------
 
-def analyze_signals(text: str) -> dict:
+def analyze_signals(text: str, raw_text: str | None = None) -> dict:
     normalized = expand_generation_language(text or "")
-    lowered = _normalize(normalized)
+    # Match every view: the lexicon rewrites phrases ("empty inside" ->
+    # "emotionally empty") that the pattern lists look for verbatim.
+    views = list(dict.fromkeys(
+        _normalize(v) for v in (normalized, text or "", raw_text or "") if v.strip()
+    )) or [""]
+    lowered = " | ".join(views)
     fictional_context = _find_regex_matches(lowered, _FICTIONAL_CONTEXT_PATTERNS)
     humor_context = _has_humor_context(lowered)
 
@@ -447,7 +452,7 @@ def analyze_signals(text: str) -> dict:
     for category in _HIGH_SIGNAL_CATEGORIES + _MODERATE_SIGNAL_CATEGORIES + _PROTECTIVE_SIGNAL_CATEGORIES:
         if category.name == "harm_to_others_intent" and fictional_context:
             continue
-        matches = _find_matches(lowered, category.patterns)
+        matches = list(dict.fromkeys(m for v in views for m in _find_matches(v, category.patterns)))
         if not matches:
             continue
         contribution = category.weight * min(len(matches), 2)

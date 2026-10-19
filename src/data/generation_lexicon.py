@@ -463,7 +463,8 @@ def normalize_generation_language(text: str) -> dict:
             })
 
     # ── Stage 4: multi-word phrase replacements ───────────────────────────
-    for phrase, replacement in _PHRASE_REPLACEMENTS.items():
+    # Longest first, so "unalive myself" wins over "unalive".
+    for phrase, replacement in sorted(_PHRASE_REPLACEMENTS.items(), key=lambda kv: -len(kv[0])):
         expanded, count = re.subn(re.escape(phrase), replacement, expanded, flags=re.IGNORECASE)
         if count:
             fixes.append({
@@ -474,7 +475,7 @@ def normalize_generation_language(text: str) -> dict:
             })
 
     # ── Stage 5: token-level slang (word-boundary guarded) ───────────────
-    for token, replacement in _SLANG_REPLACEMENTS.items():
+    for token, replacement in sorted(_SLANG_REPLACEMENTS.items(), key=lambda kv: -len(kv[0])):
         pattern = rf"(?<!\w){re.escape(token)}(?!\w)"
         expanded, count = re.subn(pattern, replacement, expanded, flags=re.IGNORECASE)
         if count:

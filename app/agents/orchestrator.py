@@ -237,7 +237,7 @@ class KeywordPreFilter:
         or None if it should be passed to AI agents.
         """
         normalized = expand_generation_language(text)
-        lower = normalized.lower()
+        lower = f"{normalized.lower()} | {text.lower()}"  # dual view: raw + normalized
         fictional_context = any(pattern.search(lower) for pattern in _FICTIONAL_CONTEXT_PATTERNS)
         humor_context = _has_humor_context_prefilter(lower)
 
@@ -449,7 +449,7 @@ class AgentOrchestrator:
 
         # ── Tier 0c: signal engine pre-check (zero tokens) ───────────
         # Run signal engine early. If it gives a confident result, skip LLM entirely.
-        early_signals = analyze_signals(analysis_text)
+        early_signals = analyze_signals(analysis_text, raw_text=text)
         early_risk  = early_signals.get("system_risk_level", "LOW_RISK")
         early_score = early_signals.get("system_score", 0)
         from app.agents.unified_agent import _EMPTY_EXPLANATION
@@ -542,7 +542,7 @@ class AgentOrchestrator:
         result["ml_prediction"] = ml_prediction
 
         # ── Signal engine (deterministic rule layer) ──────────────────
-        signal_report = analyze_signals(analysis_text)
+        signal_report = analyze_signals(analysis_text, raw_text=text)
         signal_report["normalized_text"] = analysis_text
         result["system_signals"] = signal_report
         result["normalization"] = normalization
@@ -622,12 +622,12 @@ class MLFallbackClassifier:
         normalizer = NormalizationAgent()
         normalization = normalizer.normalize(text)
         analysis_text = normalization.get("normalized_text", text)
-        lower = analysis_text.lower()
+        lower = f"{analysis_text.lower()} | {text.lower()}"  # dual view: raw + normalized
 
         matched_high = [p for p in _HIGH_RISK_PHRASES if p in lower]
         matched_moderate = [p for p in _MODERATE_RISK_PHRASES if p in lower]
 
-        signal_report = analyze_signals(analysis_text)
+        signal_report = analyze_signals(analysis_text, raw_text=text)
         system_level = signal_report.get("system_risk_level", "LOW_RISK")
 
         if system_level == "HIGH_RISK_HARM_TO_OTHERS":
