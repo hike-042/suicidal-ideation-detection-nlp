@@ -59,13 +59,13 @@ python -m unittest discover -s tests -v
 Run the fallback benchmark:
 
 ```powershell
-python benchmark_system.py --mode fallback
+python -m scripts.benchmark_system --mode fallback
 ```
 
 Run the full orchestrator benchmark:
 
 ```powershell
-python benchmark_system.py --mode orchestrator
+python -m scripts.benchmark_system --mode orchestrator
 ```
 
 Benchmark reports are written to:
@@ -87,19 +87,19 @@ Accuracy alone is not enough for this kind of safety-focused classifier.
 Train classical models:
 
 ```powershell
-python train.py --synthetic --models classical
+python -m scripts.train --synthetic --models classical
 ```
 
 Run the demo:
 
 ```powershell
-python demo.py
+python -m scripts.demo
 ```
 
 Train the lightweight ML tier:
 
 ```powershell
-python train_ml.py
+python -m scripts.train_ml
 ```
 
 ## Important Project Areas
@@ -112,7 +112,7 @@ python train_ml.py
 - `app/agents/unified_agent.py`: optional LLM-backed analysis.
 - `src/data/generation_lexicon.py`: slang, merged-word, and social-language expansion.
 - `data/benchmarks/system_benchmark.csv`: labeled benchmark dataset.
-- `benchmark_system.py`: benchmark runner.
+- `scripts/`: CLI tools (benchmark, training, demo). Run from repo root as `python -m scripts.<name>`.
 - `tests/`: regression tests.
 
 ## GitHub Framing

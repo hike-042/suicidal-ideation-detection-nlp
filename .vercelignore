@@ -10,14 +10,8 @@
 models/
 
 # ML training scripts (not imported at request time)
-train.py
-train_ml.py
-evaluate.py
-benchmark_system.py
-demo.py
+scripts/
 run.py
-setup_nltk.py
-config.py
 
 # ML model source code (not used at runtime — only for local training)
 src/models/
@@ -37,8 +31,7 @@ tests/
 requirements.txt
 
 # Docs & notes
-Notes.txt
-PROJECT_AUDIT.md
+docs/
 
 # Environment file (NEVER deploy — set env vars in Vercel dashboard)
 .env

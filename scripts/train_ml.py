@@ -6,13 +6,13 @@ Train a TF-IDF + Logistic Regression classifier for the pipeline's ML tier.
 Usage
 -----
     # Use auto-generated synthetic dataset (default):
-    python train_ml.py
+    python -m scripts.train_ml
 
     # Use your own labelled CSV (columns: text, risk_level):
-    python train_ml.py --data data/raw/social_media_suicide_detection.csv
+    python -m scripts.train_ml --data data/raw/social_media_suicide_detection.csv
 
     # Train on full data without 80/20 eval split:
-    python train_ml.py --no-eval
+    python -m scripts.train_ml --no-eval
 
 Output
 ------
@@ -36,7 +36,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = REPO_ROOT / "models"
 
 

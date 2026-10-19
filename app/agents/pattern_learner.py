@@ -153,7 +153,7 @@ def drift_report() -> dict:
         "top_missed_phrases": missed_phrases.most_common(10),
         "new_phrase_candidates": new_candidates,
         "recommendation": (
-            "Run 'python train_ml.py --include-feedback' to retrain with corrections."
+            "Run 'python -m scripts.train_ml --include-feedback' to retrain with corrections."
             if len(under) >= 10 else
             f"Accumulate at least 10 under-detections (currently {len(under)}) before retraining."
         ),

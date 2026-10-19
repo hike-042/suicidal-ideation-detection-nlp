@@ -24,7 +24,7 @@ The dev score is inflated: rules were tuned on those same rows. The held-out set
 Nearly every error is an under-call (real risk → LOW_RISK). Two over-calls:
 professional context ("suicide prevention helpline", "psychology class discussed self harm").
 
-Command: `python benchmark_system.py --mode fallback --data data/benchmarks/heldout_benchmark.csv --output-dir outputs/benchmark/heldout_baseline`
+Command: `python -m scripts.benchmark_system --mode fallback --data data/benchmarks/heldout_benchmark.csv --output-dir outputs/benchmark/heldout_baseline`
 
 ## Root causes (verified by tracing)
 

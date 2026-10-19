@@ -12,7 +12,7 @@ are absent (Vercel deployment, first run before training), the classifier
 disables itself silently and the pipeline continues without the ML tier.
 
 To build the model:
-    python train_ml.py
+    python -m scripts.train_ml
 """
 
 from __future__ import annotations
@@ -89,7 +89,7 @@ class TFIDFClassifier:
         except FileNotFoundError:
             logger.info(
                 "TFIDFClassifier: model not found at %s — ML tier disabled. "
-                "Run 'python train_ml.py' to enable it.",
+                "Run 'python -m scripts.train_ml' to enable it.",
                 self._vectorizer_path.parent,
             )
         except Exception as exc:

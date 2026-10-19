@@ -9,7 +9,7 @@ How it works
 - A daemon thread wakes every ``CHECK_INTERVAL_SECONDS`` (default 3600 = 1 hour).
 - It counts *new* under-detections since the last retrain.
 - When the count reaches ``RETRAIN_THRESHOLD`` (default 10), it runs
-  ``python train_ml.py --include-feedback --no-eval`` in a subprocess.
+  ``python -m scripts.train_ml --include-feedback --no-eval`` in a subprocess.
 - The last-retrain timestamp is persisted to ``data/feedback/.last_retrain``
   so restarts don't re-trigger immediately.
 - All activity is logged; retraining failures are caught and logged, never
@@ -40,7 +40,7 @@ logger = logging.getLogger(__name__)
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 _LAST_RETRAIN_FILE = _REPO_ROOT / "data" / "feedback" / ".last_retrain"
-_TRAIN_SCRIPT = _REPO_ROOT / "train_ml.py"
+_TRAIN_SCRIPT = _REPO_ROOT / "scripts" / "train_ml.py"
 
 _THRESHOLD = int(os.environ.get("RETRAIN_THRESHOLD", "10"))
 _CHECK_INTERVAL = int(os.environ.get("RETRAIN_CHECK_INTERVAL", "3600"))
@@ -84,7 +84,7 @@ def _run_retrain() -> bool:
     logger.info("retrain_scheduler: starting retraining (threshold=%d reached)", _THRESHOLD)
     try:
         result = subprocess.run(
-            [sys.executable, str(_TRAIN_SCRIPT), "--include-feedback", "--no-eval"],
+            [sys.executable, "-m", "scripts.train_ml", "--include-feedback", "--no-eval"],
             cwd=str(_REPO_ROOT),
             capture_output=True,
             text=True,

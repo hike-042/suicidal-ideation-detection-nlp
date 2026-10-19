@@ -1,9 +1,9 @@
 """
 train.py - Main training script for Suicidal Ideation Detection in Social Media
 Usage:
-    python train.py --synthetic --models classical
-    python train.py --data data/raw/social_media_suicide_detection.csv --models all
-    python train.py --models transformer --epochs 5
+    python -m scripts.train --synthetic --models classical
+    python -m scripts.train --data data/raw/social_media_suicide_detection.csv --models all
+    python -m scripts.train --models transformer --epochs 5
 """
 
 import argparse
