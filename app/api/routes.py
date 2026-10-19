@@ -1,4 +1,5 @@
 import csv
+import hmac
 import io
 import json
 import os
@@ -27,21 +28,31 @@ _REVIEWER_KEY = os.environ.get("REVIEWER_API_KEY", "")
 _api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 
+def _key_matches(key: str | None, *expected: str) -> bool:
+    """Constant-time compare against each configured (non-empty) key."""
+    return bool(key) and any(
+        e and hmac.compare_digest(key.encode(), e.encode()) for e in expected
+    )
+
+
+def _is_reviewer(key: str | None = Depends(_api_key_header)) -> bool:
+    return _key_matches(key, _ADMIN_KEY, _REVIEWER_KEY)
+
+
 def _require_admin(key: str | None = Depends(_api_key_header)) -> None:
-    """Dependency: only enforced when ADMIN_API_KEY env var is set."""
+    """Fail closed: 503 when ADMIN_API_KEY is unset, 403 on wrong key."""
     if not _ADMIN_KEY:
-        return   # no key configured → open access (dev mode)
-    if key != _ADMIN_KEY:
+        raise HTTPException(status_code=503, detail="Admin access not configured (set ADMIN_API_KEY).")
+    if not _key_matches(key, _ADMIN_KEY):
         raise HTTPException(status_code=403, detail="Admin API key required.")
 
 
 def _require_reviewer(key: str | None = Depends(_api_key_header)) -> None:
-    """Dependency: only enforced when REVIEWER_API_KEY env var is set."""
+    """Fail closed: 503 when no keys are set, 403 on wrong key."""
     if not _REVIEWER_KEY and not _ADMIN_KEY:
-        return   # no keys configured → open access
-    if key in (_ADMIN_KEY, _REVIEWER_KEY) and key:
-        return
-    raise HTTPException(status_code=403, detail="Reviewer or Admin API key required.")
+        raise HTTPException(status_code=503, detail="Reviewer access not configured (set REVIEWER_API_KEY).")
+    if not _key_matches(key, _ADMIN_KEY, _REVIEWER_KEY):
+        raise HTTPException(status_code=403, detail="Reviewer or Admin API key required.")
 
 
 # ---------------------------------------------------------------------------
@@ -153,6 +164,15 @@ class BatchAnalysisRequest(BaseModel):
         return v
 
 
+_VALID_LABELS = frozenset({
+    "HIGH_RISK",
+    "HIGH_RISK_SELF_HARM",
+    "HIGH_RISK_HARM_TO_OTHERS",
+    "MODERATE_RISK",
+    "LOW_RISK",
+})
+
+
 class FeedbackRequest(BaseModel):
     analysis_id: str = Field(..., description="ID of the analysis result being corrected.")
     correct_label: str = Field(..., description="The correct risk label.")
@@ -163,15 +183,15 @@ class FeedbackRequest(BaseModel):
     @field_validator("correct_label")
     @classmethod
     def validate_label(cls, v: str) -> str:
-        valid = {
-            "HIGH_RISK",
-            "HIGH_RISK_SELF_HARM",
-            "HIGH_RISK_HARM_TO_OTHERS",
-            "MODERATE_RISK",
-            "LOW_RISK",
-        }
-        if v not in valid:
-            raise ValueError(f"correct_label must be one of {sorted(valid)}")
+        if v not in _VALID_LABELS:
+            raise ValueError(f"correct_label must be one of {sorted(_VALID_LABELS)}")
+        return v
+
+    @field_validator("predicted_label")
+    @classmethod
+    def validate_predicted(cls, v: str) -> str:
+        if v and v not in _VALID_LABELS:
+            raise ValueError(f"predicted_label must be empty or one of {sorted(_VALID_LABELS)}")
         return v
 
 
@@ -269,7 +289,7 @@ async def get_cache_stats() -> dict:
 
 
 @router.get("/feedback/stats", tags=["Feedback"])
-async def get_feedback_stats() -> dict:
+async def get_feedback_stats(_: None = Depends(_require_admin)) -> dict:
     """Return summary statistics about saved human corrections."""
     return feedback_stats()
 
@@ -305,7 +325,7 @@ async def trigger_retrain(
 
 
 @router.get("/feedback/patterns", tags=["Feedback"])
-async def get_learned_patterns() -> dict:
+async def get_learned_patterns(_: None = Depends(_require_admin)) -> dict:
     """
     Analyse saved corrections to surface new expression patterns the system is missing.
 
@@ -459,13 +479,16 @@ async def analyze_batch(
 async def submit_feedback(
     request: FeedbackRequest,
     background_tasks: BackgroundTasks,
+    is_reviewer: bool = Depends(_is_reviewer),
 ) -> dict:
     """
     Submit a correction or annotation for a previous analysis result.
 
-    Feedback is stored in-memory and contributes to the ``feedback_count``
-    statistic.  In a production system this would be persisted to a database.
+    Anyone may submit (counted in-memory). Only reviewer/admin keys persist
+    the correction into the retraining set, so anonymous callers cannot
+    poison training data.
     """
+    can_learn = is_reviewer and bool(request.text)
     entry = {
         "analysis_id": request.analysis_id,
         "correct_label": request.correct_label,
@@ -477,7 +500,7 @@ async def submit_feedback(
     # Persist correction for continuous learning (non-blocking)
     def _persist_and_increment() -> None:
         _stats["feedback_count"] += 1
-        if request.text:
+        if can_learn:
             try:
                 from app.agents.signal_engine import analyze_signals
                 signal_report = analyze_signals(request.text)
@@ -497,7 +520,7 @@ async def submit_feedback(
     return {
         "status": "accepted",
         "analysis_id": request.analysis_id,
-        "message": "Feedback recorded and saved for continuous learning.",
-        "learning_enabled": bool(request.text),
+        "message": "Feedback recorded." + (" Saved for continuous learning." if can_learn else ""),
+        "learning_enabled": can_learn,
     }
 

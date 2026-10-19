@@ -253,8 +253,8 @@
     <div class="table-header">
       <div class="table-title">Recent Analyses (last 20)</div>
       <div class="export-btns">
-        <a class="btn-export" href="/api/export?format=json&limit=500" download>⬇ Export JSON</a>
-        <a class="btn-export btn-export-csv" href="/api/export?format=csv&limit=500" download>⬇ Export CSV</a>
+        <a class="btn-export" href="#" onclick="downloadExport('json');return false;">⬇ Export JSON</a>
+        <a class="btn-export btn-export-csv" href="#" onclick="downloadExport('csv');return false;">⬇ Export CSV</a>
       </div>
     </div>
     <div id="table-wrap">
@@ -324,12 +324,41 @@ function initCharts() {
 }
 
 /* ── Data loading ─────────────────────────────────────────────── */
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function adminKey() {
+  let k = '';
+  try { k = sessionStorage.getItem('adminKey') || ''; } catch (_) {}
+  if (!k) {
+    k = prompt('Admin API key (X-API-Key):') || '';
+    try { sessionStorage.setItem('adminKey', k); } catch (_) {}
+  }
+  return k;
+}
+
+async function adminFetch(url) {
+  const r = await fetch(url, { headers: { 'X-API-Key': adminKey() } });
+  if (r.status === 403) { try { sessionStorage.removeItem('adminKey'); } catch (_) {} }
+  if (!r.ok) throw new Error(`${url} → HTTP ${r.status}`);
+  return r;
+}
+
+async function downloadExport(format) {
+  const r = await adminFetch(`/api/export?format=${format}&limit=500`);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await r.blob());
+  a.download = `analyses.${format}`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 async function loadAll() {
   try {
     const [stats, fbStats, recent] = await Promise.all([
       fetch('/api/stats').then(r => r.json()),
-      fetch('/api/feedback/stats').then(r => r.json()),
-      fetch('/api/export?format=json&limit=20').then(r => r.json()).catch(() => ({ records: [] })),
+      adminFetch('/api/feedback/stats').then(r => r.json()),
+      adminFetch('/api/export?format=json&limit=20').then(r => r.json()).catch(() => ({ records: [] })),
     ]);
     updateKPIs(stats, fbStats);
     updateCharts(stats, fbStats);
@@ -390,7 +419,7 @@ function updateCharts(stats, fb) {
 
 function riskBadge(level) {
   if (!level) return '<span class="badge badge-low">unknown</span>';
-  if (level.startsWith('HIGH')) return `<span class="badge badge-high">${level.replace('HIGH_RISK_', '').replace('HIGH_RISK', 'HIGH')}</span>`;
+  if (level.startsWith('HIGH')) return `<span class="badge badge-high">${esc(level.replace('HIGH_RISK_', '').replace('HIGH_RISK', 'HIGH'))}</span>`;
   if (level === 'MODERATE_RISK') return '<span class="badge badge-moderate">moderate</span>';
   return '<span class="badge badge-low">low</span>';
 }
@@ -403,12 +432,12 @@ function renderTable(records) {
   }
   const rows = records.slice().reverse().slice(0, 20).map(r => `
     <tr>
-      <td style="color:var(--muted);font-size:.75rem">${r.timestamp ? new Date(r.timestamp).toLocaleTimeString() : '—'}</td>
-      <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${(r.text_preview||'').replace(/"/g,'&quot;')}">${r.text_preview || '—'}</td>
+      <td style="color:var(--muted);font-size:.75rem">${r.timestamp ? esc(new Date(r.timestamp).toLocaleTimeString()) : '—'}</td>
+      <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.text_preview)}">${esc(r.text_preview || '—')}</td>
       <td>${riskBadge(r.risk_level)}</td>
-      <td>${r.risk_score ?? '—'}</td>
-      <td>${r.tier_used ? r.tier_used.replace(/_/g,' ') : '—'}</td>
-      <td>${r.processing_time_ms ? r.processing_time_ms + ' ms' : '—'}</td>
+      <td>${esc(r.risk_score ?? '—')}</td>
+      <td>${r.tier_used ? esc(r.tier_used.replace(/_/g,' ')) : '—'}</td>
+      <td>${r.processing_time_ms ? esc(r.processing_time_ms) + ' ms' : '—'}</td>
     </tr>
   `).join('');
   wrap.innerHTML = `<table>
@@ -424,16 +453,16 @@ function renderFeedbackStats(fb) {
     return;
   }
   const corrections = (fb.top_corrections || []).map(([pair, count]) =>
-    `<tr><td>${pair}</td><td>${count}</td></tr>`
+    `<tr><td>${esc(pair)}</td><td>${esc(count)}</td></tr>`
   ).join('');
   wrap.innerHTML = `
     <table>
       <thead><tr><th>Metric</th><th>Value</th></tr></thead>
       <tbody>
-        <tr><td>Total Corrections</td><td>${fb.total}</td></tr>
-        <tr><td>Under-detections (missed risk)</td><td style="color:var(--red)">${fb.under_detections || 0}</td></tr>
-        <tr><td>False Positives (over-flagged)</td><td style="color:var(--yellow)">${fb.false_positives || 0}</td></tr>
-        <tr><td>Relabels (same severity)</td><td>${fb.relabels || 0}</td></tr>
+        <tr><td>Total Corrections</td><td>${esc(fb.total)}</td></tr>
+        <tr><td>Under-detections (missed risk)</td><td style="color:var(--red)">${esc(fb.under_detections || 0)}</td></tr>
+        <tr><td>False Positives (over-flagged)</td><td style="color:var(--yellow)">${esc(fb.false_positives || 0)}</td></tr>
+        <tr><td>Relabels (same severity)</td><td>${esc(fb.relabels || 0)}</td></tr>
         <tr><td colspan="2" style="padding-top:16px;font-weight:600;color:var(--muted)">Top Correction Pairs</td></tr>
         ${corrections}
       </tbody>
