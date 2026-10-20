@@ -32,4 +32,4 @@ Turn it off per site from the same popup (this also removes the site permission)
 
 ## Tests
 - Display logic: `node --test "extension/tests/*.test.js"` (7 tests)
-- End to end (real Chromium + local server): see the session notes; the test runs a copy of the extension with the test page origin pre-allowed.
+- End to end (real Chromium + local server): `python tests/e2e/extension_e2e.py .` (needs Playwright; uses a copy of the extension with the test page origin pre-allowed)
