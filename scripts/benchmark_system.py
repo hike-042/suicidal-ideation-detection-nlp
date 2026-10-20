@@ -53,6 +53,10 @@ def parse_args():
         default="outputs/benchmark",
         help="Directory for benchmark JSON/CSV reports.",
     )
+    parser.add_argument("--source", choices=["all", "human", "claude"], default="all",
+                        help="dev_v2 only: filter rows by who wrote them.")
+    parser.add_argument("--clear-only", action="store_true",
+                        help="dev_v2 only: drop rows marked clarity=ambiguous.")
     return parser.parse_args()
 
 
@@ -206,6 +210,17 @@ def print_summary(metrics: dict):
 def main():
     args = parse_args()
     df = load_benchmark(args.data)
+    if args.source != "all":
+        if "source" not in df.columns:
+            raise ValueError("--source needs a file with a 'source' column (dev_v2.csv).")
+        df = df[df["source"] == args.source]
+    if args.clear_only:
+        if "clarity" not in df.columns:
+            raise ValueError("--clear-only needs a file with a 'clarity' column (dev_v2.csv).")
+        df = df[df["clarity"] == "clear"]
+    if df.empty:
+        raise ValueError("No rows left after filtering.")
+    print(f"Rows evaluated: {len(df)}")
     metrics, results_df = run_benchmark(df, args.mode)
     json_path, csv_path = save_outputs(metrics, results_df, args.output_dir, args.mode)
     print_summary(metrics)
