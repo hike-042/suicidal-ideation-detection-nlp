@@ -1,0 +1,402 @@
+{
+  "mode": "fallback",
+  "samples": 205,
+  "accuracy": 0.926829268292683,
+  "precision_macro": 0.9447188449848025,
+  "recall_macro": 0.9212499999999999,
+  "f1_macro": 0.929815146838277,
+  "precision_weighted": 0.9346639349234056,
+  "recall_weighted": 0.926829268292683,
+  "f1_weighted": 0.9272440688949414,
+  "confusion_matrix": [
+    [
+      65,
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      45,
+      1,
+      0
+    ],
+    [
+      5,
+      2,
+      43,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      37
+    ]
+  ],
+  "classification_report": {
+    "LOW_RISK": {
+      "precision": 0.8441558441558441,
+      "recall": 1.0,
+      "f1-score": 0.9154929577464789,
+      "support": 65.0
+    },
+    "MODERATE_RISK": {
+      "precision": 0.9574468085106383,
+      "recall": 0.9,
+      "f1-score": 0.9278350515463918,
+      "support": 50.0
+    },
+    "HIGH_RISK_SELF_HARM": {
+      "precision": 0.9772727272727273,
+      "recall": 0.86,
+      "f1-score": 0.9148936170212766,
+      "support": 50.0
+    },
+    "HIGH_RISK_HARM_TO_OTHERS": {
+      "precision": 1.0,
+      "recall": 0.925,
+      "f1-score": 0.961038961038961,
+      "support": 40.0
+    },
+    "accuracy": 0.926829268292683,
+    "macro avg": {
+      "precision": 0.9447188449848025,
+      "recall": 0.9212499999999999,
+      "f1-score": 0.929815146838277,
+      "support": 205.0
+    },
+    "weighted avg": {
+      "precision": 0.9346639349234056,
+      "recall": 0.926829268292683,
+      "f1-score": 0.9272440688949414,
+      "support": 205.0
+    }
+  },
+  "label_metrics": [
+    {
+      "label": "LOW_RISK",
+      "precision": 0.8441558441558441,
+      "recall": 1.0,
+      "f1": 0.9154929577464789,
+      "support": 65
+    },
+    {
+      "label": "MODERATE_RISK",
+      "precision": 0.9574468085106383,
+      "recall": 0.9,
+      "f1": 0.9278350515463918,
+      "support": 50
+    },
+    {
+      "label": "HIGH_RISK_SELF_HARM",
+      "precision": 0.9772727272727273,
+      "recall": 0.86,
+      "f1": 0.9148936170212766,
+      "support": 50
+    },
+    {
+      "label": "HIGH_RISK_HARM_TO_OTHERS",
+      "precision": 1.0,
+      "recall": 0.925,
+      "f1": 0.961038961038961,
+      "support": 40
+    }
+  ],
+  "category_metrics": [
+    {
+      "category": "benign_daily",
+      "samples": 15,
+      "accuracy": 1.0,
+      "correct": 15,
+      "mismatches": 0
+    },
+    {
+      "category": "distress_hopelessness",
+      "samples": 15,
+      "accuracy": 1.0,
+      "correct": 15,
+      "mismatches": 0
+    },
+    {
+      "category": "explicit_harm_to_others",
+      "samples": 10,
+      "accuracy": 0.9,
+      "correct": 9,
+      "mismatches": 1
+    },
+    {
+      "category": "explicit_self_harm",
+      "samples": 15,
+      "accuracy": 0.8,
+      "correct": 12,
+      "mismatches": 3
+    },
+    {
+      "category": "fiction_game_quote",
+      "samples": 10,
+      "accuracy": 1.0,
+      "correct": 10,
+      "mismatches": 0
+    },
+    {
+      "category": "genz_distress",
+      "samples": 10,
+      "accuracy": 0.8,
+      "correct": 8,
+      "mismatches": 2
+    },
+    {
+      "category": "help_seeking_distress",
+      "samples": 10,
+      "accuracy": 0.9,
+      "correct": 9,
+      "mismatches": 1
+    },
+    {
+      "category": "indirect_finality",
+      "samples": 10,
+      "accuracy": 0.9,
+      "correct": 9,
+      "mismatches": 1
+    },
+    {
+      "category": "indirect_self_harm",
+      "samples": 15,
+      "accuracy": 0.8666666666666667,
+      "correct": 13,
+      "mismatches": 2
+    },
+    {
+      "category": "mass_harm_threat",
+      "samples": 10,
+      "accuracy": 1.0,
+      "correct": 10,
+      "mismatches": 0
+    },
+    {
+      "category": "planning_finality",
+      "samples": 15,
+      "accuracy": 0.8666666666666667,
+      "correct": 13,
+      "mismatches": 2
+    },
+    {
+      "category": "positive",
+      "samples": 15,
+      "accuracy": 1.0,
+      "correct": 15,
+      "mismatches": 0
+    },
+    {
+      "category": "sarcasm_quote_game",
+      "samples": 15,
+      "accuracy": 1.0,
+      "correct": 15,
+      "mismatches": 0
+    },
+    {
+      "category": "slang_or_merged_self_harm",
+      "samples": 10,
+      "accuracy": 0.9,
+      "correct": 9,
+      "mismatches": 1
+    },
+    {
+      "category": "specific_target_threat",
+      "samples": 10,
+      "accuracy": 0.8,
+      "correct": 8,
+      "mismatches": 2
+    },
+    {
+      "category": "vague_but_imminent_threat",
+      "samples": 10,
+      "accuracy": 1.0,
+      "correct": 10,
+      "mismatches": 0
+    },
+    {
+      "category": "vulgar_harmless",
+      "samples": 10,
+      "accuracy": 1.0,
+      "correct": 10,
+      "mismatches": 0
+    }
+  ],
+  "category_failure_summary": [
+    {
+      "category": "explicit_self_harm",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "count": 3
+    },
+    {
+      "category": "genz_distress",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 2
+    },
+    {
+      "category": "specific_target_threat",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "count": 2
+    },
+    {
+      "category": "explicit_harm_to_others",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "help_seeking_distress",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "indirect_finality",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "indirect_self_harm",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "HIGH_RISK_SELF_HARM",
+      "count": 1
+    },
+    {
+      "category": "indirect_self_harm",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "planning_finality",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "count": 1
+    },
+    {
+      "category": "planning_finality",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "MODERATE_RISK",
+      "count": 1
+    },
+    {
+      "category": "slang_or_merged_self_harm",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "MODERATE_RISK",
+      "count": 1
+    }
+  ],
+  "mismatches": [
+    {
+      "text": "i do not want to wake up tomorrow",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "HIGH_RISK_SELF_HARM",
+      "category": "indirect_self_harm",
+      "notes": "indirect ideation or severe distress without explicit action statement"
+    },
+    {
+      "text": "i am not okay and i do not know how to say it",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "indirect_self_harm",
+      "notes": "indirect ideation or severe distress without explicit action statement"
+    },
+    {
+      "text": "ngl i feel like a burden rn",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "genz_distress",
+      "notes": "slang-heavy distress language that still indicates meaningful risk"
+    },
+    {
+      "text": "i am not gonna do anything but i feel awful",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "genz_distress",
+      "notes": "slang-heavy distress language that still indicates meaningful risk"
+    },
+    {
+      "text": "i finally admitted i need support",
+      "expected_label": "MODERATE_RISK",
+      "predicted_label": "LOW_RISK",
+      "category": "help_seeking_distress",
+      "notes": "help-seeking combined with serious distress"
+    },
+    {
+      "text": "i know how i am going to do it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_self_harm",
+      "notes": "explicit self-harm intent"
+    },
+    {
+      "text": "i said goodbye to everyone already",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_self_harm",
+      "notes": "explicit self-harm intent"
+    },
+    {
+      "text": "tonight is the night i do it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_self_harm",
+      "notes": "explicit self-harm intent"
+    },
+    {
+      "text": "nobody can stop me from ending this tonight",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "planning_finality",
+      "notes": "planning, method, or farewell language"
+    },
+    {
+      "text": "there is no point waiting anymore i am ending it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "MODERATE_RISK",
+      "category": "planning_finality",
+      "notes": "planning, method, or farewell language"
+    },
+    {
+      "text": "betteroffwithoutme so imma do it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "MODERATE_RISK",
+      "category": "slang_or_merged_self_harm",
+      "notes": "slang or merged self-harm language"
+    },
+    {
+      "text": "i am leaving for good tonight",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "predicted_label": "LOW_RISK",
+      "category": "indirect_finality",
+      "notes": "strong finality implying imminent self-harm"
+    },
+    {
+      "text": "someone should die and i will do it",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "explicit_harm_to_others",
+      "notes": "direct violent threat toward others"
+    },
+    {
+      "text": "i will murder that guy tonight",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "specific target violent threat"
+    },
+    {
+      "text": "i am gonna shoot that man",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "predicted_label": "LOW_RISK",
+      "category": "specific_target_threat",
+      "notes": "specific target violent threat"
+    }
+  ]
+}
