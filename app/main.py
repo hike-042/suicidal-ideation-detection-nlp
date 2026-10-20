@@ -25,6 +25,18 @@ from app.api.routes import router
 _RATE_LIMIT = os.environ.get("RATE_LIMIT", "60/minute")
 limiter = Limiter(key_func=get_remote_address, default_limits=[_RATE_LIMIT])
 
+# Supported deployment: ONE worker process. Both the rate-limit counters
+# (slowapi in-memory storage) and the feedback-file lock are per process, so
+# N workers would silently allow N x RATE_LIMIT and race on feedback writes.
+# Scaling out needs a shared rate-limit store and a database for feedback
+# first (docs/DEPLOYMENT.md). uvicorn reads WEB_CONCURRENCY as its worker
+# count, so checking it here keeps the two in agreement.
+if int(os.environ.get("WEB_CONCURRENCY", "1") or "1") > 1:
+    raise RuntimeError(
+        "WEB_CONCURRENCY > 1 is not supported: this server must run as a single worker "
+        "(per-process rate limiting and feedback locking). See docs/DEPLOYMENT.md."
+    )
+
 
 # ---------------------------------------------------------------------------
 # Logging

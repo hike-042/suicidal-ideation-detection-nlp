@@ -31,13 +31,12 @@ docker build -t risk-classifier .
 docker run --rm -p 8000:8000 \
   -e ADMIN_API_KEY=... -e REVIEWER_API_KEY=... \
   -e CORS_ORIGINS=https://your-frontend.example \
-  -e WEB_CONCURRENCY=2 \
   risk-classifier
 ```
 
 - Image: `python:3.13-slim`, non-root user, health check on `/api/v1/health`.
 - Copies only `app/` and `src/data/generation_lexicon.py`. Vercel config was removed: the container is the only supported backend runtime (`tests/test_deployment_config.py` enforces this). Datasets, outputs, tests and training code are excluded (`.dockerignore`).
-- `WEB_CONCURRENCY` sets uvicorn worker processes. The rules engine is GIL-bound, so throughput scales with processes, not threads.
+- One uvicorn worker per container (enforced). Throughput figures are per worker.
 - After deploying, run `python -m scripts.smoke_test --base-url <url>` (health, versions, a known HIGH, LOW notice, input cap, admin endpoints closed).
 - Docker was not available on the build machine. The runtime dependency set was checked by installing `requirements-runtime.txt` into a clean virtual environment and smoke-testing the copied files (health, analyze, frontend all returned 200; no NumPy, pandas, scikit-learn, torch or Anthropic modules loaded). **Build the image once before relying on it.**
 
@@ -55,7 +54,7 @@ docker run --rm -p 8000:8000 \
 | `WEB_CONCURRENCY` | `1` | worker processes (see rate limiting below) |
 | `METRICS_DB` | `data/state/metrics.sqlite3` | persisted aggregate counters (no text, ids or IPs) |
 
-**Rate limiting with several workers:** slowapi's default storage is in-memory per process, so the effective limit is `RATE_LIMIT × workers`. Use a shared store (Redis) or a limit at the proxy if this matters.
+**Single worker, enforced.** `app/main.py` refuses to start with `WEB_CONCURRENCY > 1`. Rate-limit counters (slowapi in-memory storage) and the feedback-file lock are per process, so N workers would silently allow `N × RATE_LIMIT` and race on feedback writes. One worker handles about 1,400 posts/s with the rules engine. To scale out later: move rate limiting to a shared store (slowapi `storage_uri`, e.g. Redis) or the reverse proxy, move feedback to a database, then lift the guard.
 
 ## 4. Measured resource use (rules engine, AMD Zen 3 laptop, Python 3.13)
 | Metric | Value | Source |
@@ -66,7 +65,7 @@ docker run --rm -p 8000:8000 \
 | Throughput per worker | about 1,400 posts/s | perf.json |
 | Cold import | 0.17 s | perf.json |
 
-Sizing: 2 workers fit in **about 256 MB**. Leave headroom: **512 MB** is comfortable today.
+Sizing: one worker uses about 66 MB. Leave headroom: **512 MB** is comfortable today.
 After P3 (encoder): expect roughly +100–300 MB per worker for an ONNX MiniLM-class model, plus about 10 ms per post. Measure again then; do not size from this estimate.
 
 ## 5. Expected hosting cost (indicative, unverified; check the provider page before buying)
