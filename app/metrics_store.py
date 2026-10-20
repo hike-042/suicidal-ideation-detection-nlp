@@ -30,20 +30,28 @@ class MetricsStore:
         self._path = Path(path or os.environ.get("METRICS_DB", _DEFAULT_DB))
         self._path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
-        with self._connect() as db:
-            db.execute("PRAGMA journal_mode=WAL")
-            db.execute("CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value REAL NOT NULL)")
+        # One long-lived connection, serialized by the lock. Opening a connection per write
+        # cost ~7-9 ms on Windows and, used as `with connect()`, never closed it.
+        self._db = sqlite3.connect(self._path, timeout=5, check_same_thread=False)
+        self._db.execute("PRAGMA journal_mode=WAL")
+        # WAL + NORMAL: fsync at checkpoints, not every commit. Worst case after power
+        # loss: the last few counter increments are lost. Acceptable for aggregates.
+        self._db.execute("PRAGMA synchronous=NORMAL")
+        self._db.execute("CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value REAL NOT NULL)")
+        self._db.commit()
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self._path, timeout=5)
+    def close(self) -> None:
+        with self._lock:
+            self._db.close()
 
     def _add(self, items: dict[str, float]) -> None:
-        with self._lock, self._connect() as db:
-            db.executemany(
+        with self._lock:
+            self._db.executemany(
                 "INSERT INTO counters(name, value) VALUES(?, ?) "
                 "ON CONFLICT(name) DO UPDATE SET value = value + excluded.value",
                 list(items.items()),
             )
+            self._db.commit()
 
     def record_analysis(self, risk_level: str, processing_ms: float) -> None:
         items = {"total_analyses": 1, "total_processing_ms": float(processing_ms or 0)}
@@ -55,12 +63,12 @@ class MetricsStore:
         self._add({"feedback_count": 1})
 
     def counter_names(self) -> list[str]:
-        with self._connect() as db:
-            return [r[0] for r in db.execute("SELECT name FROM counters")]
+        with self._lock:
+            return [r[0] for r in self._db.execute("SELECT name FROM counters")]
 
     def snapshot(self) -> dict:
-        with self._connect() as db:
-            values = dict(db.execute("SELECT name, value FROM counters").fetchall())
+        with self._lock:
+            values = dict(self._db.execute("SELECT name, value FROM counters").fetchall())
         total = int(values.get("total_analyses", 0))
         counts = {label: int(values.get(f"label:{label}", 0)) for label in LABELS}
         counts["HIGH_RISK"] = sum(counts[label] for label in _HIGH)
