@@ -1051,7 +1051,7 @@ function riskLabel(lvl) {
   if (lvl === 'HIGH_RISK_SELF_HARM') return 'High Risk - Self Harm';
   if (lvl === 'HIGH_RISK')     return 'High Risk';
   if (lvl === 'MODERATE_RISK') return 'Moderate Risk';
-  return 'Low Risk';
+  return 'No high-risk signal detected';  // never imply the person is safe
 }
 
 function riskEmoji(lvl) {

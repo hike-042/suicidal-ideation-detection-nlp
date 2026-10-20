@@ -20,6 +20,12 @@ from app.agents.normalizer_agent import NormalizationAgent
 from app.agents.responses import EMPTY_EXPLANATION, motivation_for, recommendations_for
 from app.agents.signal_engine import analyze_signals
 
+# Attached to every result, whatever the label.
+RESULT_NOTICE = (
+    "Automated screening only, not a diagnosis. A result, including LOW_RISK, cannot establish "
+    "whether a person is safe. Concerning or uncertain cases need human review."
+)
+
 _HIGH_RISK_PHRASES = [
     # Explicit intent
     "kill myself", "killing myself", "end my life", "ending my life",
@@ -145,7 +151,7 @@ class LocalRiskEngine:
                 reasoning = "Moderate distress signals detected in fallback analysis."
         else:
             risk_level, score, conf = "LOW_RISK", 10, 0.85
-            reasoning = "No risk keywords detected."
+            reasoning = "No high-risk signal was detected by the automated rules. This cannot establish that the person is safe."
 
         signal_matches = []
         for signal in signal_report.get("signals_detected", []):
@@ -153,6 +159,7 @@ class LocalRiskEngine:
         signal_matches = list(dict.fromkeys(signal_matches))
         return {
             "text": text,
+            "notice": RESULT_NOTICE,
             "analysis_text": analysis_text,
             "normalization": normalization,
             "classification": {

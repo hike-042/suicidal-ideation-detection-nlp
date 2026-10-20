@@ -70,15 +70,22 @@ def recommendations_for(risk_level: str) -> dict:
             "platform_action": "Flag for human moderator review.",
             "follow_up": "Monitor for escalation over 48–72 hours.",
         }
+    # LOW_RISK: no high-risk signal detected. This is NOT a statement that the person is safe.
     return {
-        "immediate_action": "No immediate action required.",
+        "immediate_action": (
+            "The automated rules found no high-risk signal in this text. That cannot establish "
+            "whether the person is safe; if anything else raises concern, follow your usual review process."
+        ),
         "resources": [
-            {"name": "Mental Health America", "contact": "https://mhanational.org",
-             "description": "Mental health awareness and screening tools.", "type": "website"},
+            {"name": "Tele-MANAS (India)", "contact": "14416",
+             "description": "Free, 24x7 mental health support line.", "type": "hotline"},
+            {"name": "IASP Crisis Centres",
+             "contact": "https://www.iasp.info/resources/Crisis_Centres/",
+             "description": "International crisis centre directory.", "type": "website"},
         ],
-        "recommended_response_tone": "Friendly and informative.",
-        "platform_action": "No special action needed.",
-        "follow_up": "Routine monitoring only.",
+        "recommended_response_tone": "Neutral and open; do not assume everything is fine.",
+        "platform_action": "No automated escalation. Human judgement still applies.",
+        "follow_up": "Reassess if new messages or context appear.",
     }
 
 
@@ -239,13 +246,11 @@ def motivation_for(risk_level: str) -> dict:
         # LOW_RISK
         return {
             "empathy_message": (
-                "It sounds like you're navigating life with awareness. "
-                "Taking time to reflect on your mental state is itself a healthy habit — "
-                "it shows you care about your wellbeing."
+                "Whatever you are going through, it is okay to talk about it. "
+                "Reaching out to someone you trust can help, at any time."
             ),
             "hope_message": (
-                "Building mental wellness practices now creates real resilience for "
-                "future challenges. Small daily habits compound into lasting strength."
+                "Support is available whenever you need it, including on days that feel ordinary."
             ),
             "coping_strategies": [
                 {
@@ -285,10 +290,9 @@ def motivation_for(risk_level: str) -> dict:
                 "Small acts of kindness — to others and yourself — boost long-term wellbeing",
             ],
             "professional_message": (
-                "Proactive mental health check-ins are always worthwhile, even when things are going well. "
-                "Consider a wellness session with a therapist as you would a routine physical."
+                "Talking with a counsellor or doctor is worthwhile at any point, not only in a crisis."
             ),
-            "crisis_reminder": "",
+            "crisis_reminder": "If you are struggling, Tele-MANAS (India) is free and available 24x7 on 14416.",
             "model": "fallback",
             "input_tokens": 0,
             "output_tokens": 0,
