@@ -221,11 +221,6 @@
       <div class="kpi-value" id="kpi-feedback">—</div>
       <div class="kpi-sub">human corrections</div>
     </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Cache Hits</div>
-      <div class="kpi-value" id="kpi-cache">—</div>
-      <div class="kpi-sub" id="kpi-cache-rate"></div>
-    </div>
   </div>
 
   <!-- Charts -->
@@ -235,16 +230,8 @@
       <div class="chart-wrap"><canvas id="chart-risk"></canvas></div>
     </div>
     <div class="chart-card">
-      <div class="chart-title">Tier Usage</div>
-      <div class="chart-wrap"><canvas id="chart-tiers"></canvas></div>
-    </div>
-    <div class="chart-card">
       <div class="chart-title">Feedback Breakdown</div>
       <div class="chart-wrap"><canvas id="chart-feedback"></canvas></div>
-    </div>
-    <div class="chart-card">
-      <div class="chart-title">Fusion Weight Config</div>
-      <div class="chart-wrap"><canvas id="chart-weights"></canvas></div>
     </div>
   </div>
 
@@ -275,7 +262,7 @@
 
 <script>
 /* ── Chart instances ──────────────────────────────────────────── */
-let riskChart, tierChart, feedbackChart, weightsChart;
+let riskChart, feedbackChart;
 
 const CHART_DEFAULTS = {
   responsive: true,
@@ -291,19 +278,6 @@ function initCharts() {
     options: { ...CHART_DEFAULTS },
   });
 
-  const ctxTier = document.getElementById('chart-tiers').getContext('2d');
-  tierChart = new Chart(ctxTier, {
-    type: 'bar',
-    data: { labels: [], datasets: [{ label: 'Requests', data: [], backgroundColor: '#6366f1', borderRadius: 6 }] },
-    options: {
-      ...CHART_DEFAULTS,
-      scales: {
-        x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,.05)' } },
-        y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,.05)' } },
-      },
-      plugins: { ...CHART_DEFAULTS.plugins, legend: { display: false } },
-    },
-  });
 
   const ctxFb = document.getElementById('chart-feedback').getContext('2d');
   feedbackChart = new Chart(ctxFb, {
@@ -312,15 +286,6 @@ function initCharts() {
     options: { ...CHART_DEFAULTS },
   });
 
-  const ctxW = document.getElementById('chart-weights').getContext('2d');
-  weightsChart = new Chart(ctxW, {
-    type: 'doughnut',
-    data: {
-      labels: ['LLM (50%)','Heuristic (30%)','ML Classifier (20%)'],
-      datasets: [{ data: [50, 30, 20], backgroundColor: ['#6366f1','#22d3ee','#22c55e'], borderWidth: 0 }],
-    },
-    options: { ...CHART_DEFAULTS },
-  });
 }
 
 /* ── Data loading ─────────────────────────────────────────────── */
@@ -378,9 +343,6 @@ function updateKPIs(stats, fb) {
   const moderate = rc.MODERATE_RISK || 0;
   const low = rc.LOW_RISK || 0;
   const pct = v => total ? (v / total * 100).toFixed(1) + '%' : '—';
-  const tc = stats.tier_counts || {};
-  const cacheHits = tc.cache_hit || 0;
-  const cacheRate = total ? (cacheHits / total * 100).toFixed(1) + '%' : '—';
 
   document.getElementById('kpi-total').textContent = total.toLocaleString();
   document.getElementById('kpi-high').textContent = high.toLocaleString();
@@ -391,8 +353,6 @@ function updateKPIs(stats, fb) {
   document.getElementById('kpi-low-pct').textContent = pct(low) + ' of total';
   document.getElementById('kpi-avg-ms').textContent = Math.round(stats.average_processing_time_ms || 0).toLocaleString();
   document.getElementById('kpi-feedback').textContent = (fb.total || 0).toLocaleString();
-  document.getElementById('kpi-cache').textContent = cacheHits.toLocaleString();
-  document.getElementById('kpi-cache-rate').textContent = cacheRate + ' hit rate';
 }
 
 function updateCharts(stats, fb) {
@@ -402,12 +362,6 @@ function updateCharts(stats, fb) {
   riskChart.data.datasets[0].data = [high, rc.MODERATE_RISK || 0, rc.LOW_RISK || 0];
   riskChart.update();
 
-  const tc = stats.tier_counts || {};
-  const tierLabels = Object.keys(tc).map(k => k.replace(/_/g, ' '));
-  const tierVals = Object.values(tc);
-  tierChart.data.labels = tierLabels;
-  tierChart.data.datasets[0].data = tierVals;
-  tierChart.update();
 
   feedbackChart.data.datasets[0].data = [
     fb.under_detections || 0,
@@ -433,15 +387,13 @@ function renderTable(records) {
   const rows = records.slice().reverse().slice(0, 20).map(r => `
     <tr>
       <td style="color:var(--muted);font-size:.75rem">${r.timestamp ? esc(new Date(r.timestamp).toLocaleTimeString()) : '—'}</td>
-      <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.text_preview)}">${esc(r.text_preview || '—')}</td>
       <td>${riskBadge(r.risk_level)}</td>
       <td>${esc(r.risk_score ?? '—')}</td>
-      <td>${r.tier_used ? esc(r.tier_used.replace(/_/g,' ')) : '—'}</td>
       <td>${r.processing_time_ms ? esc(r.processing_time_ms) + ' ms' : '—'}</td>
     </tr>
   `).join('');
   wrap.innerHTML = `<table>
-    <thead><tr><th>Time</th><th>Text Preview</th><th>Risk</th><th>Score</th><th>Tier</th><th>Latency</th></tr></thead>
+    <thead><tr><th>Time</th><th>Risk</th><th>Score</th><th>Latency</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
 }

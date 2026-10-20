@@ -530,7 +530,7 @@ def analyze_signals(text: str, raw_text: str | None = None) -> dict:
         detected.append({
             "category": "temporal_urgency",
             "weight": _TEMPORAL_URGENCY_BONUS,
-            "matches": [p for p in _TEMPORAL_URGENCY_PHRASES if p in lowered][:3],
+            "matches": sorted(p for p in _TEMPORAL_URGENCY_PHRASES if p in lowered)[:3],
             "severity": "high",
         })
 

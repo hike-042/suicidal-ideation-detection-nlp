@@ -48,35 +48,16 @@ TEMPLATES_DIR = BASE_DIR / "templates"
 # ---------------------------------------------------------------------------
 @asynccontextmanager
 async def lifespan(app: FastAPI):  # noqa: ARG001
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    openrouter_key = os.environ.get("OPENROUTER_API_KEY")
-    primary_provider = os.environ.get("LLM_PRIMARY_PROVIDER", "openrouter")
-    fallback_provider = os.environ.get("LLM_FALLBACK_PROVIDER", "openrouter")
+    logger.info("Risk classifier API starting (local engine only, no cloud inference).")
 
-    if api_key:
-        masked = api_key[:8] + "..." + api_key[-4:] if len(api_key) > 12 else "***"
-        logger.info("ANTHROPIC_API_KEY detected (%s). Anthropic override is available.", masked)
-    else:
-        logger.info("ANTHROPIC_API_KEY not set. Using OpenRouter-only mode.")
-
-    if openrouter_key:
-        masked_or = openrouter_key[:8] + "..." + openrouter_key[-4:] if len(openrouter_key) > 12 else "***"
-        logger.info("OPENROUTER_API_KEY detected (%s). OpenRouter mode ready.", masked_or)
-    else:
-        logger.warning(
-            "OPENROUTER_API_KEY not set. LLM calls will fail. "
-            "Set OPENROUTER_API_KEY in Vercel dashboard or use use_ml_fallback=true."
-        )
-
-    logger.info("LLM routing: primary=%s fallback=%s", primary_provider, fallback_provider)
-    logger.info("MindGuard API v1.0.0 starting up.")
-
-    # Start background retrain scheduler
-    try:
-        from app.agents.retrain_scheduler import start_scheduler
-        start_scheduler()
-    except Exception as exc:
-        logger.warning("Could not start retrain scheduler: %s", exc)
+    # Auto-retraining overwrites model artifacts while serving, which breaks
+    # reproducibility. Opt in explicitly; offline retraining is the default.
+    if os.environ.get("RETRAIN_AUTOSTART", "false").lower() == "true":
+        try:
+            from app.agents.retrain_scheduler import start_scheduler
+            start_scheduler()
+        except Exception as exc:
+            logger.warning("Could not start retrain scheduler: %s", exc)
 
     yield
 
@@ -88,10 +69,9 @@ app = FastAPI(
     lifespan=lifespan,
     title="Suicidal Ideation Detection API",
     description=(
-        "A tiered NLP system for detecting and classifying suicidal ideation "
-        "in social media posts. Uses a keyword prefilter, a unified Claude "
-        "analysis agent, escalation for ambiguous/high-risk cases, and a "
-        "motivation layer."
+        "Experimental decision-support classifier for self-harm and "
+        "harm-to-others risk signals in short posts. Runs locally on CPU; "
+        "no cloud inference. Not clinically validated; results need human review."
     ),
     version="1.0.0",
     contact={
@@ -113,12 +93,14 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
 # ---------------------------------------------------------------------------
-# CORS - allow all origins in development
+# CORS - explicit origins from CORS_ORIGINS (comma-separated). No credentials:
+# auth uses the X-API-Key header, never cookies.
 # ---------------------------------------------------------------------------
+_CORS_ORIGINS = [o.strip() for o in os.environ.get("CORS_ORIGINS", "http://localhost:8000").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=_CORS_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -143,7 +125,8 @@ else:
 # ---------------------------------------------------------------------------
 # Routers
 # ---------------------------------------------------------------------------
-app.include_router(router, prefix="/api")
+app.include_router(router, prefix="/api/v1")
+app.include_router(router, prefix="/api", include_in_schema=False)  # legacy alias for the current frontend
 
 # ---------------------------------------------------------------------------
 # Routes
@@ -186,52 +169,18 @@ async def dashboard() -> HTMLResponse:
 @app.get("/api/info", tags=["Meta"])
 async def api_info() -> dict:
     """Return project metadata and endpoint overview."""
+    from app.api.routes import VERSIONS
     return {
-        "project": "Suicidal Ideation Detection in Social Media",
-        "version": "1.0.0",
-        "description": (
-            "Tiered NLP pipeline using normalization, rule-based signal analysis, "
-            "and routed LLM calls to classify self-harm and harm-to-others risk, "
-            "explain linguistic markers, recommend interventions, and generate "
-            "support content."
-        ),
-        "llm_routing": {
-            "primary_provider": os.environ.get("LLM_PRIMARY_PROVIDER", "openrouter"),
-            "fallback_provider": os.environ.get("LLM_FALLBACK_PROVIDER", "openrouter"),
-            "openrouter_fast_model": os.environ.get("OPENROUTER_FAST_MODEL", "openrouter/free"),
-            "openrouter_smart_model": os.environ.get("OPENROUTER_SMART_MODEL", "openrouter/free"),
-        },
-        "agents": {
-            "normalization_agent": {
-                "description": "Repairs merged words, slang, and generation-specific phrasing before analysis.",
-                "model": "local rules",
-            },
-            "keyword_prefilter": {
-                "description": "Zero-token rules for obvious high/moderate/low-risk phrases.",
-                "model": "local rules",
-            },
-            "unified_analysis": {
-                "description": "Classifies risk, explains markers, and recommends interventions.",
-                "model": "claude-haiku / claude-sonnet",
-            },
-            "motivation": {
-                "description": "Adds supportive coping strategies and motivational guidance.",
-                "model": "claude-haiku",
-            },
-        },
+        "project": "Risk signal classifier (decision support)",
+        "versions": VERSIONS,
+        "inference": "local CPU only; no cloud or LLM calls",
+        "disclaimer": "Not clinically validated. LOW_RISK means no high-risk signal was detected, not that a person is safe.",
         "endpoints": {
-            "POST /api/analyze": "Analyse a single post.",
-            "POST /api/analyze/batch": "Analyse up to 10 posts.",
-            "GET /api/health": "Health check.",
-            "GET /api/stats": "In-memory usage statistics.",
-            "POST /api/feedback": "Submit label corrections.",
-            "GET /api/info": "This endpoint.",
-            "GET /docs": "Interactive Swagger UI.",
-            "GET /redoc": "ReDoc documentation.",
-        },
-        "crisis_resources": {
-            "988_lifeline": "Call or text 988 (US)",
-            "crisis_text_line": "Text HOME to 741741",
-            "iasp": "https://www.iasp.info/resources/Crisis_Centres/",
+            "POST /api/v1/analyze": "Analyse a single post.",
+            "POST /api/v1/analyze/batch": "Analyse up to 10 posts.",
+            "GET /api/v1/health": "Health check.",
+            "GET /api/v1/stats": "Aggregate counts (no text).",
+            "POST /api/v1/feedback": "Submit label corrections.",
+            "GET /docs": "Interactive API documentation.",
         },
     }

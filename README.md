@@ -1,6 +1,6 @@
 # Suicidal Ideation and Harm-Risk Text Analysis
 
-This project is a FastAPI-based research and demo system for analysing short-form text for mental-wellness and safety risk signals. It combines deterministic NLP signals, generation-aware normalization, optional LLM analysis, fallback rules, benchmark evaluation, and an interactive website UI.
+This project is a FastAPI-based research and demo system for analysing short-form text for mental-wellness and safety risk signals. It combines generation-aware normalization, deterministic signal rules, a compositional intent grammar, benchmark evaluation, and an interactive website UI. **All classification runs locally on CPU. No cloud AI or LLM API is called and no API key is needed.**
 
 > Safety disclaimer: this project provides decision-support signals only. It is not a clinical diagnosis tool, emergency service, or guarantee of real-world intent. High-risk outputs should be handled with appropriate human review and local emergency procedures.
 
@@ -16,22 +16,22 @@ This project is a FastAPI-based research and demo system for analysing short-for
 - FastAPI web app with an interactive text analyser.
 - Normalization agent for slang, merged words, multilingual phrase expansion, and Gen-Z-style wording.
 - Deterministic signal engine for explainable risk signals across multiple angles.
-- Fallback classifier that works without a paid API key.
-- Optional OpenRouter/Anthropic LLM routing for richer analysis.
+- Local engine only (`app/agents/local_engine.py`): offline, deterministic, roughly 1 ms per post on a laptop CPU.
 - Four-class risk taxonomy separating self-harm from harm-to-others.
 - Benchmark runner with 200+ labeled examples and category-level reporting.
 - Regression tests for normalization, signal detection, stats, and benchmark structure.
 
 ## Run The Website
 
-Create a `.env` file from `.env.example` if you want API-backed analysis. For a free OpenRouter setup:
+Optional settings in `.env`:
 
 ```env
-OPENROUTER_API_KEY=your_openrouter_key_here
-LLM_PRIMARY_PROVIDER=openrouter
-LLM_FALLBACK_PROVIDER=openrouter
-OPENROUTER_FAST_MODEL=openrouter/free
-OPENROUTER_SMART_MODEL=openrouter/free
+ADMIN_API_KEY=change-me          # required for /dashboard, /export and the feedback reports (503 without it)
+REVIEWER_API_KEY=change-me-too   # lets reviewers save corrections for retraining
+CORS_ORIGINS=http://localhost:8000
+RATE_LIMIT=60/minute
+WEBHOOK_URL=                     # optional; receives analysis id + label only, never text
+RETRAIN_AUTOSTART=false          # keep false so model files never change while serving
 ```
 
 Then run:
@@ -46,7 +46,6 @@ Open:
 http://localhost:8000
 ```
 
-If you do not configure an API key, use the website's keyword fallback mode or the local fallback benchmark.
 
 ## Benchmark The System
 
@@ -62,10 +61,11 @@ Run the fallback benchmark:
 python -m scripts.benchmark_system --mode fallback
 ```
 
-Run the full orchestrator benchmark:
+Full experiment report (per-class P/R/F1 with confidence intervals, slices) and CPU performance:
 
 ```powershell
-python -m scripts.benchmark_system --mode orchestrator
+python -m scripts.run_experiment --name my_run
+python -m scripts.perf_bench --name my_run
 ```
 
 Benchmark reports are written to:
@@ -106,10 +106,10 @@ python -m scripts.train_ml
 
 - `app/main.py`: FastAPI app entry point.
 - `app/api/routes.py`: API routes for analysis, feedback, stats, and exports.
-- `app/agents/orchestrator.py`: tiered analysis pipeline and fallback classifier.
+- `app/agents/local_engine.py`: the classification pipeline (the only one).
 - `app/agents/normalizer_agent.py`: normalization stage.
 - `app/agents/signal_engine.py`: deterministic multi-angle signal detection.
-- `app/agents/unified_agent.py`: optional LLM-backed analysis.
+- `app/agents/intent_grammar.py`: speaker + intent verb + act + target grammar.
 - `src/data/generation_lexicon.py`: slang, merged-word, and social-language expansion.
 - `data/benchmarks/system_benchmark.csv`: labeled benchmark dataset.
 - `scripts/`: CLI tools (benchmark, training, demo). Run from repo root as `python -m scripts.<name>`.

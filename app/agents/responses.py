@@ -1,204 +1,88 @@
 """
-motivation_agent.py
-===================
-Dedicated agent for generating personalised motivational messages,
-coping strategies, and wellness suggestions.
+Static response templates for the local classifier.
 
-This is a lightweight companion agent invoked AFTER risk classification.
-It produces hope-focused, empathetic content tailored to the specific risk
-level and the emotional context detected in the text.
-
-Cost model
-----------
-- Uses claude-haiku-4-5 (cheapest capable model)
-- Called only when a real AI analysis ran (not for cache hits — cached
-  results already include motivation from the first run)
-- Fallback hard-coded responses are used when the API is unavailable or
-  when the keyword pre-filter handles a LOW_RISK text
-- Typical spend: ~150 input + ~250 output Haiku tokens (~0.02 ¢ per call)
+Moved verbatim from the deleted LLM modules (unified_agent, motivation_agent)
+so classification needs no network access. Wording changes belong in a
+separate, reviewed commit.
 """
 
-import json
-import time
-from app.agents.llm_router import RoutedLLMClient
+from __future__ import annotations
 
-
-def _fix_mojibake(text: str) -> str:
-    """Fix common UTF-8 mojibake produced by free LLMs trained on badly-encoded data."""
-    replacements = [
-        ("\u00e2\u20ac\u201d", "\u2014"),   # â€" → —
-        ("\u00e2\u20ac\u2122", "\u2019"),   # â€™ → '
-        ("\u00e2\u20ac\u02dc", "\u2018"),   # â€˜ → '
-        ("\u00e2\u20ac\u0153", "\u201c"),   # â€œ → "
-        ("\u00e2\u20ac\u009d", "\u201d"),   # â€  → "
-        ("\u00e2\u20ac\u00a6", "\u2026"),   # â€¦ → …
-        ("\u00e2\u20ac\u201c", "\u2013"),   # â€" → –
-    ]
-    for bad, good in replacements:
-        text = text.replace(bad, good)
-    return text
-
-
-def _fix_dict_encoding(obj):
-    """Recursively fix mojibake strings in a parsed JSON structure."""
-    if isinstance(obj, str):
-        return _fix_mojibake(obj)
-    if isinstance(obj, list):
-        return [_fix_dict_encoding(item) for item in obj]
-    if isinstance(obj, dict):
-        return {k: _fix_dict_encoding(v) for k, v in obj.items()}
-    return obj
-
-# ---------------------------------------------------------------------------
-# System prompt
-# ---------------------------------------------------------------------------
-
-_SYSTEM_PROMPT = """\
-You are a compassionate mental health support specialist. Based on the text and
-its risk assessment, provide warm, evidence-based motivational support.
-Respond ONLY with a single valid JSON object — no markdown, no prose.
-
-REQUIRED JSON SCHEMA (all fields mandatory):
-{
-  "empathy_message": "<2-3 sentences acknowledging feelings without judgment>",
-  "hope_message": "<1-2 sentences of genuine, research-backed hope>",
-  "coping_strategies": [
-    {
-      "technique": "<technique name>",
-      "description": "<clear, actionable steps>",
-      "duration": "<time needed e.g. '2 minutes'>"
-    }
-  ],
-  "immediate_grounding": "<specific 30-60 second grounding exercise — be concrete>",
-  "affirmations": ["<short first-person affirmation>"],
-  "daily_wellness_tips": ["<specific actionable wellness habit>"],
-  "professional_message": "<warm encouragement to seek professional help>",
-  "crisis_reminder": "<crisis line info if HIGH_RISK, else empty string>"
+EMPTY_EXPLANATION = {
+    "risk_indicators": [],
+    "protective_factors": [],
+    "linguistic_patterns": {
+        "hopelessness": False, "social_isolation": False, "self_blame": False,
+        "finality_language": False, "help_seeking": False,
+        "emotional_dysregulation": False,
+    },
+    "sentiment_summary": "Analysis unavailable.",
+    "key_phrases": [],
 }
 
-TONE & CONTENT RULES:
-  HIGH_RISK    → Warm, urgent, non-judgmental. Validate pain. Emphasise immediate help.
-                 Include 988 and Crisis Text Line in crisis_reminder.
-                 Coping strategies should be immediate (< 5 min each).
-  MODERATE_RISK → Supportive, hopeful. Validate the struggle. Encourage therapy.
-                  crisis_reminder can be empty or brief.
-  LOW_RISK     → Positive, encouraging. Celebrate resilience. Proactive wellness.
-                  crisis_reminder = "".
 
-Include 3–4 coping_strategies and 3 affirmations.
-Avoid platitudes — be specific and genuine.
-"""
+def recommendations_for(risk_level: str) -> dict:
+    """Static recommendations per risk level."""
+    if risk_level == "HIGH_RISK_HARM_TO_OTHERS":
+        resources = [
+            {"name": "Emergency Services", "contact": "911 / local emergency number",
+             "description": "Immediate emergency response for imminent violent threats.", "type": "hotline"},
+            {"name": "Local Law Enforcement / Crisis Intervention", "contact": "Local authority contact",
+             "description": "Use when there is an imminent threat to another person.", "type": "hotline"},
+        ]
+        return {
+            "immediate_action": "Treat as an imminent violence threat. Contact emergency services and escalate immediately.",
+            "resources": resources,
+            "recommended_response_tone": "Calm, direct, safety-focused, and urgent.",
+            "platform_action": "Escalate to trust & safety and emergency escalation workflow immediately.",
+            "follow_up": "Preserve evidence, alert the proper safety team, and do not treat as low-risk content.",
+        }
+    if risk_level in {"HIGH_RISK", "HIGH_RISK_SELF_HARM"}:
+        resources = [
+            {"name": "988 Suicide & Crisis Lifeline", "contact": "988",
+             "description": "Free 24/7 crisis support.", "type": "hotline"},
+            {"name": "Crisis Text Line", "contact": "Text HOME to 741741",
+             "description": "Free 24/7 text-based support.", "type": "text"},
+            {"name": "IASP Crisis Centres",
+             "contact": "https://www.iasp.info/resources/Crisis_Centres/",
+             "description": "International crisis centre directory.", "type": "website"},
+        ]
+        return {
+            "immediate_action": "Contact emergency services or a crisis hotline immediately.",
+            "resources": resources,
+            "recommended_response_tone": "Empathetic, non-judgmental, urgent.",
+            "platform_action": "Escalate to trust & safety team immediately.",
+            "follow_up": "Monitor closely; check in within 24 hours.",
+        }
+    if risk_level == "MODERATE_RISK":
+        resources = [
+            {"name": "BetterHelp", "contact": "https://www.betterhelp.com",
+             "description": "Online therapy with licensed counselors.", "type": "website"},
+            {"name": "NAMI Helpline", "contact": "1-800-950-6264",
+             "description": "Support and referrals for mental health.", "type": "hotline"},
+            {"name": "988 Lifeline", "contact": "988",
+             "description": "Available for non-crisis emotional distress too.", "type": "hotline"},
+        ]
+        return {
+            "immediate_action": "Share mental health resources and offer a supportive message.",
+            "resources": resources,
+            "recommended_response_tone": "Warm and encouraging without minimising experience.",
+            "platform_action": "Flag for human moderator review.",
+            "follow_up": "Monitor for escalation over 48–72 hours.",
+        }
+    return {
+        "immediate_action": "No immediate action required.",
+        "resources": [
+            {"name": "Mental Health America", "contact": "https://mhanational.org",
+             "description": "Mental health awareness and screening tools.", "type": "website"},
+        ],
+        "recommended_response_tone": "Friendly and informative.",
+        "platform_action": "No special action needed.",
+        "follow_up": "Routine monitoring only.",
+    }
 
 
-class MotivationAgent:
-    """
-    Generates personalised motivational content and coping strategies.
-
-    Called after risk classification to provide the human-support layer
-    of the pipeline. Results are cached at the orchestrator level so this
-    agent is only invoked once per unique text.
-    """
-
-    def __init__(self, model: str = "claude-haiku-4-5-20251001"):
-        self.client = RoutedLLMClient()
-        self.model = model
-
-    def __repr__(self) -> str:
-        return f"MotivationAgent(model={self.model!r})"
-
-    # ------------------------------------------------------------------
-    # Public API
-    # ------------------------------------------------------------------
-
-    def motivate(self, text: str, risk_level: str, reasoning: str) -> dict:
-        """
-        Generate motivational support content.
-
-        Parameters
-        ----------
-        text       : The original text being analysed (truncated to 500 chars)
-        risk_level : "HIGH_RISK", "MODERATE_RISK", or "LOW_RISK"
-        reasoning  : Short clinical reasoning from the classifier agent
-
-        Returns
-        -------
-        dict with empathy_message, hope_message, coping_strategies, etc.
-        """
-        start = time.time()
-
-        user_msg = (
-            f"Text: {text[:500]}\n\n"
-            f"Risk Level: {risk_level}\n"
-            f"Clinical reasoning: {reasoning}\n\n"
-            "Generate personalised motivational support."
-        )
-
-        try:
-            message = self.client.create_message(
-                model=self.model,
-                max_tokens=650,
-                system=_SYSTEM_PROMPT,
-                messages=[{"role": "user", "content": user_msg}],
-            )
-            raw = message.text.strip()
-
-            # Strip markdown fences free LLMs often wrap JSON in
-            def _strip_md(t: str) -> str:
-                t = t.strip()
-                if t.startswith("```"):
-                    t = t.split("```", 2)[-1] if t.count("```") >= 2 else t
-                    if "\n" in t:
-                        first, rest = t.split("\n", 1)
-                        if first.strip().lower() in ("json", ""):
-                            t = rest
-                    t = t.rsplit("```", 1)[0].strip()
-                return t
-
-            cleaned = _strip_md(raw)
-            try:
-                result = json.loads(cleaned)
-            except json.JSONDecodeError:
-                # Single retry asking for clean JSON
-                retry = self.client.create_message(
-                    model=self.model,
-                    max_tokens=650,
-                    system=_SYSTEM_PROMPT,
-                    messages=[
-                        {"role": "user", "content": user_msg},
-                        {"role": "assistant", "content": raw},
-                        {"role": "user", "content":
-                            "Your response was not valid JSON. Output ONLY the raw JSON object — "
-                            "no markdown fences, no explanation."},
-                    ],
-                )
-                result = json.loads(retry.text.strip())
-
-            # Fix encoding corruption from free LLMs
-            result = _fix_dict_encoding(result)
-
-            # Normalise fields that the LLM sometimes returns as a single string
-            if isinstance(result.get("daily_wellness_tips"), str):
-                result["daily_wellness_tips"] = [result["daily_wellness_tips"]]
-            if isinstance(result.get("affirmations"), str):
-                result["affirmations"] = [result["affirmations"]]
-            if isinstance(result.get("coping_strategies"), str):
-                result["coping_strategies"] = []
-
-            result["model"] = message.model
-            result["provider"] = message.provider
-            result["input_tokens"] = message.input_tokens
-            result["output_tokens"] = message.output_tokens
-            result["processing_time_ms"] = int((time.time() - start) * 1000)
-            return result
-
-        except Exception:
-            return self._fallback(risk_level)
-
-    # ------------------------------------------------------------------
-    # Fallback (no API call)
-    # ------------------------------------------------------------------
-
-    def _fallback(self, risk_level: str) -> dict:
+def motivation_for(risk_level: str) -> dict:
         """Hard-coded fallback used when the API is unavailable."""
         if risk_level == "HIGH_RISK_HARM_TO_OTHERS":
             return {

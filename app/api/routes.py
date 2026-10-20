@@ -1,11 +1,14 @@
 import csv
+import hashlib
 import hmac
 import io
 import json
+import logging
 import os
 import time
 import uuid
 from collections import deque
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -14,10 +17,34 @@ from fastapi.responses import StreamingResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, field_validator
 
-from app.agents.orchestrator import AgentOrchestrator, MLFallbackClassifier
+from app.agents.local_engine import LocalRiskEngine
 from app.agents.feedback_store import save_correction, stats as feedback_stats
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
+
+MAX_TEXT_CHARS = 2000
+MAX_BATCH = 10
+
+_RULE_FILES = [
+    "app/agents/local_engine.py", "app/agents/signal_engine.py", "app/agents/intent_grammar.py",
+    "app/agents/multilang.py", "app/agents/normalizer_agent.py", "src/data/generation_lexicon.py",
+]
+
+
+def _rules_sha256() -> str:
+    """Fingerprint of every file that defines the rules, so each result names its exact rule set."""
+    root = Path(__file__).resolve().parent.parent.parent
+    digest = hashlib.sha256()
+    for rel in _RULE_FILES:
+        digest.update((root / rel).read_bytes())
+    return digest.hexdigest()
+
+
+VERSIONS = {"engine": "local-rules-2026.10.20", "rules_sha256": _rules_sha256()}
+
+# Loaded once per process, at import (startup), never per request.
+_engine = LocalRiskEngine()
 
 # ---------------------------------------------------------------------------
 # Role-based API key auth
@@ -74,7 +101,6 @@ def _fire_webhook(result: dict) -> None:
         "analysis_id": result.get("analysis_id", ""),
         "risk_level": risk,
         "risk_score": result.get("classification", {}).get("risk_score", 0),
-        "text_preview": (result.get("text", "") or "")[:120],
         "timestamp": result.get("analysis_timestamp", ""),
     }
     headers = {"Content-Type": "application/json"}
@@ -100,13 +126,6 @@ _stats: dict[str, Any] = {
         "LOW_RISK": 0,
     },
     "feedback_count": 0,
-    "tier_counts": {
-        "keyword_prefilter": 0,
-        "haiku": 0,
-        "sonnet_escalation": 0,
-        "ml_fallback": 0,
-        "cache_hit": 0,
-    },
 }
 
 # Feedback store keyed by analysis_id
@@ -115,50 +134,29 @@ _feedback_store: dict[str, dict] = {}
 # Rolling store of recent analyses (max 1 000) for export
 _recent_analyses: deque[dict] = deque(maxlen=1000)
 
-# Cached agent instances (created once per process)
-_orchestrator: AgentOrchestrator | None = None
-_fallback: MLFallbackClassifier | None = None
-
-
-def _get_orchestrator() -> AgentOrchestrator:
-    global _orchestrator
-    if _orchestrator is None:
-        _orchestrator = AgentOrchestrator()
-    return _orchestrator
-
-
-def _get_fallback() -> MLFallbackClassifier:
-    global _fallback
-    if _fallback is None:
-        _fallback = MLFallbackClassifier()
-    return _fallback
-
-
 # ---------------------------------------------------------------------------
 # Request / Response models
 # ---------------------------------------------------------------------------
 
 class AnalysisRequest(BaseModel):
-    text: str = Field(..., min_length=1, description="Social media post text to analyse.")
-    use_ml_fallback: bool = Field(
-        False,
-        description="Use keyword-heuristic fallback instead of the Claude API.",
-    )
+    text: str = Field(..., min_length=1, max_length=MAX_TEXT_CHARS, description="Post text to analyse.")
 
 
 class BatchAnalysisRequest(BaseModel):
     texts: list[str] = Field(
         ...,
         min_length=1,
-        description="List of social media posts to analyse (max 10).",
+        max_length=MAX_BATCH,
+        description="Posts to analyse (max 10, each at most 2000 characters).",
     )
-    use_ml_fallback: bool = Field(False)
 
     @field_validator("texts")
     @classmethod
     def check_batch_size(cls, v: list[str]) -> list[str]:
         if len(v) > 10:
             raise ValueError("Batch size must not exceed 10 texts.")
+        if any(len(t) > MAX_TEXT_CHARS for t in v):
+            raise ValueError(f"Each text must be at most {MAX_TEXT_CHARS} characters.")
         if any(not t.strip() for t in v):
             raise ValueError("Each text in the batch must be non-empty.")
         return v
@@ -210,24 +208,14 @@ def _record_analysis(result: dict) -> None:
         if risk_level in {"HIGH_RISK_SELF_HARM", "HIGH_RISK_HARM_TO_OTHERS"}:
             _stats["risk_level_counts"]["HIGH_RISK"] += 1
 
-    # Track which tier handled this request
-    tier = result.get("tier_used", "")
-    if result.get("cache_hit"):
-        _stats["tier_counts"]["cache_hit"] += 1
-    elif tier in _stats["tier_counts"]:
-        _stats["tier_counts"][tier] += 1
-
     # Store a lightweight record for export
     _recent_analyses.append({
         "analysis_id": result.get("analysis_id", ""),
         "timestamp": result.get("analysis_timestamp", ""),
-        "text_preview": (result.get("text", "") or "")[:200],
         "risk_level": risk_level,
         "risk_score": result.get("classification", {}).get("risk_score", 0),
         "confidence": result.get("classification", {}).get("confidence", 0),
-        "tier_used": tier,
         "processing_time_ms": result.get("processing_time_ms", 0),
-        "escalated": result.get("escalated", False),
     })
 
     # Fire webhook for HIGH_RISK (best-effort, non-blocking)
@@ -240,52 +228,21 @@ def _record_analysis(result: dict) -> None:
 
 @router.get("/health", tags=["Meta"])
 async def health_check() -> dict:
-    """Return service health status."""
-    return {
-        "status": "ok",
-        "agents": [
-            "normalization_agent - repairs merged words and slang before analysis",
-            "keyword_prefilter (0 tokens)",
-            "unified_haiku - classify + explain + recommend",
-            "escalation_sonnet - edge cases and high-risk verification",
-            "motivation_haiku - personalised coping and support",
-        ],
-        "architecture": "tiered: Tier0 keyword -> Tier1 Haiku -> Tier2 Sonnet -> Tier3 Motivation",
-        "cost_model": "~90% cheaper than 3-call Opus architecture",
-    }
+    """Return service health and the exact engine and rule versions in use."""
+    return {"status": "ok", "inference": "local CPU only", "versions": VERSIONS}
 
 
 @router.get("/stats", tags=["Meta"])
 async def get_stats() -> dict:
-    """Return in-memory analysis statistics including cache and tier breakdown."""
+    """Aggregate counts only. No text."""
     total = _stats["total_analyses"]
     avg_ms = _stats["total_processing_time_ms"] / total if total > 0 else 0
-
-    # Pull live cache stats from the orchestrator if available
-    cache_info: dict = {}
-    try:
-        orch = _get_orchestrator()
-        cache_info = orch.cache_stats()
-    except Exception:
-        pass
-
     return {
         "total_analyses": total,
         "average_processing_time_ms": round(avg_ms, 2),
         "risk_level_counts": _stats["risk_level_counts"],
         "feedback_count": _stats["feedback_count"],
-        "tier_counts": _stats.get("tier_counts", {}),
-        "cache": cache_info,
     }
-
-
-@router.get("/cache/stats", tags=["Meta"])
-async def get_cache_stats() -> dict:
-    """Return detailed cache statistics."""
-    try:
-        return _get_orchestrator().cache_stats()
-    except Exception as exc:
-        return {"error": str(exc)}
 
 
 @router.get("/feedback/stats", tags=["Feedback"])
@@ -301,7 +258,8 @@ async def retrain_status() -> dict:
         from app.agents.retrain_scheduler import scheduler_status
         return scheduler_status()
     except Exception as exc:
-        return {"error": str(exc)}
+        logger.error("retrain status failed: %s", type(exc).__name__)
+        return {"error": "unavailable"}
 
 
 @router.post("/retrain/trigger", tags=["Learning"])
@@ -339,7 +297,8 @@ async def get_learned_patterns(_: None = Depends(_require_admin)) -> dict:
         from app.agents.pattern_learner import drift_report
         return drift_report()
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+        logger.error("drift report failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=500, detail="Pattern report failed.") from None
 
 
 @router.get("/export", tags=["Export"])
@@ -384,94 +343,50 @@ async def export_analyses(
     )
 
 
-@router.post("/cache/clear", tags=["Meta"])
-async def clear_cache(_: None = Depends(_require_admin)) -> dict:
-    """Clear the result cache (admin endpoint)."""
-    try:
-        from app.agents.cache import get_cache
-        get_cache().clear()
-        return {"status": "cleared", "message": "Result cache cleared successfully."}
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+def _analyze_one(text: str) -> dict:
+    result = _engine.analyze(text)
+    result["analysis_id"] = str(uuid.uuid4())
+    result["versions"] = VERSIONS
+    return result
 
 
 @router.post("/analyze", tags=["Analysis"])
-async def analyze_text(
-    request: AnalysisRequest,
-    background_tasks: BackgroundTasks,
-) -> dict:
+def analyze_text(request: AnalysisRequest, background_tasks: BackgroundTasks) -> dict:
     """
-    Analyse a single social media post for suicidal ideation risk.
+    Analyse one post with the local engine.
 
-    Uses all three Claude agents (classifier → explainer + recommender in
-    parallel) unless ``use_ml_fallback`` is True, in which case a
-    keyword-heuristic classifier is used instead.
+    Decision support only: LOW_RISK means no high-risk signal was detected,
+    not that the person is safe.
     """
-    analysis_id = str(uuid.uuid4())
-
     try:
-        if request.use_ml_fallback:
-            result = _get_fallback().analyze(request.text)
-        else:
-            result = _get_orchestrator().analyze(request.text)
+        result = _analyze_one(request.text)
     except Exception as exc:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Analysis failed: {exc}",
-        ) from exc
-
-    result["analysis_id"] = analysis_id
+        logger.error("analysis failed: %s", type(exc).__name__)  # never log the post
+        raise HTTPException(status_code=500, detail="Analysis failed.") from None
     background_tasks.add_task(_record_analysis, result)
     return result
 
 
 @router.post("/analyze/batch", tags=["Analysis"])
-async def analyze_batch(
-    request: BatchAnalysisRequest,
-    background_tasks: BackgroundTasks,
-) -> dict:
-    """
-    Analyse up to 10 social media posts in a single request.
-
-    Results are returned in the same order as the input texts.
-    Each result includes its own ``analysis_id``.
-    """
-    results = []
-    errors = []
-
-    agent = _get_fallback() if request.use_ml_fallback else _get_orchestrator()
-
+def analyze_batch(request: BatchAnalysisRequest, background_tasks: BackgroundTasks) -> dict:
+    """Analyse up to 10 posts; results keep input order, each with its own analysis_id."""
+    results, failed = [], []
     for idx, text in enumerate(request.texts):
-        analysis_id = str(uuid.uuid4())
         try:
-            if request.use_ml_fallback:
-                result = _get_fallback().analyze(text)
-            else:
-                result = _get_orchestrator().analyze(text)
-            result["analysis_id"] = analysis_id
-            results.append(result)
-            background_tasks.add_task(_record_analysis, result)
+            result = _analyze_one(text)
         except Exception as exc:  # noqa: BLE001
-            error_entry = {
-                "index": idx,
-                "text": text[:100],
-                "error": str(exc),
-                "analysis_id": analysis_id,
-            }
-            errors.append(error_entry)
-            results.append({
-                "analysis_id": analysis_id,
-                "text": text,
-                "error": True,
-                "error_detail": str(exc),
-            })
-
+            logger.error("batch item %d failed: %s", idx, type(exc).__name__)
+            failed.append(idx)
+            results.append({"index": idx, "error": True})
+            continue
+        results.append(result)
+        background_tasks.add_task(_record_analysis, result)
     return {
         "total": len(request.texts),
-        "succeeded": len(results) - len(errors),
-        "failed": len(errors),
+        "succeeded": len(request.texts) - len(failed),
+        "failed": len(failed),
+        "failed_indexes": failed or None,
         "results": results,
-        "errors": errors if errors else None,
     }
 
 

@@ -1,0 +1,53 @@
+{
+  "cold": {
+    "import_s": 0.173,
+    "first_load_and_call_ms": 2505.3,
+    "rss_after_load_mb": 159.8
+  },
+  "unique_posts": 251,
+  "stages": {
+    "normalize": {
+      "calls": 5020,
+      "p50_ms": 0.242,
+      "p95_ms": 0.435,
+      "p99_ms": 0.521,
+      "mean_ms": 0.26,
+      "max_ms": 0.66
+    },
+    "analyze_signals": {
+      "calls": 5020,
+      "p50_ms": 0.355,
+      "p95_ms": 0.584,
+      "p99_ms": 0.682,
+      "mean_ms": 0.375,
+      "max_ms": 1.137
+    },
+    "tfidf_predict": {
+      "calls": 5020,
+      "p50_ms": 0.594,
+      "p95_ms": 0.827,
+      "p99_ms": 1.005,
+      "mean_ms": 0.619,
+      "max_ms": 2.552
+    },
+    "end_to_end": {
+      "calls": 5020,
+      "p50_ms": 0.655,
+      "p95_ms": 1.093,
+      "p99_ms": 1.294,
+      "mean_ms": 0.694,
+      "max_ms": 1.895
+    }
+  },
+  "throughput_posts_per_s": {
+    "1_threads": 1428.1,
+    "4_threads": 1383.6,
+    "8_threads": 1447.7
+  },
+  "rss_peak_mb": 166.8,
+  "model_disk_kb": {
+    "tfidf_logreg.pkl": 77.1,
+    "tfidf_vectorizer.pkl": 126.8
+  },
+  "cpu_count": 16
+}

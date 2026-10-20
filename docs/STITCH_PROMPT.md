@@ -78,7 +78,7 @@ No emojis. No Inter. No pure black. No neon or glow. No gradients or gradient te
 Generate each as its own Stitch screen using Part A.
 
 ### Screen 1 — Analyse (home, `/`)
-A single-page working console titled "Risk Signal Console" with a slim top bar: product name left; nav right: Analyse (active), Review queue, Insights; a mode toggle "Rules only / Rules + LLM".
+A single-page working console titled "Risk Signal Console" with a slim top bar: product name left; nav right: Analyse (active), Review queue, Insights.
 
 Left column (7/12):
 - Textarea labelled "Post or message text", helper "Paste one post. Nothing is stored unless you submit feedback.", mono counter "0 / 5000".
@@ -92,7 +92,7 @@ Right column (5/12):
 - "Suggested response" panel: immediate action, response tone, follow-up window.
 - "Support resources" list. For HIGH results the first item is a crisis line card: "Tele-MANAS · 14416 · 24×7" and "KIRAN · 1800-599-0019 · 24×7".
 - Feedback row: "Is this right?" with buttons "Correct" and "Wrong label…" which opens a select of the four labels plus optional comment.
-- Meta strip in mono, Mist color: tier used, processing ms, analysis ID (truncated, copyable).
+- Meta strip in mono, Mist color: engine version, processing ms, analysis ID (truncated, copyable).
 
 Show the screen in its filled state with a MODERATE result, plus a skeleton-loading variant and an empty variant.
 
@@ -112,7 +112,7 @@ Single column: top bar collapses to name + menu. Order: textarea, Analyse button
 
 ## API contract (for wiring the generated HTML)
 
-`POST /api/analyze` body `{ "text": str, "use_ml_fallback": bool }` → key fields:
+`POST /api/v1/analyze` body `{ "text": str, "use_ml_fallback": bool }` → key fields:
 
 | UI element | Response field |
 |---|---|
@@ -126,10 +126,10 @@ Single column: top bar collapses to name + menu. Order: textarea, Analyse button
 | Normalised as | `normalization.fixes[]` → `original`, `replacement` |
 | Suggested response | `recommendations.immediate_action`, `.recommended_response_tone`, `.follow_up` |
 | Resources | `recommendations.resources[]` → `name`, `contact`, `description` |
-| Meta strip | `tier_used`, `processing_time_ms`, `analysis_id` |
+| Meta strip | `versions.engine`, `processing_time_ms`, `analysis_id` |
 
-`POST /api/analyze/batch` `{ "texts": [str ≤10], "use_ml_fallback": bool }` → `results[]` of the above.
-`POST /api/feedback` `{ analysis_id, correct_label, predicted_label, text, user_comment }`.
-`GET /api/stats`, `GET /api/feedback/stats`, `GET /api/retrain/status` for Insights.
+`POST /api/v1/analyze/batch` `{ "texts": [str ≤10], "use_ml_fallback": bool }` → `results[]` of the above.
+`POST /api/v1/feedback` `{ analysis_id, correct_label, predicted_label, text, user_comment }`.
+`GET /api/v1/stats`, `GET /api/v1/feedback/stats`, `GET /api/v1/retrain/status` for Insights.
 
 All user-supplied text must be rendered with `textContent`, never `innerHTML`.

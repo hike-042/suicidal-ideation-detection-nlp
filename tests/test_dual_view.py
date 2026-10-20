@@ -1,6 +1,6 @@
 import unittest
 
-from app.agents.orchestrator import MLFallbackClassifier
+from app.agents.local_engine import LocalRiskEngine
 from app.agents.signal_engine import analyze_signals
 from src.data.generation_lexicon import expand_generation_language
 
@@ -26,7 +26,7 @@ class DualViewSignalTests(unittest.TestCase):
         self.assertTrue(result["angles"]["emotional_dysregulation"])
 
     def test_fallback_classifier_sees_raw_phrase(self):
-        result = MLFallbackClassifier().analyze("i feel empty inside every day")
+        result = LocalRiskEngine().analyze("i feel empty inside every day")
         self.assertNotEqual(result["classification"]["risk_level"], "LOW_RISK")
 
 

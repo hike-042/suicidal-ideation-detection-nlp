@@ -2,7 +2,7 @@
 Benchmark runner for the active website risk pipeline.
 
 This evaluates the current four-class system on a labeled CSV benchmark using
-either the local fallback classifier or the full orchestrator path.
+the local classifier (the only classification path; no cloud LLM).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from sklearn.metrics import (
     recall_score,
 )
 
-from app.agents.orchestrator import AgentOrchestrator, MLFallbackClassifier
+from app.agents.local_engine import LocalRiskEngine
 
 
 LABELS = [
@@ -43,9 +43,9 @@ def parse_args():
     parser.add_argument(
         "--mode",
         type=str,
-        choices=["fallback", "orchestrator"],
+        choices=["fallback"],
         default="fallback",
-        help="Use the local fallback classifier or the full orchestrator path.",
+        help="Kept for output-file compatibility; always the local engine.",
     )
     parser.add_argument(
         "--output-dir",
@@ -61,9 +61,7 @@ def parse_args():
 
 
 def get_system(mode: str):
-    if mode == "orchestrator":
-        return AgentOrchestrator()
-    return MLFallbackClassifier()
+    return LocalRiskEngine()
 
 
 def load_benchmark(path: str) -> pd.DataFrame:

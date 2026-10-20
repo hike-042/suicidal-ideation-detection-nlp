@@ -848,10 +848,7 @@
           ></textarea>
           <div class="input-footer">
             <span class="char-count" id="char-count">0 characters</span>
-            <div class="toggle-wrap">
-              <input type="checkbox" id="ml-fallback-toggle" />
-              <label for="ml-fallback-toggle">Keyword fallback (no API)</label>
-            </div>
+            
             <button class="btn-analyze" id="btn-analyze" onclick="analyzeText()">
               <div class="btn-spinner"></div>
               <span class="btn-ico">
@@ -950,7 +947,7 @@
         <strong>HOME to 741741</strong> · International:
         <a href="https://www.iasp.info/resources/Crisis_Centres/" target="_blank">IASP</a>
       </div>
-      <div class="footer-tag">MindGuard · Powered by Claude AI</div>
+      <div class="footer-tag">Local rules engine · Decision support only, not a diagnosis</div>
     </div>
   </div>
 </footer>
@@ -961,55 +958,31 @@
 <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">How the AI Pipeline Works</div>
+      <div class="modal-title">How the Local Pipeline Works</div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="pipeline-visual">
       <div class="pipe-step">
-        <div class="pipe-num">0a</div>
-        <div class="pipe-content">
-          <div class="pipe-name">Cache Check (0 tokens)</div>
-          <div class="pipe-desc">Exact or near-duplicate texts are returned instantly from the LRU cache with zero API cost.</div>
-        </div>
-      </div>
-      <div class="pipe-connector"></div>
-      <div class="pipe-step">
-        <div class="pipe-num" style="background:rgba(6,182,212,.15);border-color:rgba(6,182,212,.3);color:var(--cyan)">ML</div>
-        <div class="pipe-content">
-          <div class="pipe-name">TF-IDF + Logistic Regression (0 tokens)</div>
-          <div class="pipe-desc">A locally-trained ML classifier scores the text (0–100) before any API call. Feeds into the final 3-way weighted fusion: 50% LLM + 30% heuristic + 20% ML.</div>
-        </div>
-      </div>
-      <div class="pipe-connector"></div>
-      <div class="pipe-step">
-        <div class="pipe-num">0b</div>
-        <div class="pipe-content">
-          <div class="pipe-name">Keyword Pre-Filter (0 tokens)</div>
-          <div class="pipe-desc">A curated phrase list with negation detection and humor context instantly resolves obvious HIGH/LOW risk cases.</div>
-        </div>
-      </div>
-      <div class="pipe-connector"></div>
-      <div class="pipe-step">
         <div class="pipe-num">1</div>
         <div class="pipe-content">
-          <div class="pipe-name">Unified Haiku Agent | Classify + Explain + Recommend</div>
-          <div class="pipe-desc">One fast Haiku API call performs all three tasks: classification, linguistic analysis, and resource recommendations.</div>
+          <div class="pipe-name">Normalization</div>
+          <div class="pipe-desc">Hinglish phrases are translated and slang, emoji and merged words are expanded. The original text is kept and checked too.</div>
         </div>
       </div>
       <div class="pipe-connector"></div>
       <div class="pipe-step">
         <div class="pipe-num">2</div>
         <div class="pipe-content">
-          <div class="pipe-name">Sonnet Escalation (edge cases only)</div>
-          <div class="pipe-desc">When Haiku confidence falls below 65% or any high-risk class is detected, Sonnet provides a second clinical opinion.</div>
+          <div class="pipe-name">Signal rules + intent grammar</div>
+          <div class="pipe-desc">Weighted signal categories and a speaker + intent + act + target grammar find evidence, with negation, fiction and humor context.</div>
         </div>
       </div>
       <div class="pipe-connector"></div>
       <div class="pipe-step">
         <div class="pipe-num">3</div>
         <div class="pipe-content">
-          <div class="pipe-name">Motivation Agent | Personalised Support</div>
-          <div class="pipe-desc">A dedicated Haiku agent generates empathetic messages, coping strategies, and affirmations tailored to the specific text and risk level.</div>
+          <div class="pipe-name">Decision + evidence</div>
+          <div class="pipe-desc">The most severe supported label is returned with the matched phrases. Runs locally on the server CPU; no text is sent to any AI service.</div>
         </div>
       </div>
     </div>
@@ -1103,7 +1076,7 @@ async function analyzeText() {
   if (!text) { shakeInput(); return; }
   if (state.isLoading) return;
 
-  const useFallback = document.getElementById('ml-fallback-toggle').checked;
+  const useFallback = false;  // single local engine; kept for request compatibility
   setLoading(true);
   showLoadingState();
 
@@ -1157,13 +1130,12 @@ function showLoadingState() {
   resultsEl.innerHTML = `
     <div class="loading-state">
       <div class="loading-ring"></div>
-      <div class="loading-title">Running AI Agent Pipeline</div>
-      <div class="loading-subtitle">Analysing your text through multiple specialised agents…</div>
+      <div class="loading-title">Analysing locally</div>
+      <div class="loading-subtitle">Normalizing text and checking risk signals…</div>
       <div class="pipeline-steps">
         <span class="pipeline-step">🔍 Keyword Filter</span>
-        <span class="pipeline-step">🤖 Haiku Analysis</span>
-        <span class="pipeline-step">🧠 Risk Assessment</span>
-        <span class="pipeline-step">💜 Motivation Agent</span>
+        <span class="pipeline-step">🧠 Signal Rules</span>
+        <span class="pipeline-step">📋 Evidence</span>
       </div>
     </div>`;
 }

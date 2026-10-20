@@ -25,7 +25,7 @@ from pathlib import Path  # noqa: E402
 
 from app.agents.ml_classifier import TFIDFClassifier  # noqa: E402
 from app.agents.normalizer_agent import NormalizationAgent  # noqa: E402
-from app.agents.orchestrator import MLFallbackClassifier  # noqa: E402
+from app.agents.local_engine import LocalRiskEngine  # noqa: E402
 from app.agents.signal_engine import analyze_signals  # noqa: E402
 
 IMPORT_S = time.perf_counter() - _T0
@@ -83,7 +83,7 @@ def main() -> None:
     args = parser.parse_args()
 
     t = time.perf_counter()
-    engine = MLFallbackClassifier()
+    engine = LocalRiskEngine()
     tfidf = TFIDFClassifier()
     tfidf.predict("warm up")
     engine.analyze("warm up")
