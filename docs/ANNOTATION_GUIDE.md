@@ -129,9 +129,23 @@ It rejects bad values, duplicates, and rows too close to the frozen held-out set
 
 ---
 
-## 7. Rules for Claude-written rows (`source=claude`)
+## 7. Review workflow (applies to every row)
+Reviews are recorded separately from the data in `data/benchmarks/reviews.csv` (reviewer pseudonym, decision, rationale, date).
+
+1. **Blind sheet:** `python -m scripts.review_status --make-sheet dev_v2` writes `data/benchmarks/review_sheets/dev_v2_blind.csv`, with **text only**, shuffled. Copy it per reviewer.
+2. **Label independently:** fill `reviewer_id` (your pseudonym, e.g. `ak01`), `reviewer_label` (one of the 4 labels, or `UNSURE`), `rationale` (required whenever you are unsure or might disagree), `reviewed_at` (YYYY-MM-DD). Do not discuss rows with other reviewers before submitting.
+3. **Import:** `python -m scripts.review_status --import <your_sheet.csv>`. A label matching the current one becomes *accept*; a different one becomes *relabel* and must carry a rationale.
+4. **Status:** `python -m scripts.review_status` shows unreviewed / single_review / agreed / disagreement / needs_adjudication and pairwise Cohen's kappa.
+5. **Adjudication:** disagreements and UNSURE rows are discussed by two reviewers. Record the outcome by changing the label in the data file with a `notes` entry `adjudicated:<ids>: <reason>`, then a fresh review.
+
+**Counting rules**
+- A row counts toward evaluation only when it is **agreed** (2+ independent reviewers, same label) or adjudicated.
+- Authors never review their own rows (enforced).
+- **Every Claude-written row needs 2 independent human reviews.**
+- Human-written rows need at least 1 review by someone other than the author; **at least 30% of them double-reviewed** so agreement (kappa) can be measured.
+
+## 8. Rules for Claude-written rows (`source=claude`)
 - They are kept apart by the `source` column. Every result is reported **with and without** them.
 - Cap: at most 40% of any one label's rows in `dev_v2.csv`, and at most 30% overall. The validator warns when either cap is exceeded.
 - Purpose: fill the HIGH classes and contrast pairs that are hard to source from people. They do not replace human rows.
-- Known risk: Claude has seen the error lists printed during development, so its rows may share style with them. The held-out near-duplicate check is the safeguard, and a human reviews every Claude row before it counts.
-- After human review, put `reviewed:<author_id>` in `notes`. Reports count unreviewed Claude rows separately.
+- Known risk: Claude has seen the error lists printed during development, so its rows may share style with them. The held-out near-duplicate check is the safeguard, and each row needs 2 agreeing human reviews before it counts.

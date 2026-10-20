@@ -49,7 +49,8 @@ def too_close(a: str, b: str) -> bool:
     return SequenceMatcher(None, a, b).ratio() >= NEAR_DUP_RATIO
 
 
-def validate(rows: list[dict], heldout: list[str], old_dev: list[str]) -> tuple[list[str], list[str]]:
+def validate(rows: list[dict], heldout: list[str], old_dev: list[str],
+             statuses: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -96,9 +97,11 @@ def validate(rows: list[dict], heldout: list[str], old_dev: list[str]) -> tuple[
                 warnings.append(f"{ia} ~ {ib}: near-duplicate wording")
 
     warnings += _claude_caps(rows)
-    unreviewed = [r["id"] for r in rows if r["source"] == "claude" and "reviewed:" not in r["notes"]]
-    if unreviewed:
-        warnings.append(f"{len(unreviewed)} Claude rows not yet human-reviewed (add 'reviewed:<author_id>' to notes)")
+    if statuses is not None:
+        not_agreed = [r["id"] for r in rows if r["source"] == "claude" and statuses.get(r["id"]) != "agreed"]
+        if not_agreed:
+            warnings.append(f"{len(not_agreed)} Claude rows lack 2 agreeing independent reviews "
+                            "(python -m scripts.review_status)")
     return errors, warnings
 
 
@@ -137,7 +140,13 @@ def main() -> int:
     with path.open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
 
-    errors, warnings = validate(rows, _texts(BENCH / "heldout_benchmark.csv"), _texts(BENCH / "system_benchmark.csv"))
+    from scripts.review_status import load_reviews, row_status
+    reviews = load_reviews()
+    statuses = {r["id"]: row_status(r["expected_label"],
+                                    [rv for rv in reviews if rv["dataset"] == "dev_v2" and rv["row_id"] == r["id"]])
+                for r in rows}
+    errors, warnings = validate(rows, _texts(BENCH / "heldout_benchmark.csv"), _texts(BENCH / "system_benchmark.csv"),
+                                statuses)
     print(f"{path.name}: {len(rows)} rows\n{coverage(rows)}\n")
     for w in warnings:
         print("WARN ", w)
