@@ -36,8 +36,9 @@ docker run --rm -p 8000:8000 \
 ```
 
 - Image: `python:3.13-slim`, non-root user, health check on `/api/v1/health`.
-- Copies only `app/` and `src/data/generation_lexicon.py`. Datasets, outputs, tests and training code are excluded (`.dockerignore`).
+- Copies only `app/` and `src/data/generation_lexicon.py`. Vercel config was removed: the container is the only supported backend runtime (`tests/test_deployment_config.py` enforces this). Datasets, outputs, tests and training code are excluded (`.dockerignore`).
 - `WEB_CONCURRENCY` sets uvicorn worker processes. The rules engine is GIL-bound, so throughput scales with processes, not threads.
+- After deploying, run `python -m scripts.smoke_test --base-url <url>` (health, versions, a known HIGH, LOW notice, input cap, admin endpoints closed).
 - Docker was not available on the build machine. The runtime dependency set was checked by installing `requirements-runtime.txt` into a clean virtual environment and smoke-testing the copied files (health, analyze, frontend all returned 200; no NumPy, pandas, scikit-learn, torch or Anthropic modules loaded). **Build the image once before relying on it.**
 
 ### Environment variables
