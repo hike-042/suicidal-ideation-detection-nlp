@@ -10,7 +10,7 @@ Classes
 """
 
 import io
-from app.artifact_integrity import read_verified, record_artifacts
+from app.artifact_integrity import read_verified, record_candidates
 import os
 import json
 import time
@@ -588,7 +588,7 @@ class DeepLearningTrainer:
             },
             path,
         )
-        record_artifacts([path], produced_by="src/models/deep_learning.py")
+        record_candidates([path], produced_by="src/models/deep_learning.py")
         print(f"Model saved -> {path}")
 
     def load(self, path: str) -> None:

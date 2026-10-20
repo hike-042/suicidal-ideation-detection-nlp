@@ -22,7 +22,9 @@ class ReadVerifiedTests(unittest.TestCase):
         self.manifest = self.dir / "trusted.json"
         self.artifact = self.dir / "obj.pkl"
         self.artifact.write_bytes(pickle.dumps({"ok": 1}))
-        ai.record_artifacts([self.artifact], produced_by="test", manifest=self.manifest)
+        candidates = self.dir / "candidates.json"
+        ai.record_candidates([self.artifact], produced_by="test", candidates=candidates)
+        ai.approve_artifact(self.artifact, approved_by="test", candidates=candidates, manifest=self.manifest)
 
     def tearDown(self):
         shutil.rmtree(self.dir, ignore_errors=True)

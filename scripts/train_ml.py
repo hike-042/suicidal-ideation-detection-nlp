@@ -229,9 +229,9 @@ def train(texts: list[str], labels: list[str], eval_mode: bool = True) -> None:
     with open(mdl_path, "wb") as f:
         pickle.dump(model, f)
 
-    from app.artifact_integrity import record_artifacts
-    record_artifacts([vec_path, mdl_path], produced_by="scripts/train_ml.py")
-    print("Recorded hashes in app/model_manifest.json - commit it so the change is reviewed.")
+    from app.artifact_integrity import record_candidates
+    record_candidates([vec_path, mdl_path], produced_by="scripts/train_ml.py")
+    print("Recorded as UNTRUSTED candidates. Review, then: python -m scripts.approve_artifacts --reviewer <id> " + str(vec_path) + " " + str(mdl_path))
 
     vec_kb = vec_path.stat().st_size / 1024
     mdl_kb = mdl_path.stat().st_size / 1024

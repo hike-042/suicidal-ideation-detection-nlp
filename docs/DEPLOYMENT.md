@@ -77,6 +77,12 @@ After P3 (encoder): expect roughly +100–300 MB per worker for an ONNX MiniLM-c
 
 Sources for prices: third-party 2026 summaries, not the providers' live pricing pages. Prices change; confirm before choosing.
 
+## 5b. Model artifacts in production
+- The current server loads **no** serialized model (the rules engine needs none).
+- When P3 adds artifacts: mount them **read-only** (`-v /srv/models:/srv/models:ro`). The image's `app/` (including `app/model_manifest.json`) is copied as root and run as the non-root `app` user, so the running process cannot edit code or the trusted manifest.
+- Only approved artifacts load (`python -m scripts.approve_artifacts --reviewer <id> <path>`, then commit the manifest). Restrict who can merge changes to `app/model_manifest.json` (CODEOWNERS / branch protection).
+- Residual risk and migration plan: `docs/KNOWN_RISKS.md` (R1).
+
 ## 6. Feedback data (retention and deletion)
 - Only callers with a reviewer or admin key persist corrections (`data/feedback/corrections.jsonl`).
 - **Default: no post text.** A record keeps labels, error type, matched evidence phrases, a pseudonymous reviewer ID (12 hex chars of SHA-256 of the key; no names, no stored mapping) and a timestamp. Text and comments are kept only with `FEEDBACK_STORE_TEXT=true`.

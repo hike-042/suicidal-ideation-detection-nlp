@@ -14,7 +14,7 @@ Function
 get_combined_features – horizontally concatenate TF-IDF + W2V matrices
 """
 
-from app.artifact_integrity import read_verified, record_artifacts
+from app.artifact_integrity import read_verified, record_candidates
 import os
 import pickle
 import warnings
@@ -124,7 +124,7 @@ class TFIDFFeatures:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "wb") as fh:
             pickle.dump(self._vectorizer, fh)
-        record_artifacts([path], produced_by="src/features/text_features.py")
+        record_candidates([path], produced_by="src/features/text_features.py")
         print(f"[TFIDFFeatures] Saved to {path}")
 
     def load(self, path: str) -> "TFIDFFeatures":
@@ -214,7 +214,7 @@ class BagOfWordsFeatures:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "wb") as fh:
             pickle.dump(self._vectorizer, fh)
-        record_artifacts([path], produced_by="src/features/text_features.py")
+        record_candidates([path], produced_by="src/features/text_features.py")
         print(f"[BagOfWordsFeatures] Saved to {path}")
 
     def load(self, path: str) -> "BagOfWordsFeatures":

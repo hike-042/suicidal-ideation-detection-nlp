@@ -1,15 +1,19 @@
 {
   "artifacts": {
     "models/tfidf_logreg.pkl": {
+      "algorithm": "sha256",
+      "approved_by": "trust-on-first-use (2026-10-20, pre-approval-workflow)",
       "produced_by": "scripts/train_ml.py",
       "recorded_at": "2026-10-20T00:00:00+00:00",
       "sha256": "0bd79dcf7c45e4c37b4b003bb8c60f078a9ad9d605bf4bbde8dd9cda57c4f5c3"
     },
     "models/tfidf_vectorizer.pkl": {
+      "algorithm": "sha256",
+      "approved_by": "trust-on-first-use (2026-10-20, pre-approval-workflow)",
       "produced_by": "scripts/train_ml.py",
       "recorded_at": "2026-10-20T00:00:00+00:00",
       "sha256": "27615bc29b57474f849240af275d030af1342abef775b0a53037e3f88bf5afb7"
     }
   },
-  "note": "Trusted SHA-256 of every serialized artifact the code may load. Lives in the code tree (not next to the artifacts) so a hash change is a reviewed code change. Entries for models/tfidf_*.pkl recorded trust-on-first-use on 2026-10-20."
+  "note": "Human-approved SHA-256 of serialized artifacts the code may load. Promote only via `python -m scripts.approve_artifacts`. A matching hash proves provenance, not safety: see docs/KNOWN_RISKS.md."
 }

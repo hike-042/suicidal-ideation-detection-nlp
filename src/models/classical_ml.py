@@ -1,4 +1,4 @@
-from app.artifact_integrity import read_verified, record_artifacts
+from app.artifact_integrity import read_verified, record_candidates
 import os
 import pickle
 import time
@@ -178,7 +178,7 @@ class ClassicalMLModels:
             raise ValueError(f"Model '{name}' has not been trained yet.")
         with open(path, "wb") as f:
             pickle.dump(self.trained_models[name], f)
-        record_artifacts([path], produced_by="src/models/classical_ml.py")
+        record_candidates([path], produced_by="src/models/classical_ml.py")
         print(f"Saved {name} -> {path}")
 
     def load_model(self, name, path):
@@ -194,7 +194,7 @@ class ClassicalMLModels:
             path = os.path.join(directory, f"{name}.pkl")
             with open(path, "wb") as f:
                 pickle.dump(model, f)
-            record_artifacts([path], produced_by="src/models/classical_ml.py")
+            record_candidates([path], produced_by="src/models/classical_ml.py")
             print(f"Saved {name} -> {path}")
         meta = {
             "training_times": self.training_times,

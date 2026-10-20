@@ -4,7 +4,7 @@ demo.py - Interactive CLI demo for 3-class suicidal ideation detection.
 
 import io
 
-from app.artifact_integrity import read_verified, record_artifacts
+from app.artifact_integrity import read_verified, record_candidates
 from pathlib import Path
 import warnings
 

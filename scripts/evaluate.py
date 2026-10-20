@@ -4,7 +4,7 @@ evaluate.py - Evaluation script for saved 3-class models.
 
 import io
 
-from app.artifact_integrity import read_verified, record_artifacts
+from app.artifact_integrity import read_verified, record_candidates
 import argparse
 import json
 import sys
