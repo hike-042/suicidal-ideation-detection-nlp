@@ -27,7 +27,7 @@ outputs/
 # Tests
 tests/
 
-# Heavy requirements file (Vercel uses requirements-vercel.txt instead)
+# Heavy requirements file (Vercel uses requirements-runtime.txt instead)
 requirements.txt
 
 # Docs & notes
