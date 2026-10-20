@@ -237,14 +237,17 @@ class KeywordPreFilter:
         or None if it should be passed to AI agents.
         """
         normalized = expand_generation_language(text)
-        lower = f"{normalized.lower()} | {text.lower()}"  # dual view: raw + normalized
+        lower = normalized.lower()
+        # Phrase matching also checks the raw text (the lexicon may have rewritten
+        # the phrase); context dampeners below stay on the normalized view only.
+        views = (lower, text.lower())
         fictional_context = any(pattern.search(lower) for pattern in _FICTIONAL_CONTEXT_PATTERNS)
         humor_context = _has_humor_context_prefilter(lower)
 
         # --- Harm to others ---
         matched_harm_to_others = [
             p for p in _HIGH_RISK_HARM_TO_OTHERS_PHRASES
-            if p in lower and not _is_negated_prefilter(lower, p)
+            if any(p in v and not _is_negated_prefilter(v, p) for v in views)
         ]
         if matched_harm_to_others and not fictional_context:
             score = min(80 + len(matched_harm_to_others) * 5, 99)
@@ -261,7 +264,7 @@ class KeywordPreFilter:
         # Skip if all matches are negated; apply humor dampening
         matched_high = [
             p for p in _HIGH_RISK_PHRASES
-            if p in lower and not _is_negated_prefilter(lower, p)
+            if any(p in v and not _is_negated_prefilter(v, p) for v in views)
         ]
         if matched_high:
             # If humor context and no strong planning/farewell phrase, pass to AI
@@ -287,7 +290,7 @@ class KeywordPreFilter:
         # --- Moderate risk signals (require 2+ or 1 very strong indirect phrase) ---
         matched_moderate = [
             p for p in _MODERATE_RISK_PHRASES
-            if p in lower and not _is_negated_prefilter(lower, p)
+            if any(p in v and not _is_negated_prefilter(v, p) for v in views)
         ]
         # Single-hit strong indirect ideation phrases are enough alone
         strong_moderate = {

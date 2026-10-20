@@ -439,12 +439,15 @@ def analyze_signals(text: str, raw_text: str | None = None) -> dict:
         _normalize(v) for v in (normalized, text or "", raw_text or "") if v.strip()
     )) or [""]
     lowered = " | ".join(views)
-    fictional_context = _find_regex_matches(lowered, _FICTIONAL_CONTEXT_PATTERNS)
-    humor_context = _has_humor_context(lowered)
+    # Dampeners (fiction, humor, certainty, urgency) read only the canonical
+    # normalized view, so the extra raw view can add signals but never suppress.
+    canonical = views[0]
+    fictional_context = _find_regex_matches(canonical, _FICTIONAL_CONTEXT_PATTERNS)
+    humor_context = _has_humor_context(canonical)
 
     # ── Context layers (run once, used across all categories) ─────────────
-    intent_certainty = _detect_intent_certainty(lowered)   # "high" / "medium" / "low"
-    temporal_urgency = _detect_temporal_urgency(lowered)   # True / False
+    intent_certainty = _detect_intent_certainty(canonical)   # "high" / "medium" / "low"
+    temporal_urgency = _detect_temporal_urgency(canonical)   # True / False
 
     detected = []
     score = 0
