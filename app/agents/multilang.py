@@ -229,6 +229,13 @@ _TRANSLATIONS: dict[str, dict[str, str]] = {
 # Public API
 # ---------------------------------------------------------------------------
 
+# Compiled once at import (per-call compilation thrashed re's cache).
+_TRANSLATION_RULES: dict[str, tuple[tuple[re.Pattern[str], str], ...]] = {
+    lang: tuple((re.compile(re.escape(phrase), re.IGNORECASE), english) for phrase, english in table.items())
+    for lang, table in _TRANSLATIONS.items()
+}
+
+
 def normalize_multilang(text: str) -> tuple[str, str]:
     """
     Detect language and translate known risk phrases to English.
@@ -247,12 +254,12 @@ def normalize_multilang(text: str) -> tuple[str, str]:
     if lang == "en":
         return "en", text
 
-    translations = _TRANSLATIONS.get(lang, {})
-    if not translations:
+    rules = _TRANSLATION_RULES.get(lang, ())
+    if not rules:
         return lang, text
 
     result = text
-    for phrase, english in translations.items():
-        result = re.sub(re.escape(phrase), english, result, flags=re.IGNORECASE)
+    for pattern, english in rules:
+        result = pattern.sub(english, result)
 
     return lang, result

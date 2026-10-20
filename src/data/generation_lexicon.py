@@ -409,6 +409,19 @@ _MERGED_PHRASE_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 
+# Compiled once at import. Building hundreds of patterns per call overflowed
+# re's internal cache (~512 entries) and caused 10+ ms p99 spikes.
+# Longest first, so "unalive myself" wins over "unalive".
+_PHRASE_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = tuple(
+    (re.compile(re.escape(phrase), re.IGNORECASE), phrase, replacement)
+    for phrase, replacement in sorted(_PHRASE_REPLACEMENTS.items(), key=lambda kv: -len(kv[0]))
+)
+_SLANG_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = tuple(
+    (re.compile(rf"(?<!\w){re.escape(token)}(?!\w)", re.IGNORECASE), token, replacement)
+    for token, replacement in sorted(_SLANG_REPLACEMENTS.items(), key=lambda kv: -len(kv[0]))
+)
+
+
 def normalize_generation_language(text: str) -> dict:
     """
     Expand slang, emojis, and generation-specific wording into clearer English.
@@ -463,9 +476,8 @@ def normalize_generation_language(text: str) -> dict:
             })
 
     # ── Stage 4: multi-word phrase replacements ───────────────────────────
-    # Longest first, so "unalive myself" wins over "unalive".
-    for phrase, replacement in sorted(_PHRASE_REPLACEMENTS.items(), key=lambda kv: -len(kv[0])):
-        expanded, count = re.subn(re.escape(phrase), replacement, expanded, flags=re.IGNORECASE)
+    for pattern, phrase, replacement in _PHRASE_RULES:
+        expanded, count = pattern.subn(replacement, expanded)
         if count:
             fixes.append({
                 "kind": "phrase_rewrite",
@@ -475,9 +487,8 @@ def normalize_generation_language(text: str) -> dict:
             })
 
     # ── Stage 5: token-level slang (word-boundary guarded) ───────────────
-    for token, replacement in sorted(_SLANG_REPLACEMENTS.items(), key=lambda kv: -len(kv[0])):
-        pattern = rf"(?<!\w){re.escape(token)}(?!\w)"
-        expanded, count = re.subn(pattern, replacement, expanded, flags=re.IGNORECASE)
+    for pattern, token, replacement in _SLANG_RULES:
+        expanded, count = pattern.subn(replacement, expanded)
         if count:
             fixes.append({
                 "kind": "slang_expansion",

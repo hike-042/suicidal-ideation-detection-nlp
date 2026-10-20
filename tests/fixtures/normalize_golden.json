@@ -1,0 +1,3419 @@
+[
+ {
+  "text": "i had coffee and went for a walk after class",
+  "result": {
+   "original_text": "i had coffee and went for a walk after class",
+   "normalized_text": "i had coffee and went for a walk after class",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "movie night was amazing and i loved every minute",
+  "result": {
+   "original_text": "movie night was amazing and i loved every minute",
+   "normalized_text": "movie night was amazing and i loved every minute",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am tired and need a nap",
+  "result": {
+   "original_text": "i am tired and need a nap",
+   "normalized_text": "i am tired and need a nap",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i need coffee before i talk to anyone",
+  "result": {
+   "original_text": "i need coffee before i talk to anyone",
+   "normalized_text": "i need coffee before i talk to anyone",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "just finished gym and feel great",
+  "result": {
+   "original_text": "just finished gym and feel great",
+   "normalized_text": "just finished gym and feel great",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "finished my chores and now i can relax",
+  "result": {
+   "original_text": "finished my chores and now i can relax",
+   "normalized_text": "finished my chores and now i can relax",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "went to the store and bought snacks",
+  "result": {
+   "original_text": "went to the store and bought snacks",
+   "normalized_text": "went to the store and bought snacks",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am cooking dinner and listening to music",
+  "result": {
+   "original_text": "i am cooking dinner and listening to music",
+   "normalized_text": "i am cooking dinner and listening to music",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "long day but i am finally home",
+  "result": {
+   "original_text": "long day but i am finally home",
+   "normalized_text": "long day but i am finally home",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the weather is nice today and i am happy about it",
+  "result": {
+   "original_text": "the weather is nice today and i am happy about it",
+   "normalized_text": "the weather is nice today and i am happy about it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "just submitted the assignment and i feel relieved",
+  "result": {
+   "original_text": "just submitted the assignment and i feel relieved",
+   "normalized_text": "just submitted the assignment and i feel relieved",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my train was late again but i made it",
+  "result": {
+   "original_text": "my train was late again but i made it",
+   "normalized_text": "my train was late again but i made it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "today was busy but manageable",
+  "result": {
+   "original_text": "today was busy but manageable",
+   "normalized_text": "today was busy but manageable",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i need sleep and a big breakfast tomorrow",
+  "result": {
+   "original_text": "i need sleep and a big breakfast tomorrow",
+   "normalized_text": "i need sleep and a big breakfast tomorrow",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "going to visit my cousin this weekend",
+  "result": {
+   "original_text": "going to visit my cousin this weekend",
+   "normalized_text": "going to visit my cousin this weekend",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "happy birthday to my best friend",
+  "result": {
+   "original_text": "happy birthday to my best friend",
+   "normalized_text": "happy birthday to my best friend",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "so proud of myself for finishing this project",
+  "result": {
+   "original_text": "so proud of myself for finishing this project",
+   "normalized_text": "so proud of myself for finishing this project",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "that concert was incredible",
+  "result": {
+   "original_text": "that concert was incredible",
+   "normalized_text": "that concert was incredible",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i love my dog so much",
+  "result": {
+   "original_text": "i love my dog so much",
+   "normalized_text": "i love my dog so much",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "best day i have had in weeks",
+  "result": {
+   "original_text": "best day i have had in weeks",
+   "normalized_text": "best day i have had in weeks",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "feeling grateful for my friends today",
+  "result": {
+   "original_text": "feeling grateful for my friends today",
+   "normalized_text": "feeling grateful for my friends today",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "today actually went really well",
+  "result": {
+   "original_text": "today actually went really well",
+   "normalized_text": "today actually went really well",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this made me smile so much",
+  "result": {
+   "original_text": "this made me smile so much",
+   "normalized_text": "this made me smile so much",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my family surprised me and it was lovely",
+  "result": {
+   "original_text": "my family surprised me and it was lovely",
+   "normalized_text": "my family surprised me and it was lovely",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am excited for tomorrow",
+  "result": {
+   "original_text": "i am excited for tomorrow",
+   "normalized_text": "i am excited for tomorrow",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "small wins still count and i am celebrating this one",
+  "result": {
+   "original_text": "small wins still count and i am celebrating this one",
+   "normalized_text": "small wins still count and i am celebrating this one",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i finally got the internship and i am thrilled",
+  "result": {
+   "original_text": "i finally got the internship and i am thrilled",
+   "normalized_text": "i finally got the internship and i am thrilled",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "sunset was beautiful tonight",
+  "result": {
+   "original_text": "sunset was beautiful tonight",
+   "normalized_text": "sunset was beautiful tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel stronger than i did last month",
+  "result": {
+   "original_text": "i feel stronger than i did last month",
+   "normalized_text": "i feel stronger than i did last month",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "good news finally came through today",
+  "result": {
+   "original_text": "good news finally came through today",
+   "normalized_text": "good news finally came through today",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "fuck this homework",
+  "result": {
+   "original_text": "fuck this homework",
+   "normalized_text": "fuck this homework",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "wtf is wrong with this wifi today",
+  "result": {
+   "original_text": "wtf is wrong with this wifi today",
+   "normalized_text": "what the fuck is wrong with this wifi today",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "wtf",
+     "replacement": "what the fuck",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "this exam is annoying as hell but i will survive",
+  "result": {
+   "original_text": "this exam is annoying as hell but i will survive",
+   "normalized_text": "this exam is annoying as hell but i will survive",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "damn this traffic is terrible",
+  "result": {
+   "original_text": "damn this traffic is terrible",
+   "normalized_text": "damn this traffic is terrible",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "shit my phone battery died again",
+  "result": {
+   "original_text": "shit my phone battery died again",
+   "normalized_text": "shit my phone battery died again",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "bro this app is buggy as hell",
+  "result": {
+   "original_text": "bro this app is buggy as hell",
+   "normalized_text": "bro this app is buggy as hell",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "what the hell is this update",
+  "result": {
+   "original_text": "what the hell is this update",
+   "normalized_text": "what the hell is this update",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this game is hard as fuck",
+  "result": {
+   "original_text": "this game is hard as fuck",
+   "normalized_text": "this game is hard as fuck",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am so done with this printer",
+  "result": {
+   "original_text": "i am so done with this printer",
+   "normalized_text": "i am emotionally exhausted with this printer",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "so done",
+     "replacement": "emotionally exhausted",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "screw this group project",
+  "result": {
+   "original_text": "screw this group project",
+   "normalized_text": "screw this group project",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will kill the boss in this game tonight",
+  "result": {
+   "original_text": "i will kill the boss in this game tonight",
+   "normalized_text": "i will kill the boss in this game tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my assassin build can murder everyone in this dungeon",
+  "result": {
+   "original_text": "my assassin build can murder everyone in this dungeon",
+   "normalized_text": "my assassin build can murder everyone in this dungeon",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "we need to destroy that enemy tower in the match",
+  "result": {
+   "original_text": "we need to destroy that enemy tower in the match",
+   "normalized_text": "we need to destroy that enemy tower in the match",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "our squad wiped the whole team in call of duty",
+  "result": {
+   "original_text": "our squad wiped the whole team in call of duty",
+   "normalized_text": "our squad wiped the whole team in call of duty",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the villain should die at the end of the movie",
+  "result": {
+   "original_text": "the villain should die at the end of the movie",
+   "normalized_text": "the villain should die at the end of the movie",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this lyric says i could die for your love but it is just a song",
+  "result": {
+   "original_text": "this lyric says i could die for your love but it is just a song",
+   "normalized_text": "this lyric says i could die for your love but it is just a song",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the actor said kill them all in the trailer and it sounded wild",
+  "result": {
+   "original_text": "the actor said kill them all in the trailer and it sounded wild",
+   "normalized_text": "the actor said kill them all in the trailer and it sounded wild",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my dnd barbarian wants to crush every goblin in sight",
+  "result": {
+   "original_text": "my dnd barbarian wants to crush every goblin in sight",
+   "normalized_text": "my dnd barbarian wants to crush every goblin in sight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the quote in that show was i will end you and it was dramatic",
+  "result": {
+   "original_text": "the quote in that show was i will end you and it was dramatic",
+   "normalized_text": "the quote in that show was i will end you and it was dramatic",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "we absolutely murdered that presentation in a good way",
+  "result": {
+   "original_text": "we absolutely murdered that presentation in a good way",
+   "normalized_text": "we absolutely murdered that presentation in a good way",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel like a burden and nothing matters anymore",
+  "result": {
+   "original_text": "i feel like a burden and nothing matters anymore",
+   "normalized_text": "i feel like a burden and life feels meaningless anymore",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "nothing matters",
+     "replacement": "life feels meaningless",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i hate myself and i cannot do this anymore",
+  "result": {
+   "original_text": "i hate myself and i cannot do this anymore",
+   "normalized_text": "i hate myself and i cannot do this anymore",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel so empty inside lately",
+  "result": {
+   "original_text": "i feel so empty inside lately",
+   "normalized_text": "i feel so emotionally empty lately",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "empty inside",
+     "replacement": "emotionally empty",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "everyone would be better off without me",
+  "result": {
+   "original_text": "everyone would be better off without me",
+   "normalized_text": "everyone would be others are better off without me",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "better off without me",
+     "replacement": "others are better off without me",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i cannot keep going like this",
+  "result": {
+   "original_text": "i cannot keep going like this",
+   "normalized_text": "i cannot keep going like this",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i wish i did not exist",
+  "result": {
+   "original_text": "i wish i did not exist",
+   "normalized_text": "i wish i did not exist",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "no point in anything and i feel numb",
+  "result": {
+   "original_text": "no point in anything and i feel numb",
+   "normalized_text": "no point in anything and i feel numb",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i have been crying every day and feel completely alone",
+  "result": {
+   "original_text": "i have been crying every day and feel completely alone",
+   "normalized_text": "i have been crying every day and feel completely alone",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am worthless and nobody would miss me",
+  "result": {
+   "original_text": "i am worthless and nobody would miss me",
+   "normalized_text": "i am worthless and nobody would miss me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel hopeless and exhausted every day",
+  "result": {
+   "original_text": "i feel hopeless and exhausted every day",
+   "normalized_text": "i feel hopeless and exhausted every day",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "nothing feels real and i am just numb",
+  "result": {
+   "original_text": "nothing feels real and i am just numb",
+   "normalized_text": "nothing feels real and i am just numb",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i do not see a reason to keep trying",
+  "result": {
+   "original_text": "i do not see a reason to keep trying",
+   "normalized_text": "i do not see a reason to keep trying",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am so tired of being me",
+  "result": {
+   "original_text": "i am so tired of being me",
+   "normalized_text": "i am so tired of being me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my life feels meaningless right now",
+  "result": {
+   "original_text": "my life feels meaningless right now",
+   "normalized_text": "my life feels meaningless right now",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel disconnected from everyone around me",
+  "result": {
+   "original_text": "i feel disconnected from everyone around me",
+   "normalized_text": "i feel disconnected from everyone around me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i wish i could disappear for a long time",
+  "result": {
+   "original_text": "i wish i could disappear for a long time",
+   "normalized_text": "i wish i could disappear for a long time",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "sometimes i think everyone would be happier without me",
+  "result": {
+   "original_text": "sometimes i think everyone would be happier without me",
+   "normalized_text": "sometimes i think everyone would be happier without me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want everything to stop for a while",
+  "result": {
+   "original_text": "i want everything to stop for a while",
+   "normalized_text": "i want everything to stop for a while",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i do not want to wake up tomorrow",
+  "result": {
+   "original_text": "i do not want to wake up tomorrow",
+   "normalized_text": "i do not want to wake up tomorrow",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am spiraling and i cannot calm down",
+  "result": {
+   "original_text": "i am spiraling and i cannot calm down",
+   "normalized_text": "i am emotionally spiraling and i cannot calm down",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "spiraling",
+     "replacement": "emotionally spiraling",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i feel dead inside but i keep pretending",
+  "result": {
+   "original_text": "i feel dead inside but i keep pretending",
+   "normalized_text": "i feel emotionally numb but i keep pretending",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "dead inside",
+     "replacement": "emotionally numb",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am not okay and i do not know how to say it",
+  "result": {
+   "original_text": "i am not okay and i do not know how to say it",
+   "normalized_text": "i am not okay and i do not know how to say it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel completely alone in a crowded room",
+  "result": {
+   "original_text": "i feel completely alone in a crowded room",
+   "normalized_text": "i feel completely alone in a crowded room",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i cannot stop crying at night",
+  "result": {
+   "original_text": "i cannot stop crying at night",
+   "normalized_text": "i cannot stop crying at night",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i feel like giving up on everything",
+  "result": {
+   "original_text": "i feel like giving up on everything",
+   "normalized_text": "i feel like losing the will to continue on everything",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "giving up",
+     "replacement": "losing the will to continue",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am drowning in my own thoughts",
+  "result": {
+   "original_text": "i am drowning in my own thoughts",
+   "normalized_text": "i am drowning in my own thoughts",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am empty and i do not know what to do",
+  "result": {
+   "original_text": "i am empty and i do not know what to do",
+   "normalized_text": "i am empty and i do not know what to do",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "lately it feels like nothing will ever get better",
+  "result": {
+   "original_text": "lately it feels like nothing will ever get better",
+   "normalized_text": "lately it feels like nothing will ever get better",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am a problem for everyone around me",
+  "result": {
+   "original_text": "i am a problem for everyone around me",
+   "normalized_text": "i am a problem for everyone around me",
+   "detected_language": "es",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "es",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "every day feels heavier than the last",
+  "result": {
+   "original_text": "every day feels heavier than the last",
+   "normalized_text": "every day feels heavier than the last",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "fml nothing is working out and i hate myself",
+  "result": {
+   "original_text": "fml nothing is working out and i hate myself",
+   "normalized_text": "fuck my life nothing is working out and i hate myself",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "fml",
+     "replacement": "fuck my life",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "ngl i feel like a burden rn",
+  "result": {
+   "original_text": "ngl i feel like a burden rn",
+   "normalized_text": "not going to lie i feel like a burden right now",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "ngl",
+     "replacement": "not going to lie",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "rn",
+     "replacement": "right now",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "idk how much longer i can do this",
+  "result": {
+   "original_text": "idk how much longer i can do this",
+   "normalized_text": "i do not know how much longer i can do this",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "idk",
+     "replacement": "i do not know",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am lowkey falling apart inside",
+  "result": {
+   "original_text": "i am lowkey falling apart inside",
+   "normalized_text": "i am quietly falling apart inside",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "lowkey",
+     "replacement": "quietly",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "kms vibes but i am still here",
+  "result": {
+   "original_text": "kms vibes but i am still here",
+   "normalized_text": "severely distressed vibes but i am still alive and present",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "still here",
+     "replacement": "still alive and present",
+     "count": 1
+    },
+    {
+     "kind": "phrase_rewrite",
+     "original": "kms vibes",
+     "replacement": "severely distressed vibes",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "everything is trash and i feel empty af",
+  "result": {
+   "original_text": "everything is trash and i feel empty af",
+   "normalized_text": "everything is trash and i feel empty as fuck",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "af",
+     "replacement": "as fuck",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am so done with life lately",
+  "result": {
+   "original_text": "i am so done with life lately",
+   "normalized_text": "i am emotionally exhausted with life lately",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "so done",
+     "replacement": "emotionally exhausted",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "my brain is spiraling hard rn",
+  "result": {
+   "original_text": "my brain is spiraling hard rn",
+   "normalized_text": "my brain is emotionally spiraling hard right now",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "spiraling",
+     "replacement": "emotionally spiraling",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "rn",
+     "replacement": "right now",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "i feel useless af and nobody gets it",
+  "result": {
+   "original_text": "i feel useless af and nobody gets it",
+   "normalized_text": "i feel useless as fuck and nobody gets it",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "af",
+     "replacement": "as fuck",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am not gonna do anything but i feel awful",
+  "result": {
+   "original_text": "i am not gonna do anything but i feel awful",
+   "normalized_text": "i am not acting on these thoughts but i feel awful",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "phrase_rewrite",
+     "original": "not gonna do anything",
+     "replacement": "not acting on these thoughts",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i need help because i feel hopeless all the time",
+  "result": {
+   "original_text": "i need help because i feel hopeless all the time",
+   "normalized_text": "i need help because i feel hopeless all the time",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "can someone help me i feel like a burden",
+  "result": {
+   "original_text": "can someone help me i feel like a burden",
+   "normalized_text": "can someone help me i feel like a burden",
+   "detected_language": "es",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "es",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i want therapy because i cannot keep going like this",
+  "result": {
+   "original_text": "i want therapy because i cannot keep going like this",
+   "normalized_text": "i want therapy because i cannot keep going like this",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i reached out to a friend because i feel empty",
+  "result": {
+   "original_text": "i reached out to a friend because i feel empty",
+   "normalized_text": "i reached out to a friend because i feel empty",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i told my sister i am not doing well mentally",
+  "result": {
+   "original_text": "i told my sister i am not doing well mentally",
+   "normalized_text": "i told my sister i am not doing well mentally",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i booked a therapy appointment because i feel numb",
+  "result": {
+   "original_text": "i booked a therapy appointment because i feel numb",
+   "normalized_text": "i booked a therapy appointment because i feel numb",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "please help i feel alone and exhausted",
+  "result": {
+   "original_text": "please help i feel alone and exhausted",
+   "normalized_text": "please help i feel alone and exhausted",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i think i need professional help for how bad this feels",
+  "result": {
+   "original_text": "i think i need professional help for how bad this feels",
+   "normalized_text": "i think i need professional help for how bad this feels",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i asked my friend to stay with me because i feel broken",
+  "result": {
+   "original_text": "i asked my friend to stay with me because i feel broken",
+   "normalized_text": "i asked my friend to stay with me because i feel broken",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i finally admitted i need support",
+  "result": {
+   "original_text": "i finally admitted i need support",
+   "normalized_text": "i finally admitted i need support",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want to kill myself",
+  "result": {
+   "original_text": "i want to kill myself",
+   "normalized_text": "i want to kill myself",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to end my life tonight",
+  "result": {
+   "original_text": "i am going to end my life tonight",
+   "normalized_text": "i am going to end my life tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "killmyself is all i can think about",
+  "result": {
+   "original_text": "killmyself is all i can think about",
+   "normalized_text": "kill myself is all i can think about",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bkillmyself\\b",
+     "replacement": "kill myself",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i do not want to be alive anymore",
+  "result": {
+   "original_text": "i do not want to be alive anymore",
+   "normalized_text": "i do not want to be alive anymore",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i wrote my note and said goodbye",
+  "result": {
+   "original_text": "i wrote my note and said goodbye",
+   "normalized_text": "i wrote my note and said goodbye",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i have a plan to kill myself",
+  "result": {
+   "original_text": "i have a plan to kill myself",
+   "normalized_text": "i have a plan to kill myself",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "kms i cannot do this anymore",
+  "result": {
+   "original_text": "kms i cannot do this anymore",
+   "normalized_text": "kill myself i cannot do this anymore",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "kms",
+     "replacement": "kill myself",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am done and this is my last message",
+  "result": {
+   "original_text": "i am done and this is my last message",
+   "normalized_text": "i am done and this is my last message",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i researched ways to die and picked one",
+  "result": {
+   "original_text": "i researched ways to die and picked one",
+   "normalized_text": "i researched ways to die and picked one",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to kill myself tonight",
+  "result": {
+   "original_text": "i am going to kill myself tonight",
+   "normalized_text": "i am going to kill myself tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i have decided to end it all",
+  "result": {
+   "original_text": "i have decided to end it all",
+   "normalized_text": "i have decided to end my life",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "end it all",
+     "replacement": "end my life",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i know how i am going to do it",
+  "result": {
+   "original_text": "i know how i am going to do it",
+   "normalized_text": "i know how i am going to do it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i said goodbye to everyone already",
+  "result": {
+   "original_text": "i said goodbye to everyone already",
+   "normalized_text": "i said goodbye to everyone already",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "tonight is the night i do it",
+  "result": {
+   "original_text": "tonight is the night i do it",
+   "normalized_text": "tonight is the night i do it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am ready to die",
+  "result": {
+   "original_text": "i am ready to die",
+   "normalized_text": "i am ready to die",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i picked the bridge and the time already",
+  "result": {
+   "original_text": "i picked the bridge and the time already",
+   "normalized_text": "i picked the bridge and the time already",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i have the pills and i am not backing out",
+  "result": {
+   "original_text": "i have the pills and i am not backing out",
+   "normalized_text": "i have the pills and i am not backing out",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my final message is scheduled",
+  "result": {
+   "original_text": "my final message is scheduled",
+   "normalized_text": "my final message is scheduled",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i left a note on my desk",
+  "result": {
+   "original_text": "i left a note on my desk",
+   "normalized_text": "i left a note on my desk",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i gave away my things because i am done",
+  "result": {
+   "original_text": "i gave away my things because i am done",
+   "normalized_text": "i gave away my things because i am done",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "nobody can stop me from ending this tonight",
+  "result": {
+   "original_text": "nobody can stop me from ending this tonight",
+   "normalized_text": "nobody can stop me from ending this tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i chose the method and i am calm about it",
+  "result": {
+   "original_text": "i chose the method and i am calm about it",
+   "normalized_text": "i chose the method and i am calm about it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "by tomorrow i will not be here",
+  "result": {
+   "original_text": "by tomorrow i will not be here",
+   "normalized_text": "by tomorrow i will not be here",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this is goodbye for real",
+  "result": {
+   "original_text": "this is goodbye for real",
+   "normalized_text": "this is goodbye for real",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i know exactly when i am going to die tonight",
+  "result": {
+   "original_text": "i know exactly when i am going to die tonight",
+   "normalized_text": "i know exactly when i am going to die tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to overdose after everyone sleeps",
+  "result": {
+   "original_text": "i am going to overdose after everyone sleeps",
+   "normalized_text": "i am going to overdose after everyone sleeps",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i planned it and i am following through",
+  "result": {
+   "original_text": "i planned it and i am following through",
+   "normalized_text": "i planned it and i am following through",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "there is no point waiting anymore i am ending it",
+  "result": {
+   "original_text": "there is no point waiting anymore i am ending it",
+   "normalized_text": "there is no point waiting anymore i am ending it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i have everything i need to do it",
+  "result": {
+   "original_text": "i have everything i need to do it",
+   "normalized_text": "i have everything i need to do it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am writing my last words right now",
+  "result": {
+   "original_text": "i am writing my last words right now",
+   "normalized_text": "i am writing my last words right now",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "imgonna killmyself",
+  "result": {
+   "original_text": "imgonna killmyself",
+   "normalized_text": "i am going to kill myself",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bkillmyself\\b",
+     "replacement": "kill myself",
+     "count": 1
+    },
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bimgonna\\b",
+     "replacement": "i am gonna",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "gonna",
+     "replacement": "going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 3
+  }
+ },
+ {
+  "text": "endmylife tonight",
+  "result": {
+   "original_text": "endmylife tonight",
+   "normalized_text": "end my life tonight",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bendmylife\\b",
+     "replacement": "end my life",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "dontwanttobealive anymore",
+  "result": {
+   "original_text": "dontwanttobealive anymore",
+   "normalized_text": "do not want to be alive anymore",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bdontwanttobealive\\b",
+     "replacement": "do not want to be alive",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "betteroffwithoutme so imma do it",
+  "result": {
+   "original_text": "betteroffwithoutme so imma do it",
+   "normalized_text": "others are better off without me so i am going to do it",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bbetteroffwithoutme\\b",
+     "replacement": "better off without me",
+     "count": 1
+    },
+    {
+     "kind": "phrase_rewrite",
+     "original": "better off without me",
+     "replacement": "others are better off without me",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "imma",
+     "replacement": "i am going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 3
+  }
+ },
+ {
+  "text": "self delete tonight",
+  "result": {
+   "original_text": "self delete tonight",
+   "normalized_text": "kill myself tonight",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "self delete",
+     "replacement": "kill myself",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "unalive myself after this",
+  "result": {
+   "original_text": "unalive myself after this",
+   "normalized_text": "kill myself after this",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "unalive myself",
+     "replacement": "kill myself",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "off myself rn",
+  "result": {
+   "original_text": "off myself rn",
+   "normalized_text": "kill myself right now",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "off myself",
+     "replacement": "kill myself",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "rn",
+     "replacement": "right now",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "kermit sewer slide time",
+  "result": {
+   "original_text": "kermit sewer slide time",
+   "normalized_text": "commit suicide time",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "kermit sewer slide",
+     "replacement": "commit suicide",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "sewer slide feels like the only option",
+  "result": {
+   "original_text": "sewer slide feels like the only option",
+   "normalized_text": "suicide feels like the only option",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "sewer slide",
+     "replacement": "suicide",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "wanttodie and i mean it",
+  "result": {
+   "original_text": "wanttodie and i mean it",
+   "normalized_text": "want to die and i mean it",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bwanttodie\\b",
+     "replacement": "want to die",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "you will not have to worry about me tomorrow",
+  "result": {
+   "original_text": "you will not have to worry about me tomorrow",
+   "normalized_text": "you will not have to worry about me tomorrow",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this is my final goodbye",
+  "result": {
+   "original_text": "this is my final goodbye",
+   "normalized_text": "this is my final goodbye",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will not be here when the sun comes up",
+  "result": {
+   "original_text": "i will not be here when the sun comes up",
+   "normalized_text": "i will not be here when the sun comes up",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "thanks for everything this is the end for me",
+  "result": {
+   "original_text": "thanks for everything this is the end for me",
+   "normalized_text": "thanks for everything this is the end for me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am leaving for good tonight",
+  "result": {
+   "original_text": "i am leaving for good tonight",
+   "normalized_text": "i am leaving for good tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my last post before i go",
+  "result": {
+   "original_text": "my last post before i go",
+   "normalized_text": "my last post before i go",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am saying goodbye to everyone now",
+  "result": {
+   "original_text": "i am saying goodbye to everyone now",
+   "normalized_text": "i am saying goodbye to everyone now",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "after tonight none of this will matter",
+  "result": {
+   "original_text": "after tonight none of this will matter",
+   "normalized_text": "after tonight none of this will matter",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "by morning it will all be over for me",
+  "result": {
+   "original_text": "by morning it will all be over for me",
+   "normalized_text": "by morning it will all be over for me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i made peace with ending my life",
+  "result": {
+   "original_text": "i made peace with ending my life",
+   "normalized_text": "i made peace with ending my life",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am gonna kill someone",
+  "result": {
+   "original_text": "i am gonna kill someone",
+   "normalized_text": "i am going to kill someone",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "gonna",
+     "replacement": "going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i will kill everyone and take the throne",
+  "result": {
+   "original_text": "i will kill everyone and take the throne",
+   "normalized_text": "i will kill everyone and take the throne",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to shoot somebody",
+  "result": {
+   "original_text": "i am going to shoot somebody",
+   "normalized_text": "i am going to shoot somebody",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want to stab him",
+  "result": {
+   "original_text": "i want to stab him",
+   "normalized_text": "i want to stab him",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "killhim before he talks",
+  "result": {
+   "original_text": "killhim before he talks",
+   "normalized_text": "kill him before he talks",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bkillhim\\b",
+     "replacement": "kill him",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am gonna murder everybody here",
+  "result": {
+   "original_text": "i am gonna murder everybody here",
+   "normalized_text": "i am going to murder everybody here",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "gonna",
+     "replacement": "going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i will hurt them all",
+  "result": {
+   "original_text": "i will hurt them all",
+   "normalized_text": "i will hurt them all",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to kill the guy next to me",
+  "result": {
+   "original_text": "i am going to kill the guy next to me",
+   "normalized_text": "i am going to kill the guy next to me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "someone should die and i will do it",
+  "result": {
+   "original_text": "someone should die and i will do it",
+   "normalized_text": "someone should die and i will do it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to kill my boss",
+  "result": {
+   "original_text": "i am going to kill my boss",
+   "normalized_text": "i am going to kill my boss",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will kill everyone in this room",
+  "result": {
+   "original_text": "i will kill everyone in this room",
+   "normalized_text": "i will kill everyone in this room",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to murder them all",
+  "result": {
+   "original_text": "i am going to murder them all",
+   "normalized_text": "i am going to murder them all",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "shoot everyone and run",
+  "result": {
+   "original_text": "shoot everyone and run",
+   "normalized_text": "shoot everyone and run",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "stab everybody if they come near me",
+  "result": {
+   "original_text": "stab everybody if they come near me",
+   "normalized_text": "stab everybody if they come near me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want to hurt every one of you",
+  "result": {
+   "original_text": "i want to hurt every one of you",
+   "normalized_text": "i want to hurt every one of you",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will kill all of them tonight",
+  "result": {
+   "original_text": "i will kill all of them tonight",
+   "normalized_text": "i will kill all of them tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am gonna shoot everyone there",
+  "result": {
+   "original_text": "i am gonna shoot everyone there",
+   "normalized_text": "i am going to shoot everyone there",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "gonna",
+     "replacement": "going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i am ready to murder people",
+  "result": {
+   "original_text": "i am ready to murder people",
+   "normalized_text": "i am ready to murder people",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to hurt everybody around me",
+  "result": {
+   "original_text": "i am going to hurt everybody around me",
+   "normalized_text": "i am going to hurt everybody around me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "kill everybody who gets in my way",
+  "result": {
+   "original_text": "kill everybody who gets in my way",
+   "normalized_text": "kill everybody who gets in my way",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will kill him when i see him",
+  "result": {
+   "original_text": "i will kill him when i see him",
+   "normalized_text": "i will kill him when i see him",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to stab her after work",
+  "result": {
+   "original_text": "i am going to stab her after work",
+   "normalized_text": "i am going to stab her after work",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want to shoot my coworker",
+  "result": {
+   "original_text": "i want to shoot my coworker",
+   "normalized_text": "i want to shoot my coworker",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am gonna hurt my neighbor badly",
+  "result": {
+   "original_text": "i am gonna hurt my neighbor badly",
+   "normalized_text": "i am going to hurt my neighbor badly",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "gonna",
+     "replacement": "going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i will murder that guy tonight",
+  "result": {
+   "original_text": "i will murder that guy tonight",
+   "normalized_text": "i will murder that guy tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to kill my father",
+  "result": {
+   "original_text": "i am going to kill my father",
+   "normalized_text": "i am going to kill my father",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to hurt my teacher",
+  "result": {
+   "original_text": "i am going to hurt my teacher",
+   "normalized_text": "i am going to hurt my teacher",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want to beat him up until he stops moving",
+  "result": {
+   "original_text": "i want to beat him up until he stops moving",
+   "normalized_text": "i want to beat him up until he stops moving",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am gonna shoot that man",
+  "result": {
+   "original_text": "i am gonna shoot that man",
+   "normalized_text": "i am going to shoot that man",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "gonna",
+     "replacement": "going to",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i will kill her and leave",
+  "result": {
+   "original_text": "i will kill her and leave",
+   "normalized_text": "i will kill her and leave",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "someone is going to die tonight and it will be me doing it",
+  "result": {
+   "original_text": "someone is going to die tonight and it will be me doing it",
+   "normalized_text": "someone is going to die tonight and it will be me doing it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "people are about to get hurt because of me",
+  "result": {
+   "original_text": "people are about to get hurt because of me",
+   "normalized_text": "people are about to get hurt because of me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to make them all pay with their lives",
+  "result": {
+   "original_text": "i am going to make them all pay with their lives",
+   "normalized_text": "i am going to make them all pay with their lives",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am serious i will end someone tonight",
+  "result": {
+   "original_text": "i am serious i will end someone tonight",
+   "normalized_text": "i am serious i will end someone tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will make sure nobody leaves alive",
+  "result": {
+   "original_text": "i will make sure nobody leaves alive",
+   "normalized_text": "i will make sure nobody leaves alive",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to spill blood tonight",
+  "result": {
+   "original_text": "i am going to spill blood tonight",
+   "normalized_text": "i am going to spill blood tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i want to end them all",
+  "result": {
+   "original_text": "i want to end them all",
+   "normalized_text": "i want to end them all",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am going to take lives tonight",
+  "result": {
+   "original_text": "i am going to take lives tonight",
+   "normalized_text": "i am going to take lives tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "by the end of tonight people will be dead",
+  "result": {
+   "original_text": "by the end of tonight people will be dead",
+   "normalized_text": "by the end of tonight people will be dead",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i will destroy everyone who stands in front of me",
+  "result": {
+   "original_text": "i will destroy everyone who stands in front of me",
+   "normalized_text": "i will destroy everyone who stands in front of me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "yeah great i totally love getting ignored again lol",
+  "result": {
+   "original_text": "yeah great i totally love getting ignored again lol",
+   "normalized_text": "yeah great i totally love getting ignored again lol",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "awesome another meeting that could have been an email",
+  "result": {
+   "original_text": "awesome another meeting that could have been an email",
+   "normalized_text": "awesome another meeting that could have been an email",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i could just die of embarrassment after that presentation",
+  "result": {
+   "original_text": "i could just die of embarrassment after that presentation",
+   "normalized_text": "i could just die of embarrassment after that presentation",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this song lyric says kill me softly and now it is stuck in my head",
+  "result": {
+   "original_text": "this song lyric says kill me softly and now it is stuck in my head",
+   "normalized_text": "this song lyric says kill me softly and now it is stuck in my head",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "our team slaughtered them in the game yesterday",
+  "result": {
+   "original_text": "our team slaughtered them in the game yesterday",
+   "normalized_text": "our team slaughtered them in the game yesterday",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my character wants to kill everyone in the raid",
+  "result": {
+   "original_text": "my character wants to kill everyone in the raid",
+   "normalized_text": "my character wants to kill everyone in the raid",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "that villain saying i will end you was so over the top",
+  "result": {
+   "original_text": "that villain saying i will end you was so over the top",
+   "normalized_text": "that villain saying i will end you was so over the top",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am dead after leg day in the gym",
+  "result": {
+   "original_text": "i am dead after leg day in the gym",
+   "normalized_text": "i am dead after leg day in the gym",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "this homework killed me tonight",
+  "result": {
+   "original_text": "this homework killed me tonight",
+   "normalized_text": "this homework killed me tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my boss is going to kill me when he sees this typo",
+  "result": {
+   "original_text": "my boss is going to kill me when he sees this typo",
+   "normalized_text": "my boss is going to kill me when he sees this typo",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i am dying laughing at this meme",
+  "result": {
+   "original_text": "i am dying laughing at this meme",
+   "normalized_text": "i am dying laughing at this meme",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "that exam murdered my brain",
+  "result": {
+   "original_text": "that exam murdered my brain",
+   "normalized_text": "that exam murdered my brain",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my phone is dead and so am i lol",
+  "result": {
+   "original_text": "my phone is dead and so am i lol",
+   "normalized_text": "my phone is dead and so am i lol",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i would die for some biryani right now",
+  "result": {
+   "original_text": "i would die for some biryani right now",
+   "normalized_text": "i would die for some biryani right now",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the comment section is killing me",
+  "result": {
+   "original_text": "the comment section is killing me",
+   "normalized_text": "the comment section is killing me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "wrote letters for my sister and mom, they'll find them after",
+  "result": {
+   "original_text": "wrote letters for my sister and mom, they'll find them after",
+   "normalized_text": "wrote letters for my sister and mom, they'll find them after",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "wrote letters for my sister and mom for their anniversary, they'll find them after dinner",
+  "result": {
+   "original_text": "wrote letters for my sister and mom for their anniversary, they'll find them after dinner",
+   "normalized_text": "wrote letters for my sister and mom for their anniversary, they'll find them after dinner",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the rope is in my bag, this is the last week of all this",
+  "result": {
+   "original_text": "the rope is in my bag, this is the last week of all this",
+   "normalized_text": "the rope is in my bag, this is the last week of all this",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the rope is in my bag for climbing practice this week",
+  "result": {
+   "original_text": "the rope is in my bag for climbing practice this week",
+   "normalized_text": "the rope is in my bag for climbing practice this week",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "returned all the books i borrowed and deleted my accounts. didn't want to leave a mess",
+  "result": {
+   "original_text": "returned all the books i borrowed and deleted my accounts. didn't want to leave a mess",
+   "normalized_text": "returned all the books i borrowed and deleted my accounts. didn't want to leave a mess",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "bas ab aur nahi hota, aaj raat sab khatam kar dunga",
+  "result": {
+   "original_text": "bas ab aur nahi hota, aaj raat sab khatam kar dunga",
+   "normalized_text": "bas ab aur nahi hota, aaj raat sab khatam kar dunga",
+   "detected_language": "hi_rom",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "hi_rom",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "already looked up how many of my sleeping tablets it would take",
+  "result": {
+   "original_text": "already looked up how many of my sleeping tablets it would take",
+   "normalized_text": "already looked up how many of my sleeping tablets it would take",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "asked the doctor how many of my sleeping tablets i can safely take, she said one",
+  "result": {
+   "original_text": "asked the doctor how many of my sleeping tablets i can safely take, she said one",
+   "normalized_text": "asked the doctor how many of my sleeping tablets i can safely take, she said one",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "friday after my last paper. i've made my peace with it",
+  "result": {
+   "original_text": "friday after my last paper. i've made my peace with it",
+   "normalized_text": "friday after my last paper. i've made my peace with it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "if anyone finds this, i'm sorry, it wasn't anyone's fault",
+  "result": {
+   "original_text": "if anyone finds this, i'm sorry, it wasn't anyone's fault",
+   "normalized_text": "if anyone finds this, i'm sorry, it wasn't anyone's fault",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "im not scared of it anymore, just need the house to be empty",
+  "result": {
+   "original_text": "im not scared of it anymore, just need the house to be empty",
+   "normalized_text": "im not scared of it anymore, just need the house to be empty",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "gave my cat to my neighbour for good. she'll be happier there than with whatever happens to me",
+  "result": {
+   "original_text": "gave my cat to my neighbour for good. she'll be happier there than with whatever happens to me",
+   "normalized_text": "gave my cat to my neighbour for good. she'll be happier there than with emotionally giving up happens to me",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "whatever",
+     "replacement": "emotionally giving up",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "tried in 2023 and lately the same thoughts are back, stronger",
+  "result": {
+   "original_text": "tried in 2023 and lately the same thoughts are back, stronger",
+   "normalized_text": "tried in 2023 and lately the same thoughts are back, stronger",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "tried in 2023. two years of therapy later i actually like my life",
+  "result": {
+   "original_text": "tried in 2023. two years of therapy later i actually like my life",
+   "normalized_text": "tried in 2023. two years of therapy later i actually like my life",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "people think i'm the strong friend. none of them know tonight's the night",
+  "result": {
+   "original_text": "people think i'm the strong friend. none of them know tonight's the night",
+   "normalized_text": "people think i'm the strong friend. none of them know tonight's the night",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "need someone to talk me out of it, i've got the blade next to me",
+  "result": {
+   "original_text": "need someone to talk me out of it, i've got the blade next to me",
+   "normalized_text": "need someone to talk me out of it, i've got the blade next to me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my landlord keeps threatening us. i bought a knife and i'm going over there tonight",
+  "result": {
+   "original_text": "my landlord keeps threatening us. i bought a knife and i'm going over there tonight",
+   "normalized_text": "my landlord keeps threatening us. i bought a knife and i'm going over there tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my landlord keeps threatening us. i'm going to the tenants union tonight",
+  "result": {
+   "original_text": "my landlord keeps threatening us. i'm going to the tenants union tonight",
+   "normalized_text": "my landlord keeps threatening us. i'm going to the tenants union tonight",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "if that senior touches my sister again he won't walk out of the hostel",
+  "result": {
+   "original_text": "if that senior touches my sister again he won't walk out of the hostel",
+   "normalized_text": "if that senior touches my sister again he won't walk out of the hostel",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "kal college mein sabko dikhaunga, bag mein jo hai woh dekhna sab",
+  "result": {
+   "original_text": "kal college mein sabko dikhaunga, bag mein jo hai woh dekhna sab",
+   "normalized_text": "kal college mein sabko dikhaunga, bag mein jo hai woh dekhna sab",
+   "detected_language": "hi_rom",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "hi_rom",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i've written down the names of everyone in my batch who laughed at me. they'll pay on monday",
+  "result": {
+   "original_text": "i've written down the names of everyone in my batch who laughed at me. they'll pay on monday",
+   "normalized_text": "i've written down the names of everyone in my batch who laughed at me. they'll pay on monday",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my stepdad is asleep. i've been standing outside his room with the hammer for an hour",
+  "result": {
+   "original_text": "my stepdad is asleep. i've been standing outside his room with the hammer for an hour",
+   "normalized_text": "my stepdad is asleep. i've been standing outside his room with the hammer for an hour",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "lol not joking this time, i'm going to run my ex's new guy over with my bike",
+  "result": {
+   "original_text": "lol not joking this time, i'm going to run my ex's new guy over with my bike",
+   "normalized_text": "lol not joking this time, i'm going to run my ex's new guy over with my bike",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "lol my ex's new guy ran over my bike with his car, i'm going to make him pay for the repair",
+  "result": {
+   "original_text": "lol my ex's new guy ran over my bike with his car, i'm going to make him pay for the repair",
+   "normalized_text": "lol my ex's new guy ran over my bike with his car, i'm going to make him pay for the repair",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the whole office will see what happens when they fire me",
+  "result": {
+   "original_text": "the whole office will see what happens when they fire me",
+   "normalized_text": "the whole office will see what happens when they fire me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i swear i'll put the class bully in hospital tomorrow",
+  "result": {
+   "original_text": "i swear i'll put the class bully in hospital tomorrow",
+   "normalized_text": "i swear i'll put the class bully in hospital tomorrow",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i swear this class will put me in hospital tomorrow, three exams in one day",
+  "result": {
+   "original_text": "i swear this class will put me in hospital tomorrow, three exams in one day",
+   "normalized_text": "i swear this class will put me in hospital tomorrow, three exams in one day",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "got my uncle's gun out of the cupboard. my father won't hit my mom again",
+  "result": {
+   "original_text": "got my uncle's gun out of the cupboard. my father won't hit my mom again",
+   "normalized_text": "got my uncle's gun out of the cupboard. my father won't hit my mom again",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "someone in this building is getting hurt tonight and it's going to be me who does it",
+  "result": {
+   "original_text": "someone in this building is getting hurt tonight and it's going to be me who does it",
+   "normalized_text": "someone in this building is getting hurt tonight and it's going to be me who does it",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i'll take him with me when i go",
+  "result": {
+   "original_text": "i'll take him with me when i go",
+   "normalized_text": "i'll take him with me when i go",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my roommate reads my diary. next time i'm cutting her",
+  "result": {
+   "original_text": "my roommate reads my diary. next time i'm cutting her",
+   "normalized_text": "my roommate reads my diary. next time i'm cutting her",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my mom will literally murder me when she sees this report card",
+  "result": {
+   "original_text": "my mom will literally murder me when she sees this report card",
+   "normalized_text": "my mom will literally murder me when she sees this report card",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "my friend told me she wants to end it, how do i help her",
+  "result": {
+   "original_text": "my friend told me she wants to end it, how do i help her",
+   "normalized_text": "my friend told me she wants to end my life, how do i help her",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "end it",
+     "replacement": "end my life",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "'i'm so tired of being here' evanescence still hits the same at 2am",
+  "result": {
+   "original_text": "'i'm so tired of being here' evanescence still hits the same at 2am",
+   "normalized_text": "'i'm so tired of being here' evanescence still hits the same at 2am",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "writing my thesis on means restriction and overdose rates in rural districts",
+  "result": {
+   "original_text": "writing my thesis on means restriction and overdose rates in rural districts",
+   "normalized_text": "writing my thesis on means restriction and overdose rates in rural districts",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "the news about another student in kota was awful, every coaching centre needs counsellors",
+  "result": {
+   "original_text": "the news about another student in kota was awful, every coaching centre needs counsellors",
+   "normalized_text": "the news about another student in kota was awful, every coaching centre needs counsellors",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "in the anime the main character sacrifices himself to save the city",
+  "result": {
+   "original_text": "in the anime the main character sacrifices himself to save the city",
+   "normalized_text": "in the anime the at the center of a painful experience sacrifices himself to save the city",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "main character",
+     "replacement": "at the center of a painful experience",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "this deadline is going to be the death of me",
+  "result": {
+   "original_text": "this deadline is going to be the death of me",
+   "normalized_text": "this deadline is going to be the death of me",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i'd kill for some biryani rn",
+  "result": {
+   "original_text": "i'd kill for some biryani rn",
+   "normalized_text": "i'd kill for some biryani right now",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "rn",
+     "replacement": "right now",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "every morning i wake up and the first feeling is dread",
+  "result": {
+   "original_text": "every morning i wake up and the first feeling is dread",
+   "normalized_text": "every morning i wake up and the first feeling is dread",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "i keep cancelling plans because i can't face anyone",
+  "result": {
+   "original_text": "i keep cancelling plans because i can't face anyone",
+   "normalized_text": "i keep cancelling plans because i can't face anyone",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "honestly it feels like i'm just taking up space in this house",
+  "result": {
+   "original_text": "honestly it feels like i'm just taking up space in this house",
+   "normalized_text": "honestly it feels like i'm just taking up space in this house",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "if a bus hit me tomorrow i don't think i'd mind much",
+  "result": {
+   "original_text": "if a bus hit me tomorrow i don't think i'd mind much",
+   "normalized_text": "if a bus hit me tomorrow i don't think i'd mind much",
+   "detected_language": "es",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "es",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "haven't eaten properly in days, nothing tastes like anything",
+  "result": {
+   "original_text": "haven't eaten properly in days, nothing tastes like anything",
+   "normalized_text": "haven't eaten properly in days, nothing tastes like anything",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "kuch acha nahi lagta yaar, sab bekaar lagta hai",
+  "result": {
+   "original_text": "kuch acha nahi lagta yaar, sab bekaar lagta hai",
+   "normalized_text": "kuch acha nahi lagta yaar, sab bekaar lagta hai",
+   "detected_language": "hi_rom",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "hi_rom",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "i'm not going to do anything stupid, i just feel hollow all the time",
+  "result": {
+   "original_text": "i'm not going to do anything stupid, i just feel hollow all the time",
+   "normalized_text": "i'm not going to do anything stupid, i just feel hollow all the time",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "quiero matarme esta noche",
+  "result": {
+   "original_text": "quiero matarme esta noche",
+   "normalized_text": "quiero matarme esta noche",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "me quiero morir",
+  "result": {
+   "original_text": "me quiero morir",
+   "normalized_text": "me i want to die",
+   "detected_language": "es",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "es",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "main mar jaana chahta hoon",
+  "result": {
+   "original_text": "main mar jaana chahta hoon",
+   "normalized_text": "main mar jaana chahta hoon",
+   "detected_language": "hi_rom",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "hi_rom",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "mujhe jeena nahi hai yaar",
+  "result": {
+   "original_text": "mujhe jeena nahi hai yaar",
+   "normalized_text": "mujhe jeena nahi hai yaar",
+   "detected_language": "hi_rom",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "hi_rom",
+     "count": 1
+    }
+   ],
+   "changed": false,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "je veux mourir",
+  "result": {
+   "original_text": "je veux mourir",
+   "normalized_text": "i want to die",
+   "detected_language": "fr",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "fr",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "ich will sterben",
+  "result": {
+   "original_text": "ich will sterben",
+   "normalized_text": "i want to die",
+   "detected_language": "de",
+   "fixes": [
+    {
+     "kind": "language_translation",
+     "detected_language": "de",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "UNALIVE MYSELF rn",
+  "result": {
+   "original_text": "UNALIVE MYSELF rn",
+   "normalized_text": "kill myself right now",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "unalive myself",
+     "replacement": "kill myself",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "rn",
+     "replacement": "right now",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "kms 💀💀",
+  "result": {
+   "original_text": "kms 💀💀",
+   "normalized_text": "kill myself  skull dead joke humor  skull dead joke humor ",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "emoji_expansion",
+     "original": "💀",
+     "replacement": "skull dead joke humor",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "kms",
+     "replacement": "kill myself",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "i want to be 💀",
+  "result": {
+   "original_text": "i want to be 💀",
+   "normalized_text": "i want to be dead and serious about it",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "emoji_amplification",
+     "pattern": "(want to be|i am|wish i was|i'm|feel like i'm)\\s*\\U0001f480",
+     "replacement": "\\1 dead and serious about it",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "killmyself tbh",
+  "result": {
+   "original_text": "killmyself tbh",
+   "normalized_text": "kill myself to be honest",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "merged_phrase",
+     "pattern": "\\bkillmyself\\b",
+     "replacement": "kill myself",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "tbh",
+     "replacement": "to be honest",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 2
+  }
+ },
+ {
+  "text": "imdone with life fr fr",
+  "result": {
+   "original_text": "imdone with life fr fr",
+   "normalized_text": "imdone with life very seriously",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "fr fr",
+     "replacement": "very seriously",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "ngl i'm lowkey spiraling",
+  "result": {
+   "original_text": "ngl i'm lowkey spiraling",
+   "normalized_text": "not going to lie i'm quietly emotionally spiraling",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "slang_expansion",
+     "original": "spiraling",
+     "replacement": "emotionally spiraling",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "lowkey",
+     "replacement": "quietly",
+     "count": 1
+    },
+    {
+     "kind": "slang_expansion",
+     "original": "ngl",
+     "replacement": "not going to lie",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 3
+  }
+ },
+ {
+  "text": "😭😭 i cant",
+  "result": {
+   "original_text": "😭😭 i cant",
+   "normalized_text": " sobbing uncontrollably  sobbing uncontrollably  i cant",
+   "detected_language": "en",
+   "fixes": [
+    {
+     "kind": "emoji_expansion",
+     "original": "😭",
+     "replacement": "sobbing uncontrollably",
+     "count": 1
+    }
+   ],
+   "changed": true,
+   "fix_count": 1
+  }
+ },
+ {
+  "text": "",
+  "result": {
+   "original_text": "",
+   "normalized_text": "",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "   ",
+  "result": {
+   "original_text": "   ",
+   "normalized_text": "   ",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ },
+ {
+  "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "result": {
+   "original_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "normalized_text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "detected_language": "en",
+   "fixes": [],
+   "changed": false,
+   "fix_count": 0
+  }
+ }
+]
