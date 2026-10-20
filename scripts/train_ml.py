@@ -229,7 +229,9 @@ def train(texts: list[str], labels: list[str], eval_mode: bool = True) -> None:
     with open(mdl_path, "wb") as f:
         pickle.dump(model, f)
 
-    _write_manifest([vec_path, mdl_path])
+    from app.artifact_integrity import record_artifacts
+    record_artifacts([vec_path, mdl_path], produced_by="scripts/train_ml.py")
+    print("Recorded hashes in app/model_manifest.json - commit it so the change is reviewed.")
 
     vec_kb = vec_path.stat().st_size / 1024
     mdl_kb = mdl_path.stat().st_size / 1024
@@ -294,25 +296,6 @@ def main() -> None:
 
     texts = preprocess(texts)
     train(texts, labels, eval_mode=not args.no_eval)
-
-
-def _write_manifest(paths: list[Path]) -> None:
-    """Record SHA-256 of freshly trained artifacts. Commit models/manifest.json so the change is reviewed."""
-    import json
-    from datetime import datetime, timezone
-
-    from app.agents.ml_classifier import MANIFEST_FILE, sha256_file
-
-    manifest_path = MODELS_DIR / MANIFEST_FILE
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"artifacts": {}}
-    for p in paths:
-        manifest["artifacts"][p.name] = {
-            "sha256": sha256_file(p),
-            "produced_by": "scripts/train_ml.py",
-            "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        }
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Manifest updated -> {manifest_path} (commit it so the new hashes are reviewed)")
 
 
 if __name__ == "__main__":

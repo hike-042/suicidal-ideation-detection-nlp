@@ -14,6 +14,7 @@ Function
 get_combined_features – horizontally concatenate TF-IDF + W2V matrices
 """
 
+from app.artifact_integrity import read_verified, record_artifacts
 import os
 import pickle
 import warnings
@@ -123,12 +124,12 @@ class TFIDFFeatures:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "wb") as fh:
             pickle.dump(self._vectorizer, fh)
+        record_artifacts([path], produced_by="src/features/text_features.py")
         print(f"[TFIDFFeatures] Saved to {path}")
 
     def load(self, path: str) -> "TFIDFFeatures":
         """Load a previously saved vectorizer from *path* (in-place)."""
-        with open(path, "rb") as fh:
-            self._vectorizer = pickle.load(fh)
+        self._vectorizer = pickle.loads(read_verified(path))  # hash-verified bytes only
         self._fitted = True
         print(f"[TFIDFFeatures] Loaded from {path}")
         return self
@@ -213,12 +214,12 @@ class BagOfWordsFeatures:
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "wb") as fh:
             pickle.dump(self._vectorizer, fh)
+        record_artifacts([path], produced_by="src/features/text_features.py")
         print(f"[BagOfWordsFeatures] Saved to {path}")
 
     def load(self, path: str) -> "BagOfWordsFeatures":
         """Load a previously saved vectorizer."""
-        with open(path, "rb") as fh:
-            self._vectorizer = pickle.load(fh)
+        self._vectorizer = pickle.loads(read_verified(path))  # hash-verified bytes only
         self._fitted = True
         print(f"[BagOfWordsFeatures] Loaded from {path}")
         return self

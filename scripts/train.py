@@ -6,6 +6,7 @@ Usage:
     python -m scripts.train --models transformer --epochs 5
 """
 
+from app.artifact_integrity import read_verified, record_artifacts
 import argparse
 import json
 import os
@@ -594,9 +595,11 @@ def run_classical(df, output_dir, max_features, random_state=42):
 
     print("[5/5] Saving models and vectorizer...")
     joblib.dump(tfidf, str(models_dir / "tfidf_vectorizer.joblib"))
+    record_artifacts([models_dir / "tfidf_vectorizer.joblib"], produced_by="scripts/train.py")
     for name, model in trained_models.items():
         safe_name = name.replace(" ", "_").lower()
         joblib.dump(model, str(models_dir / f"{safe_name}.joblib"))
+        record_artifacts([models_dir / f"{safe_name}.joblib"], produced_by="scripts/train.py")
 
     return all_results
 
@@ -711,6 +714,7 @@ def run_deep_learning(df, output_dir, epochs, batch_size, device):
             )
 
             torch.save(model.state_dict(), str(models_dir / f"{name.lower()}_model.pt"))
+            record_artifacts([models_dir / f"{name.lower()}_model.pt"], produced_by="scripts/train.py")
         except Exception as exc:
             print(f"    ERROR training {name}: {exc}")
             import traceback; traceback.print_exc()
@@ -718,6 +722,7 @@ def run_deep_learning(df, output_dir, epochs, batch_size, device):
     try:
         import joblib
         joblib.dump(vocab, str(models_dir / "vocabulary.joblib"))
+        record_artifacts([models_dir / "vocabulary.joblib"], produced_by="scripts/train.py")
     except Exception:
         pass
 

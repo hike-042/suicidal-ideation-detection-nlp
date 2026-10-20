@@ -2,6 +2,9 @@
 evaluate.py - Evaluation script for saved 3-class models.
 """
 
+import io
+
+from app.artifact_integrity import read_verified, record_artifacts
 import argparse
 import json
 import sys
@@ -72,7 +75,7 @@ def evaluate_classical(model_dir: str, data_path: str, model_name_filter, output
     if not vec_path.exists():
         print(f"ERROR: Missing vectorizer at {vec_path}")
         sys.exit(1)
-    tfidf_vectorizer = joblib.load(str(vec_path))
+    tfidf_vectorizer = joblib.load(io.BytesIO(read_verified(vec_path)))
 
     model_files = {
         "logistic_regression": model_dir_path / "logistic_regression.joblib",
@@ -95,7 +98,7 @@ def evaluate_classical(model_dir: str, data_path: str, model_name_filter, output
     for model_name, model_path in model_files.items():
         if not model_path or not model_path.exists():
             continue
-        estimator = joblib.load(str(model_path))
+        estimator = joblib.load(io.BytesIO(read_verified(model_path)))
         metrics = evaluate_model(estimator, X_test, y_test, model_name=model_name)
         all_metrics[model_name] = metrics
         print_metrics_report(model_name, metrics)
@@ -129,7 +132,7 @@ def evaluate_lstm(model_dir: str, data_path: str, model_name_filter, output_dir:
     plots_dir = Path(output_dir, "plots", "evaluation")
     plots_dir.mkdir(parents=True, exist_ok=True)
 
-    vocab = joblib.load(str(model_dir_path / "vocabulary.joblib"))
+    vocab = joblib.load(io.BytesIO(read_verified(model_dir_path / "vocabulary.joblib")))
     df = preprocess_dataframe(load_dataset(data_path))
     X_text = df["cleaned_text"].values
     y_test = df["label"].values
@@ -148,7 +151,7 @@ def evaluate_lstm(model_dir: str, data_path: str, model_name_filter, output_dir:
         if not weights_path.exists():
             continue
         model = ModelClass(**kwargs).to(device)
-        model.load_state_dict(torch.load(str(weights_path), map_location=device))
+        model.load_state_dict(torch.load(io.BytesIO(read_verified(weights_path)), map_location=device, weights_only=True))
         metrics = evaluate_model_torch(model, test_loader, device=device, model_name=key.upper())
         all_metrics[key.upper()] = metrics
         print_metrics_report(key.upper(), metrics)

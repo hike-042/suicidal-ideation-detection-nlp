@@ -2,6 +2,9 @@
 demo.py - Interactive CLI demo for 3-class suicidal ideation detection.
 """
 
+import io
+
+from app.artifact_integrity import read_verified, record_artifacts
 from pathlib import Path
 import warnings
 
@@ -58,7 +61,8 @@ def find_best_classical_model():
         for filename in preference:
             path = MODELS_DIR / filename
             if path.exists():
-                return joblib.load(path), joblib.load(vec_path), path.stem
+                return (joblib.load(io.BytesIO(read_verified(path))),
+                        joblib.load(io.BytesIO(read_verified(vec_path))), path.stem)
         return None, None, None
     except Exception as exc:
         print(f"  Warning: could not load saved model ({exc})")

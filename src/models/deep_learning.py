@@ -9,6 +9,8 @@ Classes
 2 — high_risk     : explicit suicidal ideation
 """
 
+import io
+from app.artifact_integrity import read_verified, record_artifacts
 import os
 import json
 import time
@@ -586,10 +588,11 @@ class DeepLearningTrainer:
             },
             path,
         )
+        record_artifacts([path], produced_by="src/models/deep_learning.py")
         print(f"Model saved -> {path}")
 
     def load(self, path: str) -> None:
-        checkpoint = torch.load(path, map_location=self.device)
+        checkpoint = torch.load(io.BytesIO(read_verified(path)), map_location=self.device, weights_only=True)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.to(self.device)
         print(f"Model loaded <- {path}")

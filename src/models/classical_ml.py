@@ -1,3 +1,4 @@
+from app.artifact_integrity import read_verified, record_artifacts
 import os
 import pickle
 import time
@@ -177,12 +178,12 @@ class ClassicalMLModels:
             raise ValueError(f"Model '{name}' has not been trained yet.")
         with open(path, "wb") as f:
             pickle.dump(self.trained_models[name], f)
+        record_artifacts([path], produced_by="src/models/classical_ml.py")
         print(f"Saved {name} -> {path}")
 
     def load_model(self, name, path):
         """Loads a single model from a pickle file into self.trained_models."""
-        with open(path, "rb") as f:
-            model = pickle.load(f)
+        model = pickle.loads(read_verified(path))  # hash-verified bytes only
         self.trained_models[name] = model
         print(f"Loaded {name} from {path}")
 
@@ -193,6 +194,7 @@ class ClassicalMLModels:
             path = os.path.join(directory, f"{name}.pkl")
             with open(path, "wb") as f:
                 pickle.dump(model, f)
+            record_artifacts([path], produced_by="src/models/classical_ml.py")
             print(f"Saved {name} -> {path}")
         meta = {
             "training_times": self.training_times,
@@ -214,8 +216,8 @@ class ClassicalMLModels:
             if fname.endswith(".pkl"):
                 name = fname[: -len(".pkl")]
                 path = os.path.join(directory, fname)
-                with open(path, "rb") as f:
-                    self.trained_models[name] = pickle.load(f)
+                # Unlisted or modified files raise ArtifactIntegrityError instead of loading.
+                self.trained_models[name] = pickle.loads(read_verified(path))
                 print(f"Loaded {name} from {path}")
         meta_path = os.path.join(directory, "meta.json")
         if os.path.exists(meta_path):
