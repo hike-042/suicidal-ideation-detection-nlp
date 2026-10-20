@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Risk Signal Highlighter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Risk Signal Highlighter</h1>
+  <p class="site">Site: <strong id="origin">…</strong></p>
+  <button id="toggle" type="button" disabled>…</button>
+  <p id="server" class="muted">Checking local analyser…</p>
+  <p class="muted">Only what you type in a text box on enabled sites is checked, on your computer.
+    Nothing is stored. Other people's messages are never read.</p>
+  <p class="muted">Automated screening, not a diagnosis. "No high-risk signal" does not mean someone is safe.</p>
+  <p id="error" class="error" role="alert"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

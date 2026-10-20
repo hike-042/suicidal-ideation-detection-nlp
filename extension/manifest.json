@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Risk Signal Highlighter (local)",
+  "version": "0.1.0",
+  "description": "Highlights possible risk signals in what you type, using an analyser on your own computer. Nothing is stored or sent online.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "service-worker.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Risk Signal Highlighter" },
+  "minimum_chrome_version": "110"
+}
