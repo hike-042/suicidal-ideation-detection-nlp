@@ -23,6 +23,7 @@ from dataclasses import dataclass
 import os
 import re
 
+from app.agents import intent_grammar
 from app.risk_settings import load_risk_settings
 from src.data.generation_lexicon import expand_generation_language
 
@@ -509,6 +510,14 @@ def analyze_signals(text: str, raw_text: str | None = None) -> dict:
                 "severity": "high",
             }
         )
+
+    # ── Compositional grammar: speaker + intent verb + act (+ target) ─────
+    for signal in (s for v in views for s in intent_grammar.detect(v)):
+        if signal["category"] == "harm_to_others_intent" and fictional_context:
+            continue
+        if not _has_category(detected, signal["category"]):
+            score += signal["weight"]
+            detected.append(signal)
 
     # ── Temporal urgency bonus ────────────────────────────────────────────
     # Only applies when at least one HIGH signal category was detected.
