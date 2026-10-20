@@ -50,6 +50,8 @@ docker run --rm -p 8000:8000 \
 | `RATE_LIMIT` | `60/minute` | per client IP (slowapi) |
 | `WEBHOOK_URL` / `WEBHOOK_SECRET` | unset | HIGH-risk notification: id, label, score and time only, never text |
 | `RETRAIN_AUTOSTART` | `false` | keep false; model files must not change while serving |
+| `FEEDBACK_STORE_TEXT` | `false` | store post text and comments with reviewer corrections (only while collecting retraining data) |
+| `FEEDBACK_RETENTION_DAYS` | `90` | feedback records older than this are purged on every read and write |
 | `WEB_CONCURRENCY` | `2` | worker processes |
 
 **Rate limiting with several workers:** slowapi's default storage is in-memory per process, so the effective limit is `RATE_LIMIT × workers`. Use a shared store (Redis) or a limit at the proxy if this matters.
@@ -75,9 +77,16 @@ After P3 (encoder): expect roughly +100–300 MB per worker for an ONNX MiniLM-c
 
 Sources for prices: third-party 2026 summaries, not the providers' live pricing pages. Prices change; confirm before choosing.
 
-## 6. What is not in place yet
+## 6. Feedback data (retention and deletion)
+- Only callers with a reviewer or admin key persist corrections (`data/feedback/corrections.jsonl`).
+- **Default: no post text.** A record keeps labels, error type, matched evidence phrases, a pseudonymous reviewer ID (12 hex chars of SHA-256 of the key; no names, no stored mapping) and a timestamp. Text and comments are kept only with `FEEDBACK_STORE_TEXT=true`.
+- **Retention:** `FEEDBACK_RETENTION_DAYS` (default 90), enforced by purging on every read and write.
+- **Deletion:** `DELETE /api/v1/records/{analysis_id}` (admin) removes the persisted feedback, the in-memory feedback entry and the recent-analysis record. `tests/test_feedback_store.py` checks the file on disk, not just the response.
+- `/feedback/patterns` returns phrases and counts only, never post snippets.
+
+## 7. What is not in place yet
 - Persistent storage: stats and recent-analysis counters are in-memory and reset on restart.
 - TLS termination: use the host's proxy or load balancer.
 - Shared rate-limit store across workers.
 - Log retention policy: post text is never logged, but access logs still record IPs.
-- A data retention and deletion policy for `data/feedback/` (reviewer corrections include post text).
+

@@ -65,7 +65,7 @@ def _count_new_corrections() -> int:
             return len(under)
 
         last_retrain_ts = _LAST_RETRAIN_FILE.read_text().strip()
-        new = [c for c in under if c.get("timestamp", "") > last_retrain_ts]
+        new = [c for c in under if c.get("created_at", c.get("timestamp", "")) > last_retrain_ts]
         return len(new)
     except Exception as exc:
         logger.warning("retrain_scheduler: could not count corrections: %s", exc)

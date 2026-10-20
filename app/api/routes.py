@@ -18,7 +18,7 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, field_validator
 
 from app.agents.local_engine import LocalRiskEngine
-from app.agents.feedback_store import save_correction, stats as feedback_stats
+from app.agents.feedback_store import delete_records as feedback_delete, save_correction, stats as feedback_stats
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -395,19 +395,19 @@ async def submit_feedback(
     request: FeedbackRequest,
     background_tasks: BackgroundTasks,
     is_reviewer: bool = Depends(_is_reviewer),
+    key: str | None = Depends(_api_key_header),
 ) -> dict:
     """
-    Submit a correction or annotation for a previous analysis result.
+    Submit a correction for a previous analysis result.
 
-    Anyone may submit (counted in-memory). Only reviewer/admin keys persist
-    the correction into the retraining set, so anonymous callers cannot
-    poison training data.
+    Anyone may submit (counted in memory, no text kept). Only reviewer/admin
+    keys persist the correction, so anonymous callers cannot poison training
+    data. Post text is persisted only when FEEDBACK_STORE_TEXT=true.
     """
     can_learn = is_reviewer and bool(request.text)
     entry = {
         "analysis_id": request.analysis_id,
         "correct_label": request.correct_label,
-        "user_comment": request.user_comment,
         "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     _feedback_store[request.analysis_id] = entry
@@ -426,9 +426,10 @@ async def submit_feedback(
                     correct_label=request.correct_label,
                     user_comment=request.user_comment,
                     signal_report=signal_report,
+                    reviewer=key,
                 )
-            except Exception:
-                pass  # learning is best-effort, never break the response
+            except Exception as exc:  # best-effort, but never silent
+                logger.error("feedback persistence failed: %s", type(exc).__name__)
 
     background_tasks.add_task(_persist_and_increment)
 
@@ -439,3 +440,24 @@ async def submit_feedback(
         "learning_enabled": can_learn,
     }
 
+
+@router.delete("/records/{analysis_id}", tags=["Privacy"])
+def delete_record(analysis_id: str, _: None = Depends(_require_admin)) -> dict:
+    """
+    Delete everything held for one analysis: persisted feedback on disk,
+    the in-memory feedback entry and the recent-analysis record.
+    """
+    removed_feedback = feedback_delete(analysis_id)
+    removed_memory = int(_feedback_store.pop(analysis_id, None) is not None)
+    before = len(_recent_analyses)
+    kept = [r for r in _recent_analyses if r.get("analysis_id") != analysis_id]
+    _recent_analyses.clear()
+    _recent_analyses.extend(kept)
+    return {
+        "analysis_id": analysis_id,
+        "deleted": {
+            "persisted_feedback": removed_feedback,
+            "feedback_in_memory": removed_memory,
+            "recent_analysis_records": before - len(kept),
+        },
+    }

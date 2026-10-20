@@ -24,7 +24,7 @@ What it does
 from __future__ import annotations
 
 import re
-from collections import Counter, defaultdict
+from collections import Counter
 
 from app.agents.feedback_store import load_corrections
 from app.agents.signal_engine import analyze_signals
@@ -66,7 +66,7 @@ def suggest_new_phrases(min_freq: int = 2, top_n: int = 25) -> list[dict]:
 
     Returns
     -------
-    list of dicts with keys: phrase, frequency, context_examples
+    list of dicts with keys: phrase, frequency (no post text is returned)
     """
     corrections = load_corrections()
     under = [c for c in corrections if c["error_type"] == "under_detection"]
@@ -78,11 +78,10 @@ def suggest_new_phrases(min_freq: int = 2, top_n: int = 25) -> list[dict]:
     known_keywords = set(generation_keywords())
 
     phrase_counts: Counter = Counter()
-    phrase_examples: defaultdict[str, list[str]] = defaultdict(list)
 
     for record in under:
         text = record.get("text", "")
-        if not text:
+        if not text:  # text is only stored when FEEDBACK_STORE_TEXT=true
             continue
 
         # Normalize first
@@ -104,14 +103,11 @@ def suggest_new_phrases(min_freq: int = 2, top_n: int = 25) -> list[dict]:
                 if gram in known_keywords:
                     continue
                 phrase_counts[gram] += 1
-                if len(phrase_examples[gram]) < 2:
-                    phrase_examples[gram].append(text[:120])
 
     candidates = [
         {
             "phrase": phrase,
             "frequency": freq,
-            "context_examples": phrase_examples[phrase],
             "suggestion": "Consider adding to signal_engine.py or generation_lexicon.py",
         }
         for phrase, freq in phrase_counts.most_common(top_n)
