@@ -52,7 +52,8 @@ docker run --rm -p 8000:8000 \
 | `RETRAIN_AUTOSTART` | `false` | keep false; model files must not change while serving |
 | `FEEDBACK_STORE_TEXT` | `false` | store post text and comments with reviewer corrections (only while collecting retraining data) |
 | `FEEDBACK_RETENTION_DAYS` | `90` | feedback records older than this are purged on every read and write |
-| `WEB_CONCURRENCY` | `2` | worker processes |
+| `WEB_CONCURRENCY` | `1` | worker processes (see rate limiting below) |
+| `METRICS_DB` | `data/state/metrics.sqlite3` | persisted aggregate counters (no text, ids or IPs) |
 
 **Rate limiting with several workers:** slowapi's default storage is in-memory per process, so the effective limit is `RATE_LIMIT × workers`. Use a shared store (Redis) or a limit at the proxy if this matters.
 
@@ -85,7 +86,7 @@ Sources for prices: third-party 2026 summaries, not the providers' live pricing 
 - `/feedback/patterns` returns phrases and counts only, never post snippets.
 
 ## 7. What is not in place yet
-- Persistent storage: stats and recent-analysis counters are in-memory and reset on restart.
+- Recent-analysis records for export (ids and labels only) are in memory and reset on restart. Aggregate counters are persisted (`METRICS_DB`).
 - TLS termination: use the host's proxy or load balancer.
 - Shared rate-limit store across workers.
 - Log retention policy: post text is never logged, but access logs still record IPs.

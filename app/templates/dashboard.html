@@ -321,7 +321,7 @@ async function downloadExport(format) {
 async function loadAll() {
   try {
     const [stats, fbStats, recent] = await Promise.all([
-      fetch('/api/stats').then(r => r.json()),
+      adminFetch('/api/stats').then(r => r.json()),
       adminFetch('/api/feedback/stats').then(r => r.json()),
       adminFetch('/api/export?format=json&limit=20').then(r => r.json()).catch(() => ({ records: [] })),
     ]);

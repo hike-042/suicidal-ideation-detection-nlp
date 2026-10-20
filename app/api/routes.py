@@ -9,7 +9,6 @@ import time
 import uuid
 from collections import deque
 from pathlib import Path
-from typing import Any
 
 import httpx
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
@@ -18,6 +17,7 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, field_validator
 
 from app.agents.local_engine import LocalRiskEngine
+from app.metrics_store import MetricsStore
 from app.agents.feedback_store import delete_records as feedback_delete, save_correction, stats as feedback_stats
 
 router = APIRouter()
@@ -115,18 +115,8 @@ def _fire_webhook(result: dict) -> None:
 # ---------------------------------------------------------------------------
 # In-memory stats store
 # ---------------------------------------------------------------------------
-_stats: dict[str, Any] = {
-    "total_analyses": 0,
-    "total_processing_time_ms": 0,
-    "risk_level_counts": {
-        "HIGH_RISK": 0,
-        "HIGH_RISK_SELF_HARM": 0,
-        "HIGH_RISK_HARM_TO_OTHERS": 0,
-        "MODERATE_RISK": 0,
-        "LOW_RISK": 0,
-    },
-    "feedback_count": 0,
-}
+# Aggregate counters only, persisted in SQLite (survive restarts; no text).
+_metrics = MetricsStore()
 
 # Feedback store keyed by analysis_id
 _feedback_store: dict[str, dict] = {}
@@ -198,15 +188,9 @@ class FeedbackRequest(BaseModel):
 # ---------------------------------------------------------------------------
 
 def _record_analysis(result: dict) -> None:
-    """Update in-memory stats after an analysis completes."""
-    _stats["total_analyses"] += 1
-    _stats["total_processing_time_ms"] += result.get("processing_time_ms", 0)
-
+    """Update persisted aggregate counters after an analysis completes."""
     risk_level = result.get("classification", {}).get("risk_level", "LOW_RISK")
-    if risk_level in _stats["risk_level_counts"]:
-        _stats["risk_level_counts"][risk_level] += 1
-        if risk_level in {"HIGH_RISK_SELF_HARM", "HIGH_RISK_HARM_TO_OTHERS"}:
-            _stats["risk_level_counts"]["HIGH_RISK"] += 1
+    _metrics.record_analysis(risk_level, result.get("processing_time_ms", 0))
 
     # Store a lightweight record for export
     _recent_analyses.append({
@@ -233,16 +217,9 @@ async def health_check() -> dict:
 
 
 @router.get("/stats", tags=["Meta"])
-async def get_stats() -> dict:
-    """Aggregate counts only. No text."""
-    total = _stats["total_analyses"]
-    avg_ms = _stats["total_processing_time_ms"] / total if total > 0 else 0
-    return {
-        "total_analyses": total,
-        "average_processing_time_ms": round(avg_ms, 2),
-        "risk_level_counts": _stats["risk_level_counts"],
-        "feedback_count": _stats["feedback_count"],
-    }
+def get_stats(_: None = Depends(_require_admin)) -> dict:
+    """Persisted aggregate counts (admin only). No text, ids or IPs."""
+    return _metrics.snapshot()
 
 
 @router.get("/feedback/stats", tags=["Feedback"])
@@ -414,7 +391,7 @@ async def submit_feedback(
 
     # Persist correction for continuous learning (non-blocking)
     def _persist_and_increment() -> None:
-        _stats["feedback_count"] += 1
+        _metrics.record_feedback()
         if can_learn:
             try:
                 from app.agents.signal_engine import analyze_signals

@@ -17,3 +17,5 @@ pnpm-debug.log*
 tsconfig.tsbuildinfo
 .pytest_cache/
 .codex/
+data/state/
+data/feedback/

@@ -1834,21 +1834,14 @@ function timeAgo(ts) {
 /* ================================================================
    GLOBAL STATS (from server)
 ================================================================ */
-async function fetchGlobalStats() {
-  try {
-    const r = await fetch('/api/stats');
-    if (!r.ok) return;
-    const s = await r.json();
-    const el = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
-    el('stat-total', s.total_analyses || 0);
-    el('stat-high',  s.risk_level_counts?.HIGH_RISK || 0);
-    el('stat-avg-ms', s.average_processing_time_ms ? Math.round(s.average_processing_time_ms)+'ms' : 'N/A');
-    const hr = s.cache?.hit_rate;
-    el('stat-cache', hr != null ? Math.round(hr*100)+'%' : 'N/A');
-  } catch(_) {}
-}
-fetchGlobalStats();
-setInterval(fetchGlobalStats, 30000);
+// Operational stats are admin-only (/dashboard). The public page shows no numbers
+// rather than placeholders that look like live data.
+(function markStatsAdminOnly() {
+  for (const id of ['stat-total', 'stat-high', 'stat-avg-ms', 'stat-cache']) {
+    const e = document.getElementById(id);
+    if (e) { e.textContent = '—'; e.title = 'Available to administrators on /dashboard'; }
+  }
+})();
 
 /* ================================================================
    MODAL
