@@ -17,6 +17,8 @@ To build the model:
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import pickle
 from pathlib import Path
@@ -30,6 +32,42 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 _DEFAULT_MODEL_DIR = _REPO_ROOT / "models"
 _VECTORIZER_FILE = "tfidf_vectorizer.pkl"
 _MODEL_FILE = "tfidf_logreg.pkl"
+MANIFEST_FILE = "manifest.json"
+
+
+class ArtifactIntegrityError(RuntimeError):
+    """A model artifact failed verification and must not be deserialized."""
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_artifact(model_dir: Path, name: str) -> Path:
+    """
+    Return the artifact path only if it is listed in models/manifest.json,
+    resolves inside model_dir, and its SHA-256 matches. pickle can execute
+    code on load, so nothing is unpickled before this check passes.
+    The manifest is tracked in git: a changed hash is a reviewable diff.
+    """
+    base = Path(model_dir).resolve()
+    path = (base / name).resolve()
+    if path.parent != base:
+        raise ArtifactIntegrityError(f"{name}: resolves outside {base}")
+    manifest_path = base / MANIFEST_FILE
+    if not manifest_path.exists():
+        raise ArtifactIntegrityError(f"no {MANIFEST_FILE} in {base}; refusing to load {name}")
+    entry = json.loads(manifest_path.read_text(encoding="utf-8")).get("artifacts", {}).get(name)
+    if not entry:
+        raise ArtifactIntegrityError(f"{name} is not listed in {MANIFEST_FILE}")
+    actual = sha256_file(path)
+    if actual != entry.get("sha256"):
+        raise ArtifactIntegrityError(f"{name}: sha256 mismatch (expected {entry.get('sha256')}, got {actual})")
+    return path
 
 # ---------------------------------------------------------------------------
 # Label mapping
@@ -75,10 +113,13 @@ class TFIDFClassifier:
 
     def _load(self) -> None:
         try:
-            with open(self._vectorizer_path, "rb") as f:
-                self._vectorizer = pickle.load(f)
-            with open(self._model_path, "rb") as f:
-                self._model = pickle.load(f)
+            base = self._model_path.parent
+            vectorizer_path = verify_artifact(base, self._vectorizer_path.name)
+            model_path = verify_artifact(base, self._model_path.name)
+            with open(vectorizer_path, "rb") as f:
+                self._vectorizer = pickle.load(f)  # verified above
+            with open(model_path, "rb") as f:
+                self._model = pickle.load(f)  # verified above
             self._classes = [str(c) for c in self._model.classes_]
             self._available = True
             logger.info(
@@ -86,6 +127,8 @@ class TFIDFClassifier:
                 self._model_path.parent,
                 self._classes,
             )
+        except ArtifactIntegrityError as exc:
+            logger.error("TFIDFClassifier refused to load: %s", exc)
         except FileNotFoundError:
             logger.info(
                 "TFIDFClassifier: model not found at %s — ML tier disabled. "
