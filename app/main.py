@@ -169,6 +169,12 @@ async def root() -> HTMLResponse:
     )
 
 
+@app.get("/checkin", response_class=HTMLResponse, tags=["Frontend"], include_in_schema=False)
+async def checkin_page() -> HTMLResponse:
+    """Serve the guided check-in page."""
+    return FileResponse(str(TEMPLATES_DIR / "checkin.html"), media_type="text/html")
+
+
 @app.get("/dashboard", response_class=HTMLResponse, tags=["Frontend"], include_in_schema=False)
 async def dashboard() -> HTMLResponse:
     """Serve the analytics dashboard page."""

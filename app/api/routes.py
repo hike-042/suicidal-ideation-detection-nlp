@@ -438,3 +438,29 @@ def delete_record(analysis_id: str, _: None = Depends(_require_admin)) -> dict:
             "recent_analysis_records": before - len(kept),
         },
     }
+
+
+# ---------------------------------------------------------------------------
+# Guided check-in (stateless: the client holds the answers, nothing is stored)
+# ---------------------------------------------------------------------------
+
+class CheckinRequest(BaseModel):
+    answers: dict = Field(default_factory=dict, max_length=64, description="Answers so far, keyed by question id.")
+
+
+@router.post("/checkin/next", tags=["Check-in"])
+def checkin_next(request: CheckinRequest, background_tasks: BackgroundTasks) -> dict:
+    """Return the next question, or the assessment once the agent has enough. Answers are never stored or logged."""
+    from app.agents.checkin import turn
+    start = time.time()
+    try:
+        out = turn(request.answers)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    except Exception as exc:
+        logger.error("checkin failed: %s", type(exc).__name__)  # never log answers
+        raise HTTPException(status_code=500, detail="Check-in failed.") from None
+    if out["done"]:
+        level = out["result"]["safety"]["level"]
+        background_tasks.add_task(_metrics.record_analysis, level, int((time.time() - start) * 1000))
+    return out

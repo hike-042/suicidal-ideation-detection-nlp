@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Check-in | MindGuard</title>
+<meta name="description" content="A private, guided check-in about how you've been feeling, with practical next steps.">
+<link rel="stylesheet" href="/static/css/checkin.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/checkin" aria-label="MindGuard check-in, start">
+    <span class="brand-mark" aria-hidden="true"></span>MindGuard
+  </a>
+  <div class="bar-actions">
+    <button class="btn-ghost" id="helpNow" type="button" aria-haspopup="dialog">Need help now?</button>
+    <button class="btn-exit" id="quickExit" type="button" title="Leave this page immediately">Quick exit</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Welcome -->
+  <section class="screen" id="welcome" aria-labelledby="welcomeTitle">
+    <p class="eyebrow">A private check-in</p>
+    <h1 id="welcomeTitle">How have you <em>really</em> been?</h1>
+    <p class="lede">I'll ask you some questions, one at a time, the way a counsellor might at a first conversation. Take your time. You can skip what you don't want to answer, and go back whenever you like.</p>
+    <ul class="promises">
+      <li><strong>About 5 to 10 minutes.</strong> Fewer questions if things are calm, more if they're not.</li>
+      <li><strong>Nothing is saved.</strong> Your answers live only in this tab and disappear when you close it.</li>
+      <li><strong>You'll get something useful.</strong> A reflection of what you shared, and practical next steps that fit you.</li>
+    </ul>
+    <label class="field" for="nameInput">
+      <span>What should I call you? <span class="muted">(optional)</span></span>
+      <input id="nameInput" type="text" maxlength="40" autocomplete="off" placeholder="A first name or nickname">
+    </label>
+    <button class="btn-primary" id="startBtn" type="button">Begin when you're ready</button>
+    <p class="fine">This is an automated screening aid, not a diagnosis, and it isn't a person. If you might hurt yourself or someone else right now, please <button class="link" type="button" data-open-help>reach out for help now</button>.</p>
+  </section>
+
+  <!-- Conversation -->
+  <section class="screen" id="convo" hidden aria-labelledby="qPrompt">
+    <div class="progress" role="progressbar" aria-label="Check-in progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+    <p class="eyebrow" id="qSection"></p>
+    <div id="qWrap" class="q" aria-live="polite">
+      <h2 id="qPrompt" tabindex="-1"></h2>
+      <p class="hint" id="qHint"></p>
+      <div id="qInput"></div>
+    </div>
+    <p class="error" id="qError" role="alert" hidden></p>
+    <div class="nav">
+      <button class="btn-ghost" id="backBtn" type="button">Back</button>
+      <div class="nav-right">
+        <button class="btn-ghost" id="skipBtn" type="button">Skip</button>
+        <button class="btn-primary" id="nextBtn" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen" id="result" hidden aria-labelledby="resultTitle">
+    <div class="urgent" id="urgentBanner" hidden role="alert">
+      <h2>Please reach out to someone now</h2>
+      <p id="urgentText">What you shared tells me you're in a lot of pain and your safety matters right now. You don't have to get through this moment alone.</p>
+      <div class="resource-row" id="urgentResources"></div>
+    </div>
+
+    <p class="eyebrow">Your check-in</p>
+    <h1 id="resultTitle">Here's what I heard.</h1>
+    <div class="reflection" id="reflection"></div>
+
+    <h2 class="section-title">What could help, starting today</h2>
+    <div class="cards" id="plan"></div>
+
+    <div class="sp" id="safetyPlan" hidden>
+      <h2 class="section-title">Your safety plan</h2>
+      <p class="muted">Fill this in while things feel a little calmer, and keep it on your phone. It stays on your device. Nothing here is sent anywhere.</p>
+      <form id="spForm" class="sp-grid"></form>
+      <div class="sp-actions">
+        <button class="btn-primary" id="spDownload" type="button">Save to my device</button>
+        <button class="btn-ghost" id="spPrint" type="button">Print</button>
+      </div>
+    </div>
+
+    <details class="scores">
+      <summary>About your scores</summary>
+      <div id="scoreBody"></div>
+    </details>
+
+    <h2 class="section-title">People you can talk to</h2>
+    <div class="resource-row" id="resources"></div>
+
+    <p class="fine" id="notice"></p>
+    <div class="end-actions">
+      <button class="btn-ghost" id="restartBtn" type="button">Start a new check-in</button>
+    </div>
+  </section>
+</main>
+
+<!-- Help dialog -->
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">You don't have to face this alone</h2>
+  <p>If you're thinking about ending your life or hurting someone, please contact one of these now. They're free and confidential.</p>
+  <div class="resource-row" id="dialogResources"></div>
+  <p class="muted">In immediate danger, call 112 in India or your local emergency number, or go to the nearest emergency department.</p>
+  <form method="dialog"><button class="btn-primary" type="submit">Close</button></form>
+</dialog>
+
+<script src="/static/js/checkin.js" defer></script>
+</body>
+</html>
