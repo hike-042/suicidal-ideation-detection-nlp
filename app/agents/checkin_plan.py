@@ -67,8 +67,10 @@ def safety(a: Answers, sc: dict) -> dict:
         votes.append((HIGH_OTHERS, "your answers about hurting someone else"))
     elif _yes(a, "harm1"):
         votes.append((MODERATE, "thoughts of hurting someone else"))
-    if _yes(a, "ssrs1") or _yes(a, "ssrs2") or _yes(a, "ssrs3"):
+    if any(_yes(a, k) for k in ("ssrs1", "ssrs2", "ssrs3", "asq1", "asq2", "asq3")):
         votes.append((MODERATE, "thoughts of not wanting to be alive"))
+    if _yes(a, "asq4"):
+        votes.append((MODERATE, "a past suicide attempt"))
     if int(a.get("phq9", 0) or 0) > 0:
         votes.append((MODERATE, "thoughts of being better off dead or of self-harm"))
     if sc["phq9"]["complete"] and sc["phq9"]["score"] >= 20:
@@ -79,8 +81,8 @@ def safety(a: Answers, sc: dict) -> dict:
         level = HIGH_OTHERS  # violence risk routes to its own pathway even when self-risk is also high
     if _RANK[level] >= 2:
         urgency = "now"
-    elif _yes(a, "ssrs2") or _yes(a, "ssrs3"):
-        urgency = "today"
+    elif _yes(a, "ssrs2") or _yes(a, "ssrs3") or _yes(a, "asq3") or int(a.get("phq9", 0) or 0) == 3:
+        urgency = "today"  # item 9 "nearly every day": ~10x one-year attempt risk (Simon 2013)
     elif level == MODERATE or (sc["phq9"]["complete"] and sc["phq9"]["score"] >= 15) or sc["gad7"]["score"] >= 15:
         urgency = "soon"
     else:
@@ -89,7 +91,13 @@ def safety(a: Answers, sc: dict) -> dict:
 
 
 def has_ideation(a: Answers) -> bool:
-    return any(_yes(a, k) for k in ("ssrs1", "ssrs2", "ssrs3", "ssrs4", "ssrs5", "ssrs6")) or int(a.get("phq9", 0) or 0) > 0
+    """Current thoughts (not history alone)."""
+    keys = ("ssrs1", "ssrs2", "ssrs3", "ssrs4", "ssrs5", "asq1", "asq2", "asq3", "asq5")
+    return any(_yes(a, k) for k in keys) or int(a.get("phq9", 0) or 0) > 0
+
+
+def needs_safety_plan(a: Answers) -> bool:
+    return has_ideation(a) or _yes(a, "asq4") or _yes(a, "ssrs6")
 
 
 # ---------------------------------------------------------------------------
@@ -117,7 +125,7 @@ CARDS: list[Card] = [
       "Put distance between yourself and anything you could use to hurt yourself or anyone else, or ask someone to hold onto it for now.",
       "If you are in immediate danger, call 112 (India) or go to the nearest emergency department."]),
     ("safety_plan", "Build your personal safety plan",
-     lambda a, sc, sf: 90 if has_ideation(a) else 0,
+     lambda a, sc, sf: 90 if needs_safety_plan(a) else 0,
      lambda a: "Thoughts about not being alive often come in waves. A plan written while you're calmer helps you get through the hardest moments.",
      ["Write down your warning signs: thoughts, feelings or situations that come before a crisis.",
       "List things you can do on your own to get through a wave, like a walk, music or a cold shower.",
@@ -262,7 +270,7 @@ def assess(a: Answers) -> dict:
         "scores": sc,
         "reflection": reflection(a, sc, sf),
         "plan": plan(a, sc, sf),
-        "offer_safety_plan": has_ideation(a) or sf["urgency"] == "now",
+        "offer_safety_plan": needs_safety_plan(a) or sf["urgency"] == "now",
         "resources": RESOURCES,
         "answered": len(a),
         "notice": NOTICE,

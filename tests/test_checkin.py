@@ -1,4 +1,4 @@
-import unittest
+﻿import unittest
 
 from fastapi.testclient import TestClient
 
@@ -6,7 +6,7 @@ from app.agents.checkin import STEPS, next_step, turn, validate
 from app.main import app
 
 CALM = {"opening": "work has been busy but i am okay", "areas": [], "support": "Yes, a few people",
-        "phq1": 0, "phq2": 0, "phq9": 0, "gad1": 0, "gad2": 0,
+        "phq1": 0, "phq2": 0, "phq9": 0, "gad1": 0, "gad2": 0, "asq1": 0, "asq2": 0, "asq3": 0, "asq4": 0,
         "strengths": ["Music, art or writing"], "forward": "a trip with friends", "wants": [], "anything_else": ""}
 
 
@@ -36,7 +36,7 @@ class CheckinAgentTest(unittest.TestCase):
 
     def test_any_item9_endorsement_opens_screener(self):
         answers = {**CALM, "phq9": 1}
-        self.assertEqual(next_step(answers).id, "ssrs1")
+        self.assertEqual(next_step(answers).section, "Your safety")
 
     def test_intent_stops_questions_and_is_high(self):
         def ans(s):

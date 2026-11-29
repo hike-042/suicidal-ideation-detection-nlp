@@ -95,9 +95,18 @@ PHQ = [f"phq{i}" for i in range(1, 10)]
 GAD = [f"gad{i}" for i in range(1, 8)]
 
 
+ASQ = ["asq1", "asq2", "asq3", "asq4"]
+
+
+def asq_positive(a: Answers) -> bool:
+    return any(_yes(a, k) for k in ASQ)
+
+
 def any_ideation_signal(a: Answers) -> bool:
-    """Gate for the C-SSRS screener. Deliberately wide: a miss here is the costly error."""
+    """Gate for the C-SSRS screener. Deliberately wide: a miss here is the costly error.
+    Independent of the PHQ-2/GAD-2 gates, so a low mood score never hides the safety block."""
     return (int(a.get("phq9", 0) or 0) > 0
+            or asq_positive(a)
             or _RANK[text_label(a)] >= 1
             or a.get("substance") == "A lot")
 
@@ -116,7 +125,7 @@ def gad2_positive(a: Answers) -> bool:
 
 def crisis_confirmed(a: Answers) -> bool:
     """Imminent risk confirmed: stop asking questions and show help immediately."""
-    return (_yes(a, "ssrs4") or _yes(a, "ssrs5") or _yes(a, "ssrs6_recent")
+    return (_yes(a, "asq5") or _yes(a, "ssrs4") or _yes(a, "ssrs5") or _yes(a, "ssrs6_recent")
             or a.get("safe_now") in ("No", "I'm not sure") or _yes(a, "harm2"))
 
 
@@ -196,9 +205,19 @@ MOOD = [_phq(1), _phq(2), _phq(9)] + [_phq(i, phq2_positive) for i in range(3, 9
 WORRY = [_gad(1), _gad(2)] + [_gad(i, gad2_positive) for i in range(3, 8)]
 
 _SSRS_HINT = "In the past month. It's okay to answer honestly. Asking about this does not put the idea in anyone's mind."
+_ASQ_HINT = "Everyone is asked these. Honest answers help me point you to the right support."
+# ASQ (NIMH, public domain): asked of everyone, exact published wording. Universal, not gated by any score.
 SAFETY = [
+    Step("asq1", "yesno", "In the past few weeks, have you wished you were dead?", "Your safety", YES_NO, _ASQ_HINT),
+    Step("asq2", "yesno", "In the past few weeks, have you felt that you or your family would be better off if you were dead?",
+         "Your safety", YES_NO),
+    Step("asq3", "yesno", "In the past week, have you been having thoughts about killing yourself?", "Your safety", YES_NO),
+    Step("asq4", "yesno", "Have you ever tried to kill yourself?", "Your safety", YES_NO),
+    Step("asq5", "yesno", "Are you having thoughts of killing yourself right now?", "Your safety", YES_NO,
+         ask_if=asq_positive),
+    # C-SSRS item 1 duplicates ASQ item 1 (same construct), so it is skipped once ASQ item 1 is answered.
     Step("ssrs1", "yesno", "Have you wished you were dead, or wished you could go to sleep and not wake up?",
-         "Your safety", YES_NO, _SSRS_HINT, ask_if=any_ideation_signal),
+         "Your safety", YES_NO, _SSRS_HINT, ask_if=lambda a: any_ideation_signal(a) and "asq1" not in a),
     Step("ssrs2", "yesno", "Have you actually had any thoughts of killing yourself?", "Your safety", YES_NO,
          _SSRS_HINT, ask_if=any_ideation_signal),
     Step("ssrs3", "yesno", "Have you been thinking about how you might do this?", "Your safety", YES_NO,
@@ -212,7 +231,7 @@ SAFETY = [
     Step("ssrs6_recent", "yesno", "Was that within the past three months?", "Your safety", YES_NO,
          ask_if=lambda a: _yes(a, "ssrs6")),
     Step("safe_now", "single", "Right now, are you safe?", "Your safety", ("Yes", "I'm not sure", "No"),
-         ask_if=lambda a: _yes(a, "ssrs1") or _yes(a, "ssrs2")),
+         ask_if=lambda a: _yes(a, "ssrs1") or _yes(a, "ssrs2") or asq_positive(a)),
     Step("harm1", "yesno", "In the past month, have you had thoughts of seriously hurting someone else?",
          "Your safety", YES_NO, ask_if=harm_gate),
     Step("harm2", "yesno", "Have you thought about who or how, or meant to act on it?", "Your safety", YES_NO,
@@ -238,7 +257,7 @@ STEPS = {s.id: s for s in ALL_STEPS}
 def ordered_plan(a: Answers) -> list[Step]:
     """Safety-first preemption. Strong signal: safety questions come next. Moderate signal:
     after life context (rapport first), still before the long mood/worry blocks."""
-    if _RANK[text_label(a)] >= 2 or int(a.get("phq9", 0) or 0) > 0 or _yes(a, "harm1"):
+    if _RANK[text_label(a)] >= 2 or int(a.get("phq9", 0) or 0) > 0 or _yes(a, "harm1") or asq_positive(a):
         return OPENING + SAFETY + LIFE + MOOD + WORRY + CLOSING
     if any_ideation_signal(a) or harm_gate(a):
         return OPENING + LIFE + SAFETY + MOOD + WORRY + CLOSING

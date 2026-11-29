@@ -19,3 +19,8 @@ tsconfig.tsbuildinfo
 .codex/
 data/state/
 data/feedback/
+
+# research full texts (downloaded data, rebuild with research/fetch_papers.py)
+research/papers/
+research/fetch-run.log
+.playwright-mcp/

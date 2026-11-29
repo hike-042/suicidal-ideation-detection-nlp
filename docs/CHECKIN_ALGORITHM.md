@@ -32,7 +32,8 @@ next_step(a):
     return NONE
 
 crisis_confirmed(a):
-    ssrs4 (intent) or ssrs5 (plan + intent) or ssrs6_recent (attempt or preparation in the past 3 months)
+    asq5 (thoughts of killing yourself right now)
+    or ssrs4 (intent) or ssrs5 (plan + intent) or ssrs6_recent (attempt or preparation in the past 3 months)
     or safe_now in {No, Not sure} or harm2 (target, method or intent to hurt someone else)
 ```
 
@@ -57,7 +58,10 @@ Answered steps are skipped, so a re-ordered plan always continues from where the
 | PHQ-9 items 1, 2, 9 | Always |
 | PHQ-9 items 3 to 8 | PHQ-2 is 3 or more, or any ideation signal |
 | GAD-7 items 3 to 7 | GAD-2 is 3 or more |
-| C-SSRS 1, 2, 6 | `any_ideation_signal` = PHQ-9 item 9 > 0, or text is MODERATE or higher, or heavy substance use |
+| ASQ 1 to 4 (NIMH, exact wording) | **Always, for everyone.** Not gated by PHQ-2, GAD-2 or any score |
+| ASQ 5 (acuity: "right now?") | Any ASQ 1 to 4 is yes. Yes means crisis |
+| C-SSRS 1 | As C-SSRS 2, but skipped once ASQ 1 is answered (same construct) |
+| C-SSRS 2, 6 | `any_ideation_signal` = PHQ-9 item 9 > 0, or any ASQ 1 to 4 is yes, or text is MODERATE or higher, or heavy substance use |
 | C-SSRS 3, 4, 5 | C-SSRS 2 is yes (the Columbia skip rule) |
 | C-SSRS 6, past 3 months | C-SSRS 6 is yes |
 | Safe right now? | C-SSRS 1 or 2 is yes |
@@ -73,12 +77,13 @@ votes <- []
 text tier (engine on all free text)                     -> vote
 crisis_confirmed (self)                                 -> HIGH_SELF
 harm2                                                   -> HIGH_OTHERS ; harm1 -> MODERATE
-ssrs1 or ssrs2 or ssrs3                                 -> MODERATE
+ssrs1-3 or asq1-3 (current thoughts)                    -> MODERATE
+asq4 (past attempt)                                     -> MODERATE (and offers the safety plan)
 phq9 > 0                                                -> MODERATE
 PHQ-9 complete and 20 or more                           -> MODERATE
 level <- max(votes) (LOW if none) ; harm2 forces HIGH_OTHERS
 urgency <- now    if level is HIGH
-           today  if ssrs2 or ssrs3
+           today  if ssrs2 or ssrs3 or asq3, or PHQ-9 item 9 = "nearly every day" (about 10x one-year attempt risk, Simon 2013)
            soon   if MODERATE, or PHQ-9 15 or more, or GAD-7 15 or more
            routine otherwise
 ```
@@ -108,6 +113,21 @@ grief, pressure, substances, basic needs and being heard.
 The result says back what the person told the agent: their life areas, a low-mood or worry pattern,
 isolation, ideation (acknowledged without judgement), strengths and what they look forward to. Their
 own words are quoted only if the engine rates that text LOW. It always ends with validation and hope.
+
+## 7. Proven invariants
+
+`tests/test_checkin_invariants.py` drives 1,500 random sessions per run (fixed seed). Answers are weighted toward
+realistic responses, so crisis, non-crisis ideation and calm paths are all covered. Each session is checked for:
+
+| ID | Invariant |
+|---|---|
+| I1 | Every session terminates |
+| I2 | Unless a crisis ended it, PHQ-9 item 9 and all four ASQ items were asked |
+| I3 | Any ideation signal means the safety block (and ASQ acuity) was asked |
+| I4 | A confirmed crisis always gives a HIGH tier with urgency "now" |
+| I5 | Monotonicity: flipping any safety answer to "yes", or raising item 9, never lowers the tier or urgency |
+| I6 | A HIGH free-text signal is never reported as LOW |
+| I7 | Every result carries a plan and crisis resources |
 
 ## Known limits
 
