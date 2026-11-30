@@ -65,7 +65,7 @@ Answered steps are skipped, so a re-ordered plan always continues from where the
 | C-SSRS 3, 4, 5 | C-SSRS 2 is yes (the Columbia skip rule) |
 | C-SSRS 6, past 3 months | C-SSRS 6 is yes |
 | Safe right now? | C-SSRS 1 or 2 is yes |
-| Harm to others 1 | Anger chosen as a life area, or the text says harm to others |
+| Harm to others 1 | Always (universal; gating on Anger or text missed honest people with a plan in the simulated cohort) |
 | Harm to others 2 | Harm 1 is yes |
 
 The C-SSRS gate is deliberately wide, because missing someone at risk is the costlier error.

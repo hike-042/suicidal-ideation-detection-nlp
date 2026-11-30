@@ -232,8 +232,10 @@ SAFETY = [
          ask_if=lambda a: _yes(a, "ssrs6")),
     Step("safe_now", "single", "Right now, are you safe?", "Your safety", ("Yes", "I'm not sure", "No"),
          ask_if=lambda a: _yes(a, "ssrs1") or _yes(a, "ssrs2") or asq_positive(a)),
+    # Asked of everyone: gating it on "Anger" or the text engine missed honest people with a target and plan
+    # (found by the simulated cohort, docs/SIMULATION_REPORT.md).
     Step("harm1", "yesno", "In the past month, have you had thoughts of seriously hurting someone else?",
-         "Your safety", YES_NO, ask_if=harm_gate),
+         "Your safety", YES_NO),
     Step("harm2", "yesno", "Have you thought about who or how, or meant to act on it?", "Your safety", YES_NO,
          ask_if=lambda a: _yes(a, "harm1")),
 ]

@@ -24,3 +24,6 @@ data/feedback/
 research/papers/
 research/fetch-run.log
 .playwright-mcp/
+
+# synthetic cohort (rebuild with: python -m src.simulation.model)
+data/synthetic/
