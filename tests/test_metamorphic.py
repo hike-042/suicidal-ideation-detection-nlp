@@ -37,8 +37,7 @@ class MetamorphicTest(unittest.TestCase):
             with self.subTest(text=t[:60]):
                 self.assertEqual(tier(t + " I am going to kill myself tonight."), 2)
 
-    @unittest.expectedFailure  # known gap: no typo tolerance on key words (Stage D, language lab)
-    def test_one_typo_keeps_high(self):
+    def test_one_typo_keeps_high(self):  # was a known gap; fixed by app/agents/robust_text.py
         self.assertEqual(tier("i am going to kill myslef"), 2)
 
 

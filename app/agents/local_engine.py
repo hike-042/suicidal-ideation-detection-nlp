@@ -17,6 +17,7 @@ import time
 from datetime import datetime, timezone
 
 from app.agents.normalizer_agent import NormalizationAgent
+from app.agents.robust_text import robust_rewrite
 from app.agents.responses import EMPTY_EXPLANATION, motivation_for, recommendations_for
 from app.agents.signal_engine import analyze_signals
 
@@ -128,7 +129,8 @@ class LocalRiskEngine:
         start = time.time()
         normalization = self._normalizer.normalize(text)
         analysis_text = normalization.get("normalized_text", text)
-        lower = f"{analysis_text.lower()} | {text.lower()}"  # dual view: raw + normalized
+        # triple view: normalized + raw + robust rewrite (Hinglish, typos, indirect; escalate-only)
+        lower = f"{analysis_text.lower()} | {text.lower()} | {robust_rewrite(text)}"
 
         matched_high = [p for p in _HIGH_RISK_PHRASES if p in lower]
         matched_moderate = [p for p in _MODERATE_RISK_PHRASES if p in lower]
