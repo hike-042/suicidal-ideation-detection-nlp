@@ -27,3 +27,4 @@ research/fetch-run.log
 
 # synthetic cohort (rebuild with: python -m src.simulation.model)
 data/synthetic/
+.mutants/
