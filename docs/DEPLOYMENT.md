@@ -8,7 +8,7 @@ The frontend (currently served by FastAPI from `app/templates`) can be split out
 ## 1. Local development
 
 ```powershell
-pip install -r requirements.txt          # full: training, evaluation, tests
+pip install -r requirements-train.txt    # full: training, evaluation, tests
 python run.py --reload                    # http://localhost:8000
 python -m unittest discover -s tests
 ```

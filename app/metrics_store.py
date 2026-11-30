@@ -19,7 +19,8 @@ import threading
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_DEFAULT_DB = _REPO_ROOT / "data" / "state" / "metrics.sqlite3"
+# Serverless hosts (Vercel) only allow writes under /tmp; counters there are per-instance and short-lived.
+_DEFAULT_DB = (Path("/tmp") / "metrics.sqlite3") if os.environ.get("VERCEL") else _REPO_ROOT / "data" / "state" / "metrics.sqlite3"
 
 LABELS = ("LOW_RISK", "MODERATE_RISK", "HIGH_RISK_SELF_HARM", "HIGH_RISK_HARM_TO_OTHERS")
 _HIGH = {"HIGH_RISK_SELF_HARM", "HIGH_RISK_HARM_TO_OTHERS"}
