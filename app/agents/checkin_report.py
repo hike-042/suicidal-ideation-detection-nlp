@@ -319,34 +319,49 @@ def page_next(r: dict, resources: list[dict]) -> list:
     return out
 
 
+def _grid(rows: list[list], widths: list[float], head: bool = True) -> Table:
+    t = Table([[P(str(c), "cell") if not isinstance(c, Paragraph) else c for c in row] for row in rows],
+              colWidths=widths, repeatRows=1 if head else 0)
+    style = [("LINEBELOW", (0, 0), (-1, -1), 0.4, C["line"]), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+             ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]
+    if head:
+        style += [("BACKGROUND", (0, 0), (-1, 0), C["pale"])]
+    t.setStyle(TableStyle(style))
+    return t
+
+
 def page_professional(r: dict) -> list:
     c = r["clinical"]
-    out = header("Summary for a doctor or counsellor  ·  " + r["date"], "Self-reported screening summary",
-                 "Shared by the person who completed the check-in. Screening information, not a diagnosis.")
+    out = header("Clinical screening summary  ·  " + r["date"], "Self-report screening summary",
+                 "Shared by the person who completed the check-in. Screening instruments only; not a diagnostic "
+                 "interview.")
 
-    def scale_line(name: str, s: dict, mx: int) -> str:
-        return f"{name}: {s['score']}/{mx} ({s['band']})" if s["complete"] else f"{name}: short screen, {s['band']}"
+    def h(t):
+        return P(t, "h2")
 
-    items = lambda xs: "  ".join(f"{x['item']}:{'-' if x['response'] is None else x['response']}" for x in xs)
-    yn = lambda d: ", ".join(f"{k.upper()} {v}" for k, v in d.items() if v is not None) or "not asked"
-    rows = [
-        ["Main concerns", ", ".join(c["concerns"]) or "none selected"],
-        ["PHQ-9", scale_line("Total", c["phq9"], 27) + "   ·   items " + items(c["phq9"]["items"])],
-        ["PHQ-9 item 9", "not asked" if c["phq9"]["item9"] is None else FREQ[c["phq9"]["item9"]]],
-        ["GAD-7", scale_line("Total", c["gad7"], 21) + "   ·   items " + items(c["gad7"]["items"])],
-        ["ASQ", yn(c["asq"])],
-        ["C-SSRS screener", yn(c["cssrs"])],
-        ["Safe right now", c["safe_now"] or "not asked"],
-        ["Harm to others", yn(c["harm"])],
-        ["Disposition", f"urgency: {c['disposition']['urgency']}" + (
-            "; " + "; ".join(c["disposition"]["reasons"]) if c["disposition"]["reasons"] else "")],
-        ["Support", c["support"] or "not asked"],
-        ["Strengths", ", ".join(c["strengths"]) or "none selected"],
-    ]
-    t = Table([[P(k, "h3"), P(v)] for k, v in rows], colWidths=[40 * mm, W - 40 * mm])
-    t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.4, C["line"]), ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                           ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
-    out += [t, Spacer(1, 10), panel([P("LIMITATIONS", "kicker"), P(c["limitations"], "small")], C["amberpale"], C["amber"])]
+    out += [h("1. Disposition"), panel([P(c["disposition"], "h3")] + [P("Triggered by: " + "; ".join(c["disposition_reasons"]), "small")]
+                                       if c["disposition_reasons"] else [P(c["disposition"], "h3")], C["pale"], C["blue"], pad=8)]
+    out += [h("2. Presenting concerns and psychosocial stressors"),
+            P("; ".join(c["presenting"]) + "." if c["presenting"] else "None selected.")]
+    phq, gad = c["phq9"], c["gad7"]
+    total = lambda x, mx: f"{x['total']}/{mx} ({x['band']})" if x["total"] is not None else f"Short screen only: {x['band']}"
+    out += [h("3. Depression screen (PHQ-9)"), P("Total: " + total(phq, 27) + ". " + phq["algorithm"]), Spacer(1, 3),
+            _grid([["#", "DSM-5 symptom domain", "Response, past 2 weeks"]]
+                  + [[x["item"], x["domain"], x["response"] or "not administered"] for x in phq["items"]],
+                  [10 * mm, 80 * mm, W - 90 * mm])]
+    out += [h("4. Anxiety screen (GAD-7)"), P("Total: " + total(gad, 21) + (". " + gad["cutoff"] if gad["cutoff"] else ".")),
+            Spacer(1, 3),
+            _grid([["#", "Symptom domain", "Response, past 2 weeks"]]
+                  + [[x["item"], x["domain"], x["response"] or "not administered"] for x in gad["items"]],
+                  [10 * mm, 80 * mm, W - 90 * mm])]
+    out += [KeepTogether([h("5. Suicide and violence risk screening"),
+                          _grid([[k, v] for k, v in c["risk"]], [62 * mm, W - 62 * mm], head=False)])]
+    if c["discrepancies"]:
+        out += [Spacer(1, 4), panel([P("INCONSISTENT ANSWERS TO FOLLOW UP", "kicker")] + [P("- " + x, "small") for x in c["discrepancies"]],
+                                    C["amberpale"], C["amber"], pad=8)]
+    out += [h("6. Protective factors")] + [P("- " + x) for x in c["protective"]]
+    out += [h("7. Suggested clinical actions")] + [P(f"{i}. {x}") for i, x in enumerate(c["actions"], 1)]
+    out += [Spacer(1, 8), panel([P("LIMITATIONS", "kicker"), P(c["limitations"], "small")], C["amberpale"], C["amber"])]
     return out
 
 
@@ -356,7 +371,7 @@ def _footer(canvas, doc) -> None:
     canvas.rect(0, 0, A4[0], A4[1], stroke=0, fill=1)
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(C["ink"])
-    canvas.drawString(15 * mm, A4[1] - 9 * mm, "YOUR WELLBEING REPORT")
+    canvas.drawString(15 * mm, A4[1] - 9 * mm, getattr(doc, "running_title", "YOUR WELLBEING REPORT"))
     canvas.drawRightString(A4[0] - 15 * mm, A4[1] - 9 * mm, getattr(doc, "report_date", ""))
     canvas.setStrokeColor(C["line"])
     canvas.setLineWidth(0.5)
@@ -381,5 +396,6 @@ def build_pdf(result: dict, mode: str = "personal") -> bytes:
                       title="My check-in report" if mode != "professional" else "Check-in summary for a professional",
                       author="Guided check-in")
     doc.report_date = r["date"]
+    doc.running_title = "CLINICAL SCREENING SUMMARY  ·  CONFIDENTIAL" if mode == "professional" else "YOUR WELLBEING REPORT"
     doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
     return buf.getvalue()

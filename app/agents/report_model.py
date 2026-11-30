@@ -145,21 +145,8 @@ def _plan(a: Answers, cards: list[dict], sf: dict) -> dict:
 
 
 def _clinical(a: Answers, sc: dict, sf: dict) -> dict:
-    def yn(k):
-        return None if k not in a else ("Yes" if a[k] == 1 else "No")
-    return {
-        "phq9": {**sc["phq9"], "items": [{"item": i + 1, "response": a.get(k)} for i, k in enumerate(PHQ)],
-                 "item9": a.get("phq9")},
-        "gad7": {**sc["gad7"], "items": [{"item": i + 1, "response": a.get(k)} for i, k in enumerate(GAD)]},
-        "asq": {k: yn(k) for k in ("asq1", "asq2", "asq3", "asq4", "asq5")},
-        "cssrs": {k: yn(k) for k in ("ssrs1", "ssrs2", "ssrs3", "ssrs4", "ssrs5", "ssrs6", "ssrs6_recent")},
-        "safe_now": a.get("safe_now"), "harm": {"harm1": yn("harm1"), "harm2": yn("harm2")},
-        "disposition": {"urgency": sf["urgency"], "reasons": sf["reasons"]},
-        "concerns": _areas(a), "strengths": [s for s in (a.get("strengths") or []) if s != "I'm not sure"],
-        "support": a.get("support"), "limitations": (
-            "Self-reported screening completed online without a clinician. Not a diagnosis and not a completed "
-            "suicide-risk assessment; a positive ASQ requires a brief safety assessment by a trained professional."),
-    }
+    from app.agents.clinical_summary import build
+    return build(a, sc, sf)
 
 
 def build_report(a: Answers, sc: dict, sf: dict, cards: list[dict], reflection: list[str], today: date | None = None) -> dict:
