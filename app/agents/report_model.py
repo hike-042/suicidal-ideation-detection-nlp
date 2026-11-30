@@ -212,8 +212,7 @@ def build_report(a: Answers, sc: dict, sf: dict, cards: list[dict], reflection: 
                      "top": [{"label": t["label"], "when": FREQ_WORDS[t["value"]]} for t in top],
                      "clusters": clusters},
         "support": {"strengths": strengths, "available": available, "wanted": wanted, "gaps": gaps,
-                    "remember": (f"You said {strengths[0].lower()} has helped you before." if strengths else
-                                 "You took time today to look at how you're doing. That counts.")},
+                    "remember": f"You said {strengths[0].lower()} has helped you before." if strengths else None},
         "safety_note": ("We asked some questions about your safety, as we ask everyone. "
                         + ("Some of your answers suggest it would help to talk about your safety with a professional soon. "
                            if sf["level"] != "LOW_RISK" else "")

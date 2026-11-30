@@ -145,7 +145,7 @@ def who_chip(who: str) -> Paragraph:
 
 # --------------------------------------------------------------------------- pages
 def section(num: str, title: str) -> list:
-    return [P(num, "num"), P(title, "h2")]
+    return ([P(num, "num")] if num else []) + [P(title, "h2")]
 
 
 def page_experience(r: dict) -> list:
@@ -154,9 +154,7 @@ def page_experience(r: dict) -> list:
     if r["show_safety_first"]:
         out += [panel([P("Your safety comes first", "whiteh"), P(r["urgency_text"], "white"),
                        P("Tele-MANAS 14416 (India, 24/7)  ·  Emergency 112  ·  findahelpline.com", "white")], C["red"]), Spacer(1, 8)]
-    out += [V.hero(W, 205, "Your personal check-in report", "Understanding what you've been going through",
-                   "A clear, compassionate summary of how you've been feeling lately, what might be weighing on you, "
-                   "and what's helping you."), Spacer(1, 10)]
+    out += [V.hero(W, 150, "Check-in report", "What you told us, and what to do next", ""), Spacer(1, 10)]
     leaf = Drawing(34, 34)
     leaf.add(V.Circle(17, 17, 16, fillColor=C["tealpale"], strokeColor=None))
     leaf.add(V.icon("leaf", 8, 7, 18, C["teal"]))
@@ -171,15 +169,13 @@ def page_experience(r: dict) -> list:
                               ("BOTTOMPADDING", (0, 0), (-1, -1), 10), ("LEFTPADDING", (0, 0), (-1, -1), 8)]))
     out += [card, Spacer(1, 6)]
     half = (W - 8 * mm) / 2
-    left = section("01", "What feels heaviest right now") + [P("The areas you shared as most challenging.", "small"), Spacer(1, 4),
-                                                            V.ranked_pills(r["heaviest"] or ["Nothing chosen"], half)]
-    right = section("02", "Pressure and support") + [P("What weighs on you, and what is helping.", "small"), Spacer(1, 4),
-                                                     V.flow(r["heaviest"], r["support"]["strengths"], half)]
+    left = section("01", "What feels heaviest") + [V.ranked_pills(r["heaviest"] or ["Nothing chosen"], half)]
+    right = section("02", "Pressures and what helps") + [V.flow(r["heaviest"], r["support"]["strengths"], half)]
     cols = Table([[left, right]], colWidths=[half + 4 * mm, half + 4 * mm])
     cols.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                               ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm)]))
-    out += [cols, Spacer(1, 8), V.quote_card("Something worth remembering: " + r["support"]["remember"][0].lower()
-                                           + r["support"]["remember"][1:], W)]
+    out += [cols]
+    out += section("", "What you shared") + [P(t) for t in r["reflection"]]
     return out
 
 
@@ -195,7 +191,7 @@ CLUSTER_ICON = {"Mood and how you see yourself": "self", "Sleep, energy and appe
 def page_snapshot(r: dict, ins: dict) -> list:
     s = r["snapshot"]
     out = [P("How the past two weeks have felt", "title"),
-           P("Your mood, worry and everyday experiences over the last 14 days. Screening results, not a diagnosis.", "sub")]
+           P("Last 14 days. Screening results, not a diagnosis.", "sub")]
     gw = (W - 6 * mm) / 2
     cells = []
     for g in ins["gauges"]:
@@ -217,7 +213,7 @@ def page_snapshot(r: dict, ins: dict) -> list:
         out.append(mt)
     if s["clusters"]:
         cw = (W - 8 * mm) / 3
-        cards = [V.pattern_card(c["name"], c["mean"], BLURBS.get(c["name"], ""), cw, CLUSTER_ICON.get(c["name"], "dot"))
+        cards = [V.pattern_card(c["name"], c["mean"], "", cw, CLUSTER_ICON.get(c["name"], "dot"))
                  for c in s["clusters"]]
         ct = Table([cards], colWidths=[cw + 4 * mm] * (len(cards) - 1) + [cw])
         ct.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm),
@@ -256,12 +252,8 @@ def two_up(left, right, gap: float = 4 * mm) -> Table:
 
 def page_life(r: dict) -> list:
     sup = r["support"]
-    out = [P("Your life and support", "title"),
-           P("A look at the support around you, and what could make it stronger right now.", "sub"),
-           V.band(W, 58), Spacer(1, 4)]
+    out = [P("Your support", "title"), Spacer(1, 4)]
     out += section("05", "Who could support you")
-    out += [P("Support can come in different forms. Here is what your support network looks like right now.", "small"),
-            Spacer(1, 4)]
     rows = [(x, True) for x in sup["available"]] + [(x, False) for x in sup["gaps"]]
     for name, ok in rows:
         title, desc, ic = SUPPORT_DESC.get(name, (name, "", "someone"))
@@ -270,8 +262,7 @@ def page_life(r: dict) -> list:
         out += [P("You said you'd like: " + ", ".join(sup["wanted"]) + ".", "small")]
     out += [Spacer(1, 8),
             panel([P("Your safety and support", "quote"), P(r["safety_note"], "small")], C["tealpale"], C["teal"])]
-    understand = [P("WHAT I WANT SOMEONE TO UNDERSTAND", "kicker"),
-                  P("You choose who sees this. It leaves out private details.", "small"), Spacer(1, 6)]
+    understand = [P("FOR SOMEONE YOU TRUST (NO PRIVATE DETAILS)", "kicker"), Spacer(1, 4)]
     understand += [P(x, "quote") for x in r["understand"]]
     out += [Spacer(1, 10), panel(understand, C["card"], C["amber"], pad=14)]
     return out
@@ -280,13 +271,9 @@ def page_life(r: dict) -> list:
 def page_plan(r: dict) -> list:
     pl = r["plan"]
     pr = pl["priority"]
-    out = [P("Your action plan", "title"),
-           P("A simple, practical plan to help you feel more supported, steady and in control, one step at a time.", "sub")]
-    heroimg = V.Drawing(46 * mm, 30 * mm)
-    V.landscape(heroimg, 0, 0, 46 * mm, 30 * mm)
-    body = [P("YOUR FIRST PRIORITY", "kicker"), P(pr["title"] + ".", "h2"), P(pr["step"], "small"),
-            P(pr["who"].upper(), "chip")]
-    hc = Table([[body, heroimg]], colWidths=[W - 50 * mm, 50 * mm], cornerRadii=[10, 10, 10, 10])
+    out = [P("Your plan", "title"), Spacer(1, 4)]
+    body = [P("FIRST PRIORITY", "kicker"), P(pr["title"] + ".", "h2"), P(pr["step"]), P(pr["who"].upper(), "chip")]
+    hc = Table([[body]], colWidths=[W], cornerRadii=[10, 10, 10, 10])
     hc.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), C["card"]), ("BOX", (0, 0), (-1, -1), 0.6, C["line"]),
                             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (0, 0), 14),
                             ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
@@ -307,25 +294,19 @@ def page_plan(r: dict) -> list:
     steps = [pr["step"]] + [x["text"] for x in pl["today"] + pl["this_week"]]
     steps = list(dict.fromkeys(steps))[:4]
     out += [KeepTogether(section("06", "My seven-day small steps")
-                         + [P("A simple tracker to build momentum. Tick a circle when you do it.", "small"), Spacer(1, 4),
-                            V.tracker([(x, _step_icon(x, "")) for x in steps], _dt.date.fromisoformat(r["date"]), W), Spacer(1, 6),
-                            panel([P("Missing a day is not failure. Progress is about showing up again.", "quote")],
-                                  C["tealpale"], None, pad=8)])]
-    out += [Spacer(1, 6), P("What this check-in can do for you: " + "; ".join(pl["service_offers"]).lower() + ".", "small")]
+                         + [V.tracker([(x, _step_icon(x, "")) for x in steps], _dt.date.fromisoformat(r["date"]), W)])]
     return out
 
 
 def page_next(r: dict, resources: list[dict]) -> list:
     import datetime as _dt
     fu = r["follow_up"]
-    out = [P("Your next chapter", "title"),
-           P("A few final tools and reminders to keep you supported and moving forward.", "sub")]
+    out = [P("Next steps and contacts", "title"), Spacer(1, 4)]
     out += [V.speech_bubble("What to say to a doctor or counsellor", "\u201c" + r["doctor_script"] + "\u201d", W),
-            P("You can read this out, show it, or change the words.", "small"), Spacer(1, 8)]
+            Spacer(1, 8)]
     when = _dt.date.fromisoformat(fu["date"]).strftime("%d %b %Y") if fu["date"] else "Support first"
     out += [V.calendar_tile(when, fu["text"], W), Spacer(1, 4),
-            P("Worth noticing next time: sleep, energy, interest in things, and how often worry takes over. A change of "
-              "about 5 to 6 points on the mood questionnaire is usually more than day-to-day ups and downs.", "small")]
+            P("A change of about 5 to 6 points on the mood score is usually more than day-to-day ups and downs.", "small")]
     out += section("07", "Useful helplines and support")
     desc = {"Tele-MANAS (India, 24/7, free)": "Free, 24/7 mental health support from trained professionals.",
             "Emergency (India)": "If you are in immediate danger or need urgent medical help.",

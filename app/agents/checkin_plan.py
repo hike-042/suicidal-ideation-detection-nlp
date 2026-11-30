@@ -241,24 +241,22 @@ def reflection(a: Answers, sc: dict, sf: dict) -> list[str]:
         joined = areas[0] if len(areas) == 1 else ", ".join(areas[:-1]) + " and " + areas[-1]
         lines.append(f"You told me that {joined} {'has' if len(areas) == 1 else 'have'} been weighing on you.")
     if _sum(a, ["phq1", "phq2"]) >= 3:
-        lines.append("You've been feeling down and finding less joy in things on a lot of days. That is exhausting to carry.")
+        lines.append("You've been feeling down and enjoying things less on most days.")
     if sc["gad7"]["score"] >= 10 or _sum(a, ["gad1", "gad2"]) >= 4:
-        lines.append("Your mind has been working overtime with worry, which makes it hard to rest.")
+        lines.append("Worry has been hard to switch off.")
     if _has(a, "support", "Not really", "No one"):
-        lines.append("And it sounds like you've been carrying most of this on your own.")
+        lines.append("You don't have anyone you can talk to honestly about it right now.")
     if has_ideation(a):
-        lines.append("You were honest about having thoughts of not wanting to be alive. Thank you for trusting me with that. "
-                     "It took courage, and it tells me how much pain you're in.")
+        lines.append("You said you've had thoughts of not wanting to be alive. Thank you for telling me.")
     strengths = [x.lower() for x in (a.get("strengths") or []) if x != "I'm not sure"]
     if strengths:
-        lines.append(f"You also told me that {strengths[0]} {'and ' + strengths[1] + ' have' if len(strengths) > 1 else 'has'} "
-                     "helped you before. That's something real to lean on.")
+        lines.append(f"{(strengths[0] + (' and ' + strengths[1] if len(strengths) > 1 else '')).capitalize()} "
+                     f"{'have' if len(strengths) > 1 else 'has'} helped you before.")
     fwd = (a.get("forward") or "").strip()
     if fwd and _label_for(fwd) == LOW:
-        lines.append(f"You're looking forward to: “{fwd[:160]}”. Hold onto that.")
+        lines.append(f"You're looking forward to: “{fwd[:160]}”.")
     if not lines:
-        lines.append("Thank you for taking the time to check in with yourself.")
-    lines.append("What you're feeling makes sense given what you're going through, and with the right support it can get better.")
+        lines.append("You didn't report any heavy areas or frequent symptoms.")
     return lines
 
 

@@ -301,7 +301,7 @@ def dot_matrix(title: str, items: list[dict], w: float) -> Drawing:
 
 
 def pattern_card(name: str, mean: float, blurb: str, w: float, icon_name: str) -> Drawing:
-    h = 100
+    h = 78
     d = Drawing(w, h)
     d.add(_rrect(0, 0, w, h, 9, C["card"], C["line"], 0.6))
     d.add(icon(icon_name, 9, h - 24, 14, C["blue"]))
@@ -421,12 +421,11 @@ def calendar_tile(date_text: str, note: str, w: float) -> Drawing:
     h = 78
     d = Drawing(w, h)
     d.add(_rrect(0, 0, w, h, 12, C["card"], C["line"], 0.6))
-    landscape(d, w * 0.58, 1, w * 0.42 - 1, h - 2)
     d.add(_rrect(14, h / 2 - 20, 40, 40, 8, C["bluepale"]))
     d.add(icon("calendar", 22, h / 2 - 12, 24, C["blue"]))
     d.add(_text(66, h - 22, "YOUR NEXT CHECK-IN", 7.5, SANS_B, C["blue"]))
     d.add(_text(66, h - 46, date_text, 22, SERIF, C["ink"]))
-    _wrap(d, 66, h - 60, note, w * 0.5 - 70, 7.5, SANS, C["grey"], 9)
+    _wrap(d, 66, h - 60, note, w - 80, 7.5, SANS, C["grey"], 9)
     return d
 
 
@@ -451,9 +450,9 @@ def wallet_card(w: float) -> Drawing:
     d.add(_rrect(w / 2 - 92, h + 3, 184, 12, 6, C["paper"]))
     d.add(_text(w / 2, h + 6.5, "  CUT OUT AND KEEP IN YOUR WALLET  ", 6.5, SANS_B, C["grey"], "middle"))
     d.add(_rrect(0, 0, w, h, 12, C["card"], C["grey"], 0.8, [4, 3]))
-    landscape(d, 10, h * 0.42, w * 0.42, h * 0.5)
-    d.add(_text(12, 30, "My support card", 15, "Times-Italic", C["ink"]))
-    _wrap(d, 12, 18, "A quick reminder of help I can reach for when I'm feeling overwhelmed.", w * 0.42, 6.5, SANS, C["grey"], 8)
+    d.add(_text(12, h - 30, "My support card", 15, "Times-Italic", C["ink"]))
+    _wrap(d, 12, h - 46, "If things get hard: move somewhere safer, call someone I trust, or call one of these numbers.",
+          w * 0.42, 7.5, SANS, C["grey"], 9.5)
     x = w * 0.52
     for i, (nm, num, ic) in enumerate((("Tele-MANAS", "14416  ·  free, 24/7", "phone"),
                                        ("Emergency", "112", "phone"), ("findahelpline.com", "other countries", "web"))):

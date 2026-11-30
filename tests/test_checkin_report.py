@@ -85,3 +85,24 @@ class ReportModelTest(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertIn("professional", resp.headers["content-disposition"])
         self.assertEqual(self.client.post("/api/v1/checkin/report?mode=family", json={"answers": answers}).status_code, 422)
+
+
+FILLER = ("that counts", "makes sense given", "exhausting to carry", "showing up again", "took courage",
+          "something real to lean on", "hold onto that", "compassionate summary", "moving forward",
+          "you are stronger", "stay positive", "build momentum")
+
+
+class NoFillerTest(unittest.TestCase):
+    def test_report_text_has_no_stock_filler(self):
+        from pypdf import PdfReader
+        import io
+        from app.agents.checkin_report import build_pdf
+        res = run_to_end(low_mood)
+        answers = res.pop("_answers")
+        from app.agents.checkin import turn
+        result = turn(answers)["result"]
+        text = " ".join(p.extract_text() for p in PdfReader(io.BytesIO(build_pdf(result))).pages).lower()
+        text += " " + " ".join(result["report"]["reflection"]).lower()
+        for phrase in FILLER:
+            with self.subTest(phrase=phrase):
+                self.assertNotIn(phrase, text)

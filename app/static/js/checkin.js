@@ -294,7 +294,7 @@
     $("pressCount").textContent = `Pressures · ${rep.heaviest.length}`;
     $("helpCount").textContent = `What helps · ${sup.strengths.length}`;
     $("pressures").replaceChildren(...(rep.heaviest.length ? rep.heaviest : ["None chosen"]).map(li));
-    $("helps").replaceChildren(...(sup.strengths.length ? sup.strengths : ["Still finding them, and that's okay"]).map(li));
+    $("helps").replaceChildren(...(sup.strengths.length ? sup.strengths : ["None chosen"]).map(li));
     $("supportList").replaceChildren(
       ...sup.available.map((x) => el("li", {}, el("span", { text: x }), el("b", { class: "ok", text: "Available" }))),
       ...sup.gaps.map((x) => el("li", {}, el("span", { text: x }), el("b", { class: "gap", text: "Not yet found" }))));
@@ -321,7 +321,7 @@
       const a = el("a", { href: url, download: mode === "professional" ? "checkin-summary-for-professional.pdf" : "my-checkin-report.pdf" });
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      status.textContent = "Report downloaded. It was made on the spot and not kept anywhere.";
+      status.textContent = "Downloaded. Nothing was stored.";
     } catch {
       status.textContent = "Couldn't make the PDF just now. You can use Print and choose Save as PDF instead.";
     } finally {

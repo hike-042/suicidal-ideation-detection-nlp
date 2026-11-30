@@ -78,7 +78,7 @@ class CheckinAgentTest(unittest.TestCase):
         r = run_to_end(lambda s: a.get(s["id"], 0 if s["kind"] in ("scale", "yesno") else ""))
         text = " ".join(r["reflection"])
         self.assertIn("loneliness and sleep", text)
-        self.assertIn("on your own", text)
+        self.assertIn("anyone you can talk to", text)
         self.assertIn("reach_out", [c["id"] for c in r["plan"]])
 
     def test_validation_rejects_bad_input(self):
