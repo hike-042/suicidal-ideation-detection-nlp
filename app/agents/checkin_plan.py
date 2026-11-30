@@ -262,6 +262,53 @@ def reflection(a: Answers, sc: dict, sf: dict) -> list[str]:
     return lines
 
 
+# ---------------------------------------------------------------------------
+# Insights: chart-ready data for the results page and the PDF report
+# ---------------------------------------------------------------------------
+
+_PHQ_SHORT = ("Little interest or pleasure", "Feeling down or hopeless", "Sleep trouble", "Tired or low energy",
+              "Appetite changes", "Feeling bad about yourself", "Trouble concentrating", "Moving slowly or restless",
+              "Thoughts of death or self-harm")
+_GAD_SHORT = ("Nervous or on edge", "Can't stop worrying", "Worrying too much", "Trouble relaxing", "Restless",
+              "Easily irritated", "Afraid something awful may happen")
+_CUTS = {"phq9": [[0, 4, "Minimal"], [5, 9, "Mild"], [10, 14, "Moderate"], [15, 19, "Moderately severe"], [20, 27, "Severe"]],
+         "gad7": [[0, 4, "Minimal"], [5, 9, "Mild"], [10, 14, "Moderate"], [15, 21, "Severe"]]}
+
+
+def insights(a: Answers, sc: dict, sf: dict) -> dict:
+    def items(keys, labels):
+        return [{"label": lab, "value": a[k] if k in a else None} for k, lab in zip(keys, labels)]
+
+    mood, worry = items(PHQ, _PHQ_SHORT), items(GAD, _GAD_SHORT)
+    gauges = [{"key": k, "name": name, "score": sc[k]["score"], "max": cuts[-1][1], "complete": sc[k]["complete"],
+               "band": sc[k]["band"], "cuts": cuts}
+              for k, name, cuts in (("phq9", "Mood (PHQ-9)", _CUTS["phq9"]), ("gad7", "Worry (GAD-7)", _CUTS["gad7"]))]
+    answered = [x for x in mood + worry if x["value"] is not None]
+    peak = max((x["value"] for x in answered), default=0)
+    highlights = []
+    if peak >= 2:
+        top = [x["label"].lower() for x in answered if x["value"] == peak][:3]
+        highlights.append(f"Hardest right now: {', '.join(top)} ({FREQ_WORDS[peak]}).")
+    heavy = sum(1 for x in mood if x["value"] is not None and x["value"] >= 2)
+    asked = sum(1 for x in mood if x["value"] is not None)
+    if asked:
+        highlights.append(f"{heavy} of the {asked} mood questions you answered happen on more than half the days.")
+    if a.get("sleep") and a["sleep"] != "Mostly fine":
+        highlights.append(f"Sleep: {a['sleep'].lower()}.")
+    if a.get("support"):
+        highlights.append(f"Someone to talk to honestly: {a['support'].lower()}.")
+    if sf["level"] != LOW:
+        highlights.append("Safety: " + "; ".join(sf["reasons"]) + ".")
+    strengths = [x for x in (a.get("strengths") or []) if x != "I'm not sure"]
+    if _has(a, "support", "Yes, a few people", "One person"):
+        strengths.append("Someone to talk to")
+    return {"mood": mood, "worry": worry, "gauges": gauges, "highlights": highlights,
+            "connections": {"pressures": _areas(a), "supports": strengths}}
+
+
+FREQ_WORDS = ("not at all", "several days", "more than half the days", "nearly every day")
+
+
 def assess(a: Answers) -> dict:
     sc = scores(a)
     sf = safety(a, sc)
@@ -270,6 +317,7 @@ def assess(a: Answers) -> dict:
         "scores": sc,
         "reflection": reflection(a, sc, sf),
         "plan": plan(a, sc, sf),
+        "insights": insights(a, sc, sf),
         "offer_safety_plan": needs_safety_plan(a) or sf["urgency"] == "now",
         "resources": RESOURCES,
         "answered": len(a),

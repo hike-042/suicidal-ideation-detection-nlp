@@ -69,6 +69,21 @@
     <h1 id="resultTitle">Here's what I heard.</h1>
     <div class="reflection" id="reflection"></div>
 
+    <section class="insights" aria-labelledby="insTitle">
+      <h2 class="section-title" id="insTitle">Your check-in at a glance</h2>
+      <ul class="highlights" id="highlights"></ul>
+      <div class="gauges" id="gauges"></div>
+      <div class="chart-grid">
+        <figure class="chart"><figcaption>Mood: how often, last two weeks</figcaption><div id="moodBars"></div></figure>
+        <figure class="chart"><figcaption>Worry: how often, last two weeks</figcaption><div id="worryBars"></div></figure>
+      </div>
+      <figure class="chart diagram"><figcaption>Your life right now</figcaption><div id="lifeMap"></div></figure>
+      <div class="report-actions">
+        <button class="btn-primary" id="pdfBtn" type="button">Download PDF report</button>
+        <p class="muted" id="pdfStatus" role="status"></p>
+      </div>
+    </section>
+
     <h2 class="section-title">What could help, starting today</h2>
     <div class="cards" id="plan"></div>
 

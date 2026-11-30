@@ -11,3 +11,4 @@ anyio>=3.7.0
 slowapi>=0.1.9
 # Optional outbound webhook (id + label only) and FastAPI's TestClient.
 httpx>=0.27.0
+reportlab>=4.0

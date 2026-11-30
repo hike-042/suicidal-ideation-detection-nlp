@@ -163,6 +163,7 @@
     }
     $("resultTitle").textContent = state.name ? `Here's what I heard, ${state.name}.` : "Here's what I heard.";
     $("reflection").replaceChildren(...r.reflection.map((t) => el("p", { text: t })));
+    if (r.insights) renderInsights(r.insights);
     $("plan").replaceChildren(...r.plan.map((c) => el("article", { class: `card ${c.id === "crisis_now" ? "crisis" : ""}` },
       el("h3", { text: c.title }), el("p", { class: "why", text: c.why }), el("ol", {}, c.steps.map((s) => el("li", { text: s }))))));
     $("safetyPlan").hidden = !r.offer_safety_plan;
@@ -177,6 +178,90 @@
     $("notice").textContent = r.notice;
     $("resultTitle").setAttribute("tabindex", "-1");
     (urgent ? $("urgentBanner").querySelector("h2") : $("resultTitle")).focus?.({ preventScroll: true });
+  }
+
+  // ---------------------------------------------------------------- insights (charts)
+  const FREQ = ["Not at all", "Several days", "More than half the days", "Nearly every day"];
+  const SVG = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs = {}, text) => {
+    const n = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  function gauge(g) {
+    const max = g.max + 1;
+    const track = el("div", { class: "gauge-track", "aria-hidden": "true" },
+      g.cuts.map(([lo, hi, name], i) => el("span", { class: `band b${i}`, style: `flex:${hi - lo + 1}`, title: name })));
+    if (g.complete) track.append(el("i", { class: "marker", style: `left:${((g.score + 0.5) / max) * 100}%` }));
+    return el("div", { class: "gauge" },
+      el("div", { class: "gauge-head" }, el("b", { text: g.name }),
+        el("span", { text: g.complete ? `${g.score} of ${g.max}, ${g.band}` : `Short screen: ${g.band}` })),
+      track,
+      el("div", { class: "gauge-legend", "aria-hidden": "true" },
+        g.cuts.map(([lo, hi, name]) => el("span", { style: `flex:${hi - lo + 1}`, text: name }))));
+  }
+
+  function barChart(items) {
+    return el("ul", { class: "bars" }, items.map((it) => el("li", {},
+      el("span", { class: "bar-label", text: it.label }),
+      it.value == null
+        ? el("span", { class: "bar-na", text: "not asked" })
+        : el("span", { class: "bar-track", role: "img", "aria-label": `${it.label}: ${FREQ[it.value]}` },
+          el("span", { class: `bar-fill ${it.value >= 2 ? "hot" : ""}`, style: `width:${Math.max((it.value / 3) * 100, 1.5)}%` }),
+          el("span", { class: "bar-val", text: FREQ[it.value] })))));
+  }
+
+  function lifeMap(c) {
+    const left = (c.pressures.length ? c.pressures : ["Nothing chosen"]).slice(0, 7);
+    const right = (c.supports.length ? c.supports : ["Still finding them"]).slice(0, 7);
+    const W = 420, H = Math.max(left.length, right.length) * 30 + 50, cx = W / 2, cy = (H + 20) / 2;
+    const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+      "aria-label": `What weighs on you: ${left.join(", ")}. What helps you: ${right.join(", ")}.` });
+    root.append(svg("text", { x: 0, y: 14, class: "lm-head weigh" }, "What weighs on you"),
+      svg("text", { x: W, y: 14, class: "lm-head help", "text-anchor": "end" }, "What helps you"));
+    [[left, -1, "weigh"], [right, 1, "help"]].forEach(([names, side, cls]) => {
+      names.forEach((name, i) => {
+        const y = names.length === 1 ? cy : 40 + i * ((H - 60) / (names.length - 1));
+        const x = side < 0 ? 150 : W - 150;
+        const mid = (x + cx) / 2;
+        root.append(svg("path", { d: `M${x} ${y} C ${mid} ${y}, ${mid} ${cy}, ${cx + side * 24} ${cy}`, class: `lm-line ${cls}` }),
+          svg("circle", { cx: x, cy: y, r: 4, class: `lm-dot ${cls}` }),
+          svg("text", { x: x + side * 9, y: y + 4, class: "lm-label", "text-anchor": side < 0 ? "end" : "start" }, name));
+      });
+    });
+    root.append(svg("circle", { cx, cy, r: 24, class: "lm-you" }),
+      svg("text", { x: cx, y: cy + 5, class: "lm-you-text", "text-anchor": "middle" }, "You"));
+    return root;
+  }
+
+  function renderInsights(ins) {
+    $("highlights").replaceChildren(...ins.highlights.map((h) => el("li", { text: h })));
+    $("gauges").replaceChildren(...ins.gauges.map(gauge));
+    $("moodBars").replaceChildren(barChart(ins.mood));
+    $("worryBars").replaceChildren(barChart(ins.worry));
+    $("lifeMap").replaceChildren(lifeMap(ins.connections));
+  }
+
+  async function downloadPdf() {
+    const btn = $("pdfBtn"), status = $("pdfStatus");
+    btn.disabled = true;
+    status.textContent = "Preparing your report...";
+    try {
+      const res = await fetch("/api/v1/checkin/report", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers: state.answers }) });
+      if (!res.ok) throw new Error(String(res.status));
+      const url = URL.createObjectURL(await res.blob());
+      const a = el("a", { href: url, download: "my-checkin-report.pdf" });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = "Report downloaded. It was made on the spot and not kept anywhere.";
+    } catch {
+      status.textContent = "Couldn't make the PDF just now. You can use Print and choose Save as PDF instead.";
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   const SP_FIELDS = [
@@ -245,6 +330,7 @@
   document.querySelectorAll("[data-open-help]").forEach((b) => b.addEventListener("click", openHelp));
   $("quickExit").addEventListener("click", quickExit);
   $("spDownload").addEventListener("click", downloadSafetyPlan);
+  $("pdfBtn").addEventListener("click", downloadPdf);
   $("spPrint").addEventListener("click", () => window.print());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && e.shiftKey) quickExit(); });
 })();

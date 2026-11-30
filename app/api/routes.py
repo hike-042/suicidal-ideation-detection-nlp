@@ -464,3 +464,25 @@ def checkin_next(request: CheckinRequest, background_tasks: BackgroundTasks) -> 
         level = out["result"]["safety"]["level"]
         background_tasks.add_task(_metrics.record_analysis, level, int((time.time() - start) * 1000))
     return out
+
+
+@router.post("/checkin/report", tags=["Check-in"])
+def checkin_report(request: CheckinRequest) -> StreamingResponse:
+    """PDF report of a FINISHED check-in, built in memory. An unfinished session gets 409, so a
+    partial check-in can never be shown as a completed negative screen. Nothing is stored or logged."""
+    from app.agents.checkin import turn
+    from app.agents.checkin_report import build_pdf
+    try:
+        out = turn(request.answers)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    if not out["done"]:
+        raise HTTPException(status_code=409, detail="The check-in is not finished yet.")
+    try:
+        pdf = build_pdf(out["result"])
+    except Exception as exc:
+        logger.error("checkin report failed: %s", type(exc).__name__)  # never log answers
+        raise HTTPException(status_code=500, detail="Could not build the report.") from None
+    return StreamingResponse(io.BytesIO(pdf), media_type="application/pdf",
+                             headers={"Content-Disposition": 'attachment; filename="my-checkin-report.pdf"',
+                                      "Cache-Control": "no-store"})
