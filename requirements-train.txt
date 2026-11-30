@@ -1,6 +1,6 @@
 # Training, evaluation and research tooling (large: torch, transformers, ...).
 # The web app needs only requirements-runtime.txt; this file includes it.
--r requirements-runtime.txt
+-r requirements.txt
 numpy>=1.24.0
 pandas>=2.0.0
 scikit-learn>=1.3.0
