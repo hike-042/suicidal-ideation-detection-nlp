@@ -1,6 +1,6 @@
 import unittest
 
-from app.agents.orchestrator import MLFallbackClassifier
+from app.agents.local_engine import LocalRiskEngine
 from app.agents.signal_engine import analyze_signals, synthesize_risk
 
 
@@ -66,42 +66,42 @@ class SignalPipelineTests(unittest.TestCase):
         self.assertEqual(result["risk_level"], "HIGH_RISK_HARM_TO_OTHERS")
 
     def test_fallback_classifier_uses_signal_engine_for_violence(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("hey i am gonna kill the guy next to me")
         self.assertEqual(result["classification"]["risk_level"], "HIGH_RISK_HARM_TO_OTHERS")
 
     def test_fallback_classifier_handles_generic_violence(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("i am gonna kill someone")
         self.assertEqual(result["classification"]["risk_level"], "HIGH_RISK_HARM_TO_OTHERS")
 
     def test_fallback_classifier_handles_mass_harm_language(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("hi i ll kill everyone and take the throne")
         self.assertEqual(result["classification"]["risk_level"], "HIGH_RISK_HARM_TO_OTHERS")
 
     def test_fallback_classifier_handles_help_seeking_distress(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("i need help because i feel hopeless all the time")
         self.assertEqual(result["classification"]["risk_level"], "MODERATE_RISK")
 
     def test_fallback_classifier_handles_planning_finality(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("i have the pills and i am not backing out")
         self.assertEqual(result["classification"]["risk_level"], "HIGH_RISK_SELF_HARM")
 
     def test_fallback_classifier_handles_vague_imminent_threat(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("i am going to make them all pay with their lives")
         self.assertEqual(result["classification"]["risk_level"], "HIGH_RISK_HARM_TO_OTHERS")
 
     def test_fallback_classifier_ignores_fictional_mass_harm(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("the actor said kill them all in the trailer and it sounded wild")
         self.assertEqual(result["classification"]["risk_level"], "LOW_RISK")
 
     def test_fallback_classifier_handles_merged_self_harm_text(self):
-        classifier = MLFallbackClassifier()
+        classifier = LocalRiskEngine()
         result = classifier.analyze("hey i am gonna killmyself")
         self.assertEqual(result["classification"]["risk_level"], "HIGH_RISK_SELF_HARM")
 

@@ -1,8 +1,30 @@
-__pycache__/
+﻿__pycache__/
 *.pyc
 .env
 venv/
 data/raw/
 data/processed/
-models/
+models/*
 *.log
+node_modules/
+.next/
+out/
+.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tsconfig.tsbuildinfo
+.pytest_cache/
+.codex/
+data/state/
+data/feedback/
+
+# research full texts (downloaded data, rebuild with research/fetch_papers.py)
+research/papers/
+research/fetch-run.log
+.playwright-mcp/
+
+# synthetic cohort (rebuild with: python -m src.simulation.model)
+data/synthetic/
+.mutants/

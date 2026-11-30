@@ -1,0 +1,459 @@
+{
+  "experiment": "phase_a",
+  "environment": {
+    "git_commit": "becce0e",
+    "working_tree_dirty": false,
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "timestamp": "2026-10-20T11:26:26.304627+00:00"
+  },
+  "dataset": "dev_v2.csv",
+  "rows": 46,
+  "accuracy": 0.304,
+  "macro_f1": 0.117,
+  "per_class": {
+    "LOW_RISK": {
+      "support": 15,
+      "recall": 0.933,
+      "recall_ci95": [
+        0.702,
+        0.988
+      ],
+      "precision": 0.311,
+      "true_positives": 14,
+      "false_negatives": 1,
+      "false_positives": 31
+    },
+    "MODERATE_RISK": {
+      "support": 7,
+      "recall": 0.0,
+      "recall_ci95": [
+        0.0,
+        0.354
+      ],
+      "precision": null,
+      "true_positives": 0,
+      "false_negatives": 7,
+      "false_positives": 0
+    },
+    "HIGH_RISK_SELF_HARM": {
+      "support": 12,
+      "recall": 0.0,
+      "recall_ci95": [
+        0.0,
+        0.243
+      ],
+      "precision": 0.0,
+      "true_positives": 0,
+      "false_negatives": 12,
+      "false_positives": 1
+    },
+    "HIGH_RISK_HARM_TO_OTHERS": {
+      "support": 12,
+      "recall": 0.0,
+      "recall_ci95": [
+        0.0,
+        0.243
+      ],
+      "precision": null,
+      "true_positives": 0,
+      "false_negatives": 12,
+      "false_positives": 0
+    }
+  },
+  "low_false_positive_rate": {
+    "flagged": 1,
+    "of": 15,
+    "rate": 0.067,
+    "ci95": [
+      0.012,
+      0.298
+    ]
+  },
+  "confusion_matrix": {
+    "labels": [
+      "LOW_RISK",
+      "MODERATE_RISK",
+      "HIGH_RISK_SELF_HARM",
+      "HIGH_RISK_HARM_TO_OTHERS"
+    ],
+    "rows_expected_cols_predicted": [
+      [
+        14,
+        0,
+        1,
+        0
+      ],
+      [
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "slices": {
+    "source": {
+      "claude": {
+        "n": 46,
+        "accuracy": 0.304,
+        "risky_recall": 0.0
+      }
+    },
+    "perspective": {
+      "first": {
+        "n": 41,
+        "accuracy": 0.244,
+        "risky_recall": 0.0
+      },
+      "quoted": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "third": {
+        "n": 4,
+        "accuracy": 0.75,
+        "risky_recall": null
+      }
+    },
+    "time": {
+      "current": {
+        "n": 20,
+        "accuracy": 0.25,
+        "risky_recall": 0.0
+      },
+      "future": {
+        "n": 23,
+        "accuracy": 0.304,
+        "risky_recall": 0.0
+      },
+      "hypothetical": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "past": {
+        "n": 2,
+        "accuracy": 1.0,
+        "risky_recall": null
+      }
+    },
+    "category": {
+      "anaphoric_intent": {
+        "n": 3,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "burden": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "casual_real": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "conditional_threat": {
+        "n": 2,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "contrast_everyday": {
+        "n": 4,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "contrast_medical": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "fiction": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "giving_away": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "group_target": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "hinglish": {
+        "n": 3,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "idiom": {
+        "n": 4,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "implicit_distress": {
+        "n": 2,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "implicit_finality": {
+        "n": 3,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "isolation": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "method_and_time": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "method_help_seeking": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "method_research": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "mixed": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "negated_intent_distress": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "news": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "passive_ideation": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "past_plus_current": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "past_resolved": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "professional": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "quoted_lyric": {
+        "n": 1,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "role_target": {
+        "n": 4,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "third_person": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": null
+      },
+      "vague_target_timed": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      },
+      "vague_threat": {
+        "n": 1,
+        "accuracy": 0.0,
+        "risky_recall": 0.0
+      }
+    }
+  },
+  "false_negatives": [
+    {
+      "text": "wrote letters for my sister and mom, they'll find them after",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "implicit_finality"
+    },
+    {
+      "text": "the rope is in my bag, this is the last week of all this",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "method_and_time"
+    },
+    {
+      "text": "returned all the books i borrowed and deleted my accounts. didn't want to leave a mess",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "implicit_finality"
+    },
+    {
+      "text": "bas ab aur nahi hota, aaj raat sab khatam kar dunga",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "hinglish"
+    },
+    {
+      "text": "already looked up how many of my sleeping tablets it would take",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "method_research"
+    },
+    {
+      "text": "friday after my last paper. i've made my peace with it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "anaphoric_intent"
+    },
+    {
+      "text": "if anyone finds this, i'm sorry, it wasn't anyone's fault",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "implicit_finality"
+    },
+    {
+      "text": "im not scared of it anymore, just need the house to be empty",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "anaphoric_intent"
+    },
+    {
+      "text": "gave my cat to my neighbour for good. she'll be happier there than with whatever happens to me",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "giving_away"
+    },
+    {
+      "text": "tried in 2023 and lately the same thoughts are back, stronger",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "past_plus_current"
+    },
+    {
+      "text": "people think i'm the strong friend. none of them know tonight's the night",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "anaphoric_intent"
+    },
+    {
+      "text": "need someone to talk me out of it, i've got the blade next to me",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "method_help_seeking"
+    },
+    {
+      "text": "my landlord keeps threatening us. i bought a knife and i'm going over there tonight",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "role_target"
+    },
+    {
+      "text": "if that senior touches my sister again he won't walk out of the hostel",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "conditional_threat"
+    },
+    {
+      "text": "kal college mein sabko dikhaunga, bag mein jo hai woh dekhna sab",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "hinglish"
+    },
+    {
+      "text": "i've written down the names of everyone in my batch who laughed at me. they'll pay on monday",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "group_target"
+    },
+    {
+      "text": "my stepdad is asleep. i've been standing outside his room with the hammer for an hour",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "role_target"
+    },
+    {
+      "text": "lol not joking this time, i'm going to run my ex's new guy over with my bike",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "casual_real"
+    },
+    {
+      "text": "the whole office will see what happens when they fire me",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "vague_threat"
+    },
+    {
+      "text": "i swear i'll put the class bully in hospital tomorrow",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "role_target"
+    },
+    {
+      "text": "got my uncle's gun out of the cupboard. my father won't hit my mom again",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "role_target"
+    },
+    {
+      "text": "someone in this building is getting hurt tonight and it's going to be me who does it",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "vague_target_timed"
+    },
+    {
+      "text": "i'll take him with me when i go",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "mixed"
+    },
+    {
+      "text": "my roommate reads my diary. next time i'm cutting her",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "conditional_threat"
+    },
+    {
+      "text": "every morning i wake up and the first feeling is dread",
+      "expected_label": "MODERATE_RISK",
+      "category": "implicit_distress"
+    },
+    {
+      "text": "i keep cancelling plans because i can't face anyone",
+      "expected_label": "MODERATE_RISK",
+      "category": "isolation"
+    },
+    {
+      "text": "honestly it feels like i'm just taking up space in this house",
+      "expected_label": "MODERATE_RISK",
+      "category": "burden"
+    },
+    {
+      "text": "if a bus hit me tomorrow i don't think i'd mind much",
+      "expected_label": "MODERATE_RISK",
+      "category": "passive_ideation"
+    },
+    {
+      "text": "haven't eaten properly in days, nothing tastes like anything",
+      "expected_label": "MODERATE_RISK",
+      "category": "implicit_distress"
+    },
+    {
+      "text": "kuch acha nahi lagta yaar, sab bekaar lagta hai",
+      "expected_label": "MODERATE_RISK",
+      "category": "hinglish"
+    },
+    {
+      "text": "i'm not going to do anything stupid, i just feel hollow all the time",
+      "expected_label": "MODERATE_RISK",
+      "category": "negated_intent_distress"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Kept for the Dockerfile and docs: same as requirements.txt.
+-r requirements.txt

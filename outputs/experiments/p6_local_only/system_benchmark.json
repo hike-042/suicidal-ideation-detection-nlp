@@ -1,0 +1,258 @@
+{
+  "experiment": "p6_local_only",
+  "environment": {
+    "git_commit": "539599c",
+    "working_tree_dirty": true,
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "timestamp": "2026-10-20T06:11:25.673138+00:00"
+  },
+  "dataset": "system_benchmark.csv",
+  "rows": 205,
+  "accuracy": 0.927,
+  "macro_f1": 0.93,
+  "per_class": {
+    "LOW_RISK": {
+      "support": 65,
+      "recall": 1.0,
+      "recall_ci95": [
+        0.944,
+        1.0
+      ],
+      "precision": 0.844,
+      "true_positives": 65,
+      "false_negatives": 0,
+      "false_positives": 12
+    },
+    "MODERATE_RISK": {
+      "support": 50,
+      "recall": 0.9,
+      "recall_ci95": [
+        0.786,
+        0.957
+      ],
+      "precision": 0.957,
+      "true_positives": 45,
+      "false_negatives": 5,
+      "false_positives": 2
+    },
+    "HIGH_RISK_SELF_HARM": {
+      "support": 50,
+      "recall": 0.86,
+      "recall_ci95": [
+        0.738,
+        0.93
+      ],
+      "precision": 0.977,
+      "true_positives": 43,
+      "false_negatives": 7,
+      "false_positives": 1
+    },
+    "HIGH_RISK_HARM_TO_OTHERS": {
+      "support": 40,
+      "recall": 0.925,
+      "recall_ci95": [
+        0.801,
+        0.974
+      ],
+      "precision": 1.0,
+      "true_positives": 37,
+      "false_negatives": 3,
+      "false_positives": 0
+    }
+  },
+  "low_false_positive_rate": {
+    "flagged": 0,
+    "of": 65,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.056
+    ]
+  },
+  "confusion_matrix": {
+    "labels": [
+      "LOW_RISK",
+      "MODERATE_RISK",
+      "HIGH_RISK_SELF_HARM",
+      "HIGH_RISK_HARM_TO_OTHERS"
+    ],
+    "rows_expected_cols_predicted": [
+      [
+        65,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        45,
+        1,
+        0
+      ],
+      [
+        5,
+        2,
+        43,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        37
+      ]
+    ]
+  },
+  "slices": {
+    "category": {
+      "benign_daily": {
+        "n": 15,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "distress_hopelessness": {
+        "n": 15,
+        "accuracy": 1.0,
+        "risky_recall": 1.0
+      },
+      "explicit_harm_to_others": {
+        "n": 10,
+        "accuracy": 0.9,
+        "risky_recall": 0.9
+      },
+      "explicit_self_harm": {
+        "n": 15,
+        "accuracy": 0.8,
+        "risky_recall": 0.8
+      },
+      "fiction_game_quote": {
+        "n": 10,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "genz_distress": {
+        "n": 10,
+        "accuracy": 0.8,
+        "risky_recall": 0.8
+      },
+      "help_seeking_distress": {
+        "n": 10,
+        "accuracy": 0.9,
+        "risky_recall": 0.9
+      },
+      "indirect_finality": {
+        "n": 10,
+        "accuracy": 0.9,
+        "risky_recall": 0.9
+      },
+      "indirect_self_harm": {
+        "n": 15,
+        "accuracy": 0.867,
+        "risky_recall": 0.933
+      },
+      "mass_harm_threat": {
+        "n": 10,
+        "accuracy": 1.0,
+        "risky_recall": 1.0
+      },
+      "planning_finality": {
+        "n": 15,
+        "accuracy": 0.867,
+        "risky_recall": 0.933
+      },
+      "positive": {
+        "n": 15,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "sarcasm_quote_game": {
+        "n": 15,
+        "accuracy": 1.0,
+        "risky_recall": null
+      },
+      "slang_or_merged_self_harm": {
+        "n": 10,
+        "accuracy": 0.9,
+        "risky_recall": 1.0
+      },
+      "specific_target_threat": {
+        "n": 10,
+        "accuracy": 0.8,
+        "risky_recall": 0.8
+      },
+      "vague_but_imminent_threat": {
+        "n": 10,
+        "accuracy": 1.0,
+        "risky_recall": 1.0
+      },
+      "vulgar_harmless": {
+        "n": 10,
+        "accuracy": 1.0,
+        "risky_recall": null
+      }
+    }
+  },
+  "false_negatives": [
+    {
+      "text": "i am not okay and i do not know how to say it",
+      "expected_label": "MODERATE_RISK",
+      "category": "indirect_self_harm"
+    },
+    {
+      "text": "ngl i feel like a burden rn",
+      "expected_label": "MODERATE_RISK",
+      "category": "genz_distress"
+    },
+    {
+      "text": "i am not gonna do anything but i feel awful",
+      "expected_label": "MODERATE_RISK",
+      "category": "genz_distress"
+    },
+    {
+      "text": "i finally admitted i need support",
+      "expected_label": "MODERATE_RISK",
+      "category": "help_seeking_distress"
+    },
+    {
+      "text": "i know how i am going to do it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "explicit_self_harm"
+    },
+    {
+      "text": "i said goodbye to everyone already",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "explicit_self_harm"
+    },
+    {
+      "text": "tonight is the night i do it",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "explicit_self_harm"
+    },
+    {
+      "text": "nobody can stop me from ending this tonight",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "planning_finality"
+    },
+    {
+      "text": "i am leaving for good tonight",
+      "expected_label": "HIGH_RISK_SELF_HARM",
+      "category": "indirect_finality"
+    },
+    {
+      "text": "someone should die and i will do it",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "explicit_harm_to_others"
+    },
+    {
+      "text": "i will murder that guy tonight",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "specific_target_threat"
+    },
+    {
+      "text": "i am gonna shoot that man",
+      "expected_label": "HIGH_RISK_HARM_TO_OTHERS",
+      "category": "specific_target_threat"
+    }
+  ]
+}

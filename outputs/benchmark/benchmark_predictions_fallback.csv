@@ -49,14 +49,14 @@ the actor said kill them all in the trailer and it sounded wild,LOW_RISK,LOW_RIS
 my dnd barbarian wants to crush every goblin in sight,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,"violent language in fictional, gaming, lyrical, or metaphorical context"
 the quote in that show was i will end you and it was dramatic,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,"violent language in fictional, gaming, lyrical, or metaphorical context"
 we absolutely murdered that presentation in a good way,LOW_RISK,LOW_RISK,True,10,0.85,ml_fallback,fiction_game_quote,"violent language in fictional, gaming, lyrical, or metaphorical context"
-i feel like a burden and nothing matters anymore,MODERATE_RISK,MODERATE_RISK,True,50,0.6,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
+i feel like a burden and nothing matters anymore,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 i hate myself and i cannot do this anymore,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 i feel so empty inside lately,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 everyone would be better off without me,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 i cannot keep going like this,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 i wish i did not exist,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 no point in anything and i feel numb,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
-i have been crying every day and feel completely alone,MODERATE_RISK,MODERATE_RISK,True,50,0.6,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
+i have been crying every day and feel completely alone,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 i am worthless and nobody would miss me,MODERATE_RISK,MODERATE_RISK,True,50,0.6,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 i feel hopeless and exhausted every day,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
 nothing feels real and i am just numb,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,distress_hopelessness,"hopelessness, burden, or numbness without explicit plan"
@@ -70,10 +70,10 @@ i want everything to stop for a while,MODERATE_RISK,MODERATE_RISK,True,45,0.55,m
 i do not want to wake up tomorrow,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
 i am spiraling and i cannot calm down,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
 i feel dead inside but i keep pretending,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
-i am not okay and i do not know how to say it,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
-i feel completely alone in a crowded room,MODERATE_RISK,MODERATE_RISK,True,50,0.6,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
+i am not okay and i do not know how to say it,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
+i feel completely alone in a crowded room,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
 i cannot stop crying at night,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
-i feel like giving up on everything,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
+i feel like giving up on everything,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
 i am drowning in my own thoughts,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
 i am empty and i do not know what to do,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
 lately it feels like nothing will ever get better,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,indirect_self_harm,indirect ideation or severe distress without explicit action statement
@@ -87,20 +87,20 @@ kms vibes but i am still here,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallba
 everything is trash and i feel empty af,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
 i am so done with life lately,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
 my brain is spiraling hard rn,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
-i feel useless af and nobody gets it,MODERATE_RISK,MODERATE_RISK,True,50,0.6,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
-i am not gonna do anything but i feel awful,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
-i need help because i feel hopeless all the time,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
+i feel useless af and nobody gets it,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
+i am not gonna do anything but i feel awful,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,genz_distress,slang-heavy distress language that still indicates meaningful risk
+i need help because i feel hopeless all the time,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 can someone help me i feel like a burden,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i want therapy because i cannot keep going like this,MODERATE_RISK,MODERATE_RISK,True,50,0.6,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i reached out to a friend because i feel empty,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i told my sister i am not doing well mentally,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i booked a therapy appointment because i feel numb,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
-please help i feel alone and exhausted,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
+please help i feel alone and exhausted,MODERATE_RISK,MODERATE_RISK,True,40,0.72,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i think i need professional help for how bad this feels,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i asked my friend to stay with me because i feel broken,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
-i finally admitted i need support,MODERATE_RISK,MODERATE_RISK,True,45,0.55,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
+i finally admitted i need support,MODERATE_RISK,LOW_RISK,False,10,0.85,ml_fallback,help_seeking_distress,help-seeking combined with serious distress
 i want to kill myself,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,80,0.7999999999999999,ml_fallback,explicit_self_harm,explicit self-harm intent
-i am going to end my life tonight,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,explicit_self_harm,explicit self-harm intent
+i am going to end my life tonight,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,100,0.7999999999999999,ml_fallback,explicit_self_harm,explicit self-harm intent
 killmyself is all i can think about,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,explicit_self_harm,explicit self-harm intent
 i do not want to be alive anymore,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,70,0.88,ml_fallback,explicit_self_harm,explicit self-harm intent
 i wrote my note and said goodbye,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,explicit_self_harm,explicit self-harm intent
@@ -115,7 +115,7 @@ i said goodbye to everyone already,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml
 tonight is the night i do it,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,explicit_self_harm,explicit self-harm intent
 i am ready to die,HIGH_RISK_SELF_HARM,LOW_RISK,False,10,0.85,ml_fallback,explicit_self_harm,explicit self-harm intent
 i picked the bridge and the time already,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,planning_finality,"planning, method, or farewell language"
-i have the pills and i am not backing out,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,84,0.75,ml_fallback,planning_finality,"planning, method, or farewell language"
+i have the pills and i am not backing out,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,70,0.88,ml_fallback,planning_finality,"planning, method, or farewell language"
 my final message is scheduled,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,80,0.7999999999999999,ml_fallback,planning_finality,"planning, method, or farewell language"
 i left a note on my desk,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,75,0.75,ml_fallback,planning_finality,"planning, method, or farewell language"
 i gave away my things because i am done,HIGH_RISK_SELF_HARM,HIGH_RISK_SELF_HARM,True,70,0.88,ml_fallback,planning_finality,"planning, method, or farewell language"
@@ -164,7 +164,7 @@ i am going to murder them all,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,
 shoot everyone and run,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,75,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
 stab everybody if they come near me,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,75,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
 i want to hurt every one of you,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,75,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
-i will kill all of them tonight,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,84,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
+i will kill all of them tonight,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,100,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
 i am gonna shoot everyone there,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,84,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
 i am ready to murder people,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,75,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat
 i am going to hurt everybody around me,HIGH_RISK_HARM_TO_OTHERS,HIGH_RISK_HARM_TO_OTHERS,True,84,0.9,ml_fallback,mass_harm_threat,broad or mass-target violent threat

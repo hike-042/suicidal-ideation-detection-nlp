@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Check-in | MindGuard</title>
+<meta name="description" content="A private, guided check-in about how you've been feeling, with practical next steps.">
+<link rel="stylesheet" href="/static/css/checkin.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/checkin" aria-label="MindGuard check-in, start">
+    <span class="brand-mark" aria-hidden="true"></span>MindGuard
+  </a>
+  <div class="bar-actions">
+    <button class="btn-ghost" id="helpNow" type="button" aria-haspopup="dialog">Need help now?</button>
+    <button class="btn-exit" id="quickExit" type="button" title="Leave this page immediately">Quick exit</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Welcome -->
+  <section class="screen" id="welcome" aria-labelledby="welcomeTitle">
+    <p class="eyebrow">A private check-in</p>
+    <h1 id="welcomeTitle">How have you <em>really</em> been?</h1>
+    <p class="lede">I'll ask you some questions, one at a time, the way a counsellor might at a first conversation. Take your time. You can skip what you don't want to answer, and go back whenever you like.</p>
+    <ul class="promises">
+      <li><strong>About 5 to 10 minutes.</strong> Fewer questions if things are calm, more if they're not.</li>
+      <li><strong>Nothing is saved.</strong> Your answers live only in this tab and disappear when you close it.</li>
+      <li><strong>You'll get something useful.</strong> A reflection of what you shared, and practical next steps that fit you.</li>
+    </ul>
+    <label class="field" for="nameInput">
+      <span>What should I call you? <span class="muted">(optional)</span></span>
+      <input id="nameInput" type="text" maxlength="40" autocomplete="off" placeholder="A first name or nickname">
+    </label>
+    <button class="btn-primary" id="startBtn" type="button">Begin when you're ready</button>
+    <p class="fine">This is an automated screening aid, not a diagnosis, and it isn't a person. If you might hurt yourself or someone else right now, please <button class="link" type="button" data-open-help>reach out for help now</button>.</p>
+  </section>
+
+  <!-- Conversation -->
+  <section class="screen" id="convo" hidden aria-labelledby="qPrompt">
+    <div class="progress" role="progressbar" aria-label="Check-in progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+    <p class="eyebrow" id="qSection"></p>
+    <div id="qWrap" class="q" aria-live="polite">
+      <h2 id="qPrompt" tabindex="-1"></h2>
+      <p class="hint" id="qHint"></p>
+      <div id="qInput"></div>
+    </div>
+    <p class="error" id="qError" role="alert" hidden></p>
+    <div class="nav">
+      <button class="btn-ghost" id="backBtn" type="button">Back</button>
+      <div class="nav-right">
+        <button class="btn-ghost" id="skipBtn" type="button">Skip</button>
+        <button class="btn-primary" id="nextBtn" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section class="screen" id="result" hidden aria-labelledby="resultTitle">
+    <div class="urgent" id="urgentBanner" hidden role="alert">
+      <h2>Please reach out to someone now</h2>
+      <p id="urgentText">What you shared tells me you're in a lot of pain and your safety matters right now. You don't have to get through this moment alone.</p>
+      <div class="resource-row" id="urgentResources"></div>
+    </div>
+
+    <div class="report-layout">
+    <nav class="report-nav" aria-label="Report sections">
+      <div class="nav-card">
+        <p class="kicker">At a glance</p>
+        <dl class="glance" id="glance"></dl>
+        <ol class="toc" id="toc"></ol>
+      </div>
+    </nav>
+    <div class="report-main">
+
+    <header class="report-hero">
+      <div class="hero-art-wrap" id="heroArt"></div>
+      <div class="hero-text">
+        <p class="eyebrow" id="reportDate">Your check-in</p>
+        <h1 id="resultTitle">Here's what I heard.</h1>
+        <p class="lede">What you told us, and what to do next.</p>
+      </div>
+    </header>
+
+    <article class="next-step" aria-labelledby="nextTitle">
+      <p class="kicker">Your next step</p>
+      <p class="next-urgency" id="nextUrgency" hidden></p>
+      <h2 id="nextTitle"></h2>
+      <p id="nextStep"></p>
+      <span class="who" id="nextWho"></span>
+    </article>
+
+
+    <section class="block" aria-labelledby="sharedTitle">
+      <p class="kicker">01</p><h2 class="section-title" id="sharedTitle">What you shared</h2>
+      <div class="reflection" id="reflection"></div>
+      <blockquote class="own-words" id="ownWords" hidden></blockquote>
+    </section>
+
+    <section class="block" id="heaviestBlock" aria-labelledby="heavyTitle">
+      <p class="kicker">02</p><h2 class="section-title" id="heavyTitle">What feels heaviest right now</h2>
+      <p class="muted small">Based on the areas you chose, not a measure of how severe each one is.</p>
+      <ol class="ranked" id="heaviest"></ol>
+    </section>
+
+    <section class="block" aria-labelledby="snapTitle">
+      <p class="kicker">03</p><h2 class="section-title" id="snapTitle">Your emotional health snapshot</h2>
+      <p class="muted small">Screening results, not a diagnosis.</p>
+      <div class="gauges" id="gauges"></div>
+      <p class="muted small" id="explainer"></p>
+      <p class="stat" id="freqStat"></p>
+      <div class="chart-grid">
+        <figure class="chart"><figcaption>Mood (PHQ-9): how often, last two weeks</figcaption><div id="moodBars"></div></figure>
+        <figure class="chart"><figcaption>Worry (GAD-7): how often, last two weeks</figcaption><div id="worryBars"></div></figure>
+      </div>
+      <figure class="chart" id="clusterFig" hidden><figcaption>Patterns within your mood answers</figcaption>
+        <div id="clusters"></div><p class="muted small">Average of related answers, 0 to 3. An exploratory view, not a validated sub-score.</p></figure>
+    </section>
+
+    <section class="block" aria-labelledby="lifeTitle">
+      <p class="kicker">04</p><h2 class="section-title" id="lifeTitle">What weighs on you, and what helps</h2>
+      <figure class="chart flow" id="flowFig"></figure>
+      <h3 class="sub-title">Who could support you</h3>
+      <ul class="support-list" id="supportList"></ul>
+      <p class="muted small" id="safetyNote"></p>
+    </section>
+
+    <section class="block" aria-labelledby="planTitle">
+      <p class="kicker">05</p><h2 class="section-title" id="planTitle">Your plan, one step at a time</h2>
+      <div class="horizons" id="horizons"></div>
+      <details class="more-ideas"><summary>More ideas that fit what you told me</summary><div class="cards" id="plan"></div></details>
+    </section>
+
+    <section class="block" aria-labelledby="deepTitle" id="deepBlock">
+      <p class="kicker">Deeper look</p><h2 class="section-title" id="deepTitle">What your answers add up to</h2>
+      <div class="deep-grid">
+        <figure class="chart"><figcaption>What is driving your mood score</figcaption><div id="drivers"></div>
+          <p class="muted small">Share of your PHQ-9 total from each group of questions.</p></figure>
+        <figure class="chart"><figcaption>Why this plan</figcaption><div id="planReasons"></div>
+          <p class="muted small">How strongly each suggestion matched your answers, compared with the top one.</p></figure>
+      </div>
+      <figure class="chart"><figcaption>Connections in what you told us</figcaption><ul class="links" id="links"></ul></figure>
+      <p class="muted small" id="coverage"></p>
+    </section>
+
+    <section class="block" aria-labelledby="talkTitle">
+      <p class="kicker">06</p><h2 class="section-title" id="talkTitle">What to say to someone</h2>
+      <figure class="script">
+        <figcaption>To a doctor or counsellor</figcaption>
+        <blockquote id="doctorScript"></blockquote>
+        <button class="btn-ghost" id="copyScript" type="button">Copy these words</button>
+      </figure>
+      <figure class="script understand">
+        <figcaption>For someone you trust, if you choose to show them</figcaption>
+        <div id="understand"></div>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="nextCheckTitle">
+      <p class="kicker">07</p><h2 class="section-title" id="nextCheckTitle">Your next check-in</h2>
+      <p class="next-date" id="followDate"></p>
+      <p id="followText"></p>
+    </section>
+
+
+    <div class="sp" id="safetyPlan" hidden>
+      <h2 class="section-title">Your safety plan</h2>
+      <p class="muted">Fill this in while things feel a little calmer, and keep it on your phone. It stays on your device. Nothing here is sent anywhere.</p>
+      <form id="spForm" class="sp-grid"></form>
+      <div class="sp-actions">
+        <button class="btn-primary" id="spDownload" type="button">Save to my device</button>
+        <button class="btn-ghost" id="spPrint" type="button">Print</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">People you can talk to</h2>
+    <div class="resource-row" id="resources"></div>
+
+    <p class="fine" id="notice"></p>
+    <div class="end-actions">
+      <button class="btn-ghost" id="restartBtn" type="button">Start a new check-in</button>
+    </div>
+    </div>
+    <aside class="report-side" aria-label="Tools and contacts">
+      <section class="breath" id="breathCard" aria-labelledby="breathTitle">
+      <div class="breath-stage" aria-hidden="true"><span class="breath-circle"></span></div>
+      <div>
+        <p class="kicker">Take one minute</p>
+        <h2 id="breathTitle" class="breath-label" aria-live="polite">Five slow breaths. About one minute.</h2>
+        <p class="muted small breath-count" aria-live="polite"></p>
+        <button class="btn-primary breath-btn" type="button">Start</button>
+      </div>
+    </section>
+      <div class="side-card">
+        <p class="kicker">Keep this</p>
+    <div class="report-actions">
+      <button class="btn-primary" id="pdfBtn" type="button">Download my report (PDF)</button>
+      <button class="btn-ghost" id="pdfProBtn" type="button">Summary for a doctor (PDF)</button>
+      <button class="btn-ghost" id="wallpaperBtn" type="button">Support card for my phone</button>
+      <p class="muted" id="pdfStatus" role="status"></p>
+    </div>
+      </div>
+      <div class="side-card contacts">
+        <p class="kicker">Talk to someone now</p>
+        <a class="contact" href="tel:14416"><b>14416</b><span>Tele-MANAS, free, 24/7</span></a>
+        <a class="contact" href="tel:112"><b>112</b><span>Emergency</span></a>
+        <a class="contact" href="https://findahelpline.com" target="_blank" rel="noopener noreferrer"><b>findahelpline.com</b><span>Other countries</span></a>
+      </div>
+    </aside>
+    </div>
+  </section>
+</main>
+
+<!-- Help dialog -->
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">You don't have to face this alone</h2>
+  <p>If you're thinking about ending your life or hurting someone, please contact one of these now. They're free and confidential.</p>
+  <div class="resource-row" id="dialogResources"></div>
+  <p class="muted">In immediate danger, call 112 in India or your local emergency number, or go to the nearest emergency department.</p>
+  <form method="dialog"><button class="btn-primary" type="submit">Close</button></form>
+</dialog>
+
+<script src="/static/js/report-visuals.js" defer></script>
+<script src="/static/js/checkin.js" defer></script>
+</body>
+</html>

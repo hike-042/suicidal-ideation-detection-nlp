@@ -43,24 +43,6 @@ def check_dependencies():
     return missing
 
 
-def check_api_keys():
-    """Check if at least one LLM API path is configured."""
-    anthropic_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    openrouter_key = os.environ.get("OPENROUTER_API_KEY", "")
-
-    if openrouter_key:
-        print("OpenRouter API key loaded.")
-    if anthropic_key:
-        print("Anthropic API key loaded.")
-
-    if not anthropic_key and not openrouter_key:
-        print("WARNING: No API key configured.")
-        print("   The app will only work via fallback mode unless you set OPENROUTER_API_KEY or ANTHROPIC_API_KEY.")
-        print()
-
-    return bool(anthropic_key or openrouter_key)
-
-
 def find_free_port(preferred: int) -> int:
     """Return preferred port if free, otherwise scan 8001-8099."""
     import socket
@@ -97,7 +79,6 @@ def main():
         sys.exit(1)
 
     # Check API keys
-    check_api_keys()
 
     # Find a free port
     port = find_free_port(args.port)

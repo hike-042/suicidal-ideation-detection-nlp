@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MindGuard | AI Mental Wellness Risk Analyser</title>
   <meta name="description" content="AI-powered mental wellness risk assessment. Type any text and receive instant analysis, personalised coping strategies, and motivational support." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
   <style>
     /* ================================================================
        DESIGN TOKENS
@@ -641,7 +642,7 @@
       display:flex; align-items:center; justify-content:center;
       font-size:.75rem; font-weight:800; color:var(--indigo);
     }
-    .pipe-content {}
+    .pipe-content { flex:1; }
     .pipe-name { font-size:.9rem; font-weight:700; color:var(--txt-1); margin-bottom:3px; }
     .pipe-desc { font-size:.8rem; color:var(--txt-2); line-height:1.55; }
     .pipe-connector {
@@ -686,6 +687,85 @@
        EMPTY HISTORY
     ================================================================ */
     .empty-msg { font-size:.8rem; color:var(--txt-3); text-align:center; padding:20px 0; }
+
+    /* ================================================================
+       HISTORY TIMESTAMPS
+    ================================================================ */
+    .h-time { font-size:.65rem; color:var(--txt-3); flex-shrink:0; }
+
+    /* ================================================================
+       FEEDBACK BAR
+    ================================================================ */
+    .feedback-bar {
+      display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+      margin-top:18px; padding-top:16px;
+      border-top:1px solid var(--border);
+    }
+    .feedback-label { font-size:.75rem; color:var(--txt-2); margin-right:4px; }
+    .btn-feedback {
+      display:inline-flex; align-items:center; gap:6px;
+      background:none; border:1px solid var(--border);
+      border-radius:var(--r-sm); padding:6px 13px;
+      font-size:.76rem; font-weight:600; color:var(--txt-2);
+      cursor:pointer; font-family:inherit;
+      transition:background .15s, border-color .15s, color .15s;
+    }
+    .btn-feedback:hover { background:rgba(255,255,255,.05); color:var(--txt-1); border-color:rgba(255,255,255,.15); }
+    .btn-feedback.correct  { border-color:rgba(34,197,94,.4); color:var(--green); background:rgba(34,197,94,.07); }
+    .btn-feedback.incorrect{ border-color:rgba(239,68,68,.4); color:var(--high-color); background:rgba(239,68,68,.07); }
+
+    /* Feedback correction form */
+    .feedback-form {
+      margin-top:12px; padding:16px;
+      background:rgba(99,102,241,.05); border:1px solid rgba(99,102,241,.15);
+      border-radius:var(--r-md); animation:fadeUp .25s ease;
+    }
+    .feedback-form-title { font-size:.8rem; font-weight:600; color:var(--txt-1); margin-bottom:10px; }
+    .label-options { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .label-btn {
+      padding:6px 14px; border-radius:20px; border:1px solid var(--border);
+      font-size:.74rem; font-weight:600; color:var(--txt-2);
+      cursor:pointer; font-family:inherit; background:none;
+      transition:all .15s;
+    }
+    .label-btn:hover { border-color:rgba(99,102,241,.4); color:var(--indigo); background:rgba(99,102,241,.08); }
+    .label-btn.selected-high     { border-color:rgba(239,68,68,.4); color:var(--high-color); background:rgba(239,68,68,.1); }
+    .label-btn.selected-moderate { border-color:rgba(245,158,11,.4); color:var(--amber); background:rgba(245,158,11,.1); }
+    .label-btn.selected-low      { border-color:rgba(34,197,94,.4); color:var(--green); background:rgba(34,197,94,.1); }
+    .feedback-comment {
+      width:100%; background:rgba(255,255,255,.03); border:1px solid var(--border);
+      border-radius:var(--r-sm); color:var(--txt-1); font-family:inherit;
+      font-size:.8rem; padding:8px 10px; resize:none; outline:none;
+      transition:border-color .2s;
+    }
+    .feedback-comment:focus { border-color:var(--border-accent); }
+    .feedback-actions { display:flex; gap:8px; margin-top:10px; }
+    .btn-submit-fb {
+      background:linear-gradient(135deg,var(--indigo),var(--violet));
+      color:#fff; border:none; border-radius:var(--r-sm);
+      padding:7px 18px; font-size:.78rem; font-weight:600;
+      cursor:pointer; font-family:inherit;
+      transition:opacity .15s;
+    }
+    .btn-submit-fb:disabled { opacity:.45; cursor:not-allowed; }
+    .btn-cancel-fb {
+      background:none; border:1px solid var(--border); color:var(--txt-2);
+      border-radius:var(--r-sm); padding:7px 14px; font-size:.78rem;
+      cursor:pointer; font-family:inherit;
+    }
+    .feedback-sent {
+      font-size:.8rem; color:var(--green); font-weight:600;
+      display:flex; align-items:center; gap:6px;
+    }
+
+    /* ================================================================
+       ML PREDICTION BADGE
+    ================================================================ */
+    .ml-badge {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(6,182,212,.07); border:1px solid rgba(6,182,212,.18);
+      border-radius:20px; padding:4px 11px; font-size:.7rem; font-weight:600; color:var(--cyan);
+    }
   </style>
 </head>
 <body>
@@ -705,6 +785,7 @@
           <div class="logo-tag">AI Mental Wellness Analyser</div>
         </div>
       </a>
+      <a class="nav-btn" href="/checkin" style="text-decoration:none">Guided check-in</a>
       <button class="nav-btn" onclick="openModal()">How It Works</button>
       <button class="nav-btn" onclick="clearHistory()">Clear History</button>
       <div class="header-pill">
@@ -768,10 +849,7 @@
           ></textarea>
           <div class="input-footer">
             <span class="char-count" id="char-count">0 characters</span>
-            <div class="toggle-wrap">
-              <input type="checkbox" id="ml-fallback-toggle" />
-              <label for="ml-fallback-toggle">Keyword fallback (no API)</label>
-            </div>
+            
             <button class="btn-analyze" id="btn-analyze" onclick="analyzeText()">
               <div class="btn-spinner"></div>
               <span class="btn-ico">
@@ -870,7 +948,7 @@
         <strong>HOME to 741741</strong> · International:
         <a href="https://www.iasp.info/resources/Crisis_Centres/" target="_blank">IASP</a>
       </div>
-      <div class="footer-tag">MindGuard · Powered by Claude AI</div>
+      <div class="footer-tag">Local rules engine · Decision support only, not a diagnosis</div>
     </div>
   </div>
 </footer>
@@ -881,52 +959,37 @@
 <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">How the AI Pipeline Works</div>
+      <div class="modal-title">How the Local Pipeline Works</div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="pipeline-visual">
       <div class="pipe-step">
-        <div class="pipe-num">0</div>
-        <div class="pipe-content">
-          <div class="pipe-name">Cache Check (0 tokens)</div>
-          <div class="pipe-desc">Exact or near-duplicate texts are returned instantly from the LRU cache with zero API cost.</div>
-        </div>
-      </div>
-      <div class="pipe-connector"></div>
-      <div class="pipe-step">
         <div class="pipe-num">1</div>
         <div class="pipe-content">
-          <div class="pipe-name">Keyword Pre-Filter (0 tokens)</div>
-          <div class="pipe-desc">A curated phrase list instantly resolves obvious HIGH/LOW risk cases without any API call.</div>
+          <div class="pipe-name">Normalization</div>
+          <div class="pipe-desc">Hinglish phrases are translated and slang, emoji and merged words are expanded. The original text is kept and checked too.</div>
         </div>
       </div>
       <div class="pipe-connector"></div>
       <div class="pipe-step">
         <div class="pipe-num">2</div>
         <div class="pipe-content">
-          <div class="pipe-name">Unified Haiku Agent | Classify + Explain + Recommend</div>
-          <div class="pipe-desc">One fast Haiku API call performs all three tasks: classification, linguistic analysis, and resource recommendations.</div>
+          <div class="pipe-name">Signal rules + intent grammar</div>
+          <div class="pipe-desc">Weighted signal categories and a speaker + intent + act + target grammar find evidence, with negation, fiction and humor context.</div>
         </div>
       </div>
       <div class="pipe-connector"></div>
       <div class="pipe-step">
         <div class="pipe-num">3</div>
         <div class="pipe-content">
-          <div class="pipe-name">Sonnet Escalation (edge cases only)</div>
-          <div class="pipe-desc">When Haiku confidence falls below 65% or any high-risk class is detected, Sonnet provides a second clinical opinion.</div>
-        </div>
-      </div>
-      <div class="pipe-connector"></div>
-      <div class="pipe-step">
-        <div class="pipe-num">4</div>
-        <div class="pipe-content">
-          <div class="pipe-name">Motivation Agent | Personalised Support</div>
-          <div class="pipe-desc">A dedicated Haiku agent generates empathetic messages, coping strategies, and affirmations tailored to the specific text and risk level.</div>
+          <div class="pipe-name">Decision + evidence</div>
+          <div class="pipe-desc">The most severe supported label is returned with the matched phrases. Runs locally on the server CPU; no text is sent to any AI service.</div>
         </div>
       </div>
     </div>
     <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);font-size:.78rem;color:var(--txt-2)">
       Cost savings vs. 3-call Opus architecture: <strong style="color:var(--green)">~90% per analysis</strong>
+      &nbsp;·&nbsp; Intent certainty scaling &nbsp;·&nbsp; Temporal urgency detection &nbsp;·&nbsp; 5-generation language profiles
     </div>
   </div>
 </div>
@@ -989,7 +1052,7 @@ function riskLabel(lvl) {
   if (lvl === 'HIGH_RISK_SELF_HARM') return 'High Risk - Self Harm';
   if (lvl === 'HIGH_RISK')     return 'High Risk';
   if (lvl === 'MODERATE_RISK') return 'Moderate Risk';
-  return 'Low Risk';
+  return 'No high-risk signal detected';  // never imply the person is safe
 }
 
 function riskEmoji(lvl) {
@@ -1014,7 +1077,7 @@ async function analyzeText() {
   if (!text) { shakeInput(); return; }
   if (state.isLoading) return;
 
-  const useFallback = document.getElementById('ml-fallback-toggle').checked;
+  const useFallback = false;  // single local engine; kept for request compatibility
   setLoading(true);
   showLoadingState();
 
@@ -1068,13 +1131,12 @@ function showLoadingState() {
   resultsEl.innerHTML = `
     <div class="loading-state">
       <div class="loading-ring"></div>
-      <div class="loading-title">Running AI Agent Pipeline</div>
-      <div class="loading-subtitle">Analysing your text through multiple specialised agents…</div>
+      <div class="loading-title">Analysing locally</div>
+      <div class="loading-subtitle">Normalizing text and checking risk signals…</div>
       <div class="pipeline-steps">
         <span class="pipeline-step">🔍 Keyword Filter</span>
-        <span class="pipeline-step">🤖 Haiku Analysis</span>
-        <span class="pipeline-step">🧠 Risk Assessment</span>
-        <span class="pipeline-step">💜 Motivation Agent</span>
+        <span class="pipeline-step">🧠 Signal Rules</span>
+        <span class="pipeline-step">📋 Evidence</span>
       </div>
     </div>`;
 }
@@ -1171,9 +1233,13 @@ function renderResults(data) {
         ${renderClassifierSection(reasoning, expl, data.system_signals || {})}
         ${renderNormalizationSection(data.normalization || {})}
         ${renderSystemSignalsSection(data.system_signals || {})}
+        ${renderMLSection(data.ml_prediction || null)}
         ${renderLinguisticSection(expl)}
         ${renderRecommendationsSection(recs, riskLvl)}
       </div>
+
+      <!-- Feedback bar -->
+      ${renderFeedbackBar(data)}
     </div>
 
     <!-- MOTIVATION CARD -->
@@ -1190,6 +1256,7 @@ function renderResults(data) {
 
 function renderAgentChips(agents, cacheHit) {
   const colorMap = {
+    'normalization_agent': 'cyan',
     'keyword_prefilter':   'green',
     'keyword_heuristic':   'green',
     'unified_haiku':       'cyan',
@@ -1204,6 +1271,7 @@ function renderAgentChips(agents, cacheHit) {
 }
 
 function agentIcon(a) {
+  if (a.includes('normalization'))                      return '🧩';
   if (a.includes('keyword') || a.includes('heuristic')) return '🔍';
   if (a.includes('haiku') && !a.includes('motiv'))      return '🤖';
   if (a.includes('sonnet'))                             return '🧠';
@@ -1293,6 +1361,10 @@ function renderSystemSignalsSection(systemSignals) {
   const score = systemSignals.system_score || 0;
   const level = systemSignals.system_risk_level || 'LOW_RISK';
   const detected = Array.isArray(systemSignals.signals_detected) ? systemSignals.signals_detected : [];
+  const intentCertainty = angles.intent_certainty || 'medium';
+  const temporalUrgency = !!angles.temporal_urgency;
+  const certaintyColor = intentCertainty === 'high' ? 'var(--high-color)' : intentCertainty === 'low' ? 'var(--low-color)' : 'var(--amber)';
+
   const items = [
     ['Harm To Others', angles.harm_to_others_intent],
     ['Explicit Intent', angles.explicit_intent],
@@ -1305,6 +1377,7 @@ function renderSystemSignalsSection(systemSignals) {
     ['Emotional Dysregulation', angles.emotional_dysregulation],
     ['Help Seeking', angles.help_seeking],
     ['Future Orientation', angles.future_orientation],
+    ['Temporal Urgency', temporalUrgency],
   ];
 
   return `
@@ -1323,6 +1396,11 @@ function renderSystemSignalsSection(systemSignals) {
               <span>${escHtml(name)}</span>
               <span style="margin-left:auto;font-size:.72rem;font-weight:600;color:${val ? 'var(--high-color)' : 'var(--txt-3)'}">${val ? 'Present' : 'Absent'}</span>
             </div>`).join('')}
+        </div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="font-size:.72rem;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px">Intent Certainty</div>
+          <span style="font-size:.78rem;font-weight:700;color:${certaintyColor};padding:3px 10px;border-radius:20px;background:${certaintyColor}18;border:1px solid ${certaintyColor}30">${intentCertainty.charAt(0).toUpperCase()+intentCertainty.slice(1)}</span>
+          ${temporalUrgency ? `<span style="font-size:.72rem;font-weight:600;color:var(--orange);padding:3px 10px;border-radius:20px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25)">⏱ Temporal Urgency Detected</span>` : ''}
         </div>
         ${detected.length ? `
           <div style="margin-top:12px">
@@ -1493,6 +1571,136 @@ function renderMotivationCard(motiv, riskLvl) {
 }
 
 /* ================================================================
+   ML PREDICTION SECTION
+================================================================ */
+function renderMLSection(mlPrediction) {
+  if (!mlPrediction) return '';
+  const mlScore = mlPrediction.ml_score ?? 0;
+  const mlLevel = mlPrediction.risk_level || 'LOW_RISK';
+  const mlConf  = Math.round((mlPrediction.confidence || 0) * 100);
+  const probs   = mlPrediction.probabilities || {};
+  const rc      = riskClass(mlLevel);
+
+  const probBars = [
+    ['HIGH_RISK_SELF_HARM', 'high',     probs['HIGH_RISK_SELF_HARM'] || 0],
+    ['MODERATE_RISK',       'moderate', probs['MODERATE_RISK'] || 0],
+    ['LOW_RISK',            'low',      probs['LOW_RISK'] || 0],
+  ];
+
+  return `
+    <div class="collapsible">
+      <div class="coll-header" onclick="toggleColl(this)">
+        <span class="coll-icon">🤖</span>
+        <span class="coll-title">ML Classifier (TF-IDF + Logistic Regression)</span>
+        <span class="ml-badge" style="margin-right:6px">Score ${mlScore}/100</span>
+        <svg class="coll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="coll-body">
+        <div class="action-box"><strong>ML Verdict</strong>${riskLabel(mlLevel)} — confidence ${mlConf}% — score ${mlScore}/100. Weighted 20% in final fusion.</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px">
+          ${probBars.map(([label, cls, prob]) => `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--txt-2);margin-bottom:3px">
+                <span>${label.replace(/_/g,' ')}</span>
+                <span style="font-weight:600">${Math.round(prob*100)}%</span>
+              </div>
+              <div class="bar-wrap"><div class="bar-fill ${cls}" style="width:${prob*100}%"></div></div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ================================================================
+   FEEDBACK BAR
+================================================================ */
+let _currentAnalysisData = null;
+let _selectedLabel = null;
+
+function renderFeedbackBar(data) {
+  _currentAnalysisData = data;
+  _selectedLabel = null;
+  return `
+    <div class="feedback-bar" id="feedback-bar">
+      <span class="feedback-label">Was this result correct?</span>
+      <button class="btn-feedback correct" onclick="markFeedback('correct')">✓ Yes, correct</button>
+      <button class="btn-feedback incorrect" onclick="markFeedback('incorrect')">✗ No, correct it</button>
+    </div>
+    <div id="feedback-form-area"></div>`;
+}
+
+function markFeedback(type) {
+  if (!_currentAnalysisData) return;
+  if (type === 'correct') {
+    document.getElementById('feedback-bar').innerHTML =
+      '<div class="feedback-sent">✓ Thanks for confirming — this helps the system learn.</div>';
+    document.getElementById('feedback-form-area').innerHTML = '';
+    return;
+  }
+  // Show correction form
+  const currentLevel = _currentAnalysisData.classification?.risk_level || 'LOW_RISK';
+  document.getElementById('feedback-form-area').innerHTML = `
+    <div class="feedback-form">
+      <div class="feedback-form-title">What should the correct label be?</div>
+      <div class="label-options">
+        <button class="label-btn" onclick="selectLabel(this,'HIGH_RISK_SELF_HARM')">High Risk – Self Harm</button>
+        <button class="label-btn" onclick="selectLabel(this,'HIGH_RISK_HARM_TO_OTHERS')">High Risk – Harm To Others</button>
+        <button class="label-btn" onclick="selectLabel(this,'MODERATE_RISK')">Moderate Risk</button>
+        <button class="label-btn" onclick="selectLabel(this,'LOW_RISK')">Low Risk</button>
+      </div>
+      <textarea class="feedback-comment" id="fb-comment" rows="2" placeholder="Optional: describe what the system missed (helps improve it faster)…"></textarea>
+      <div class="feedback-actions">
+        <button class="btn-submit-fb" id="btn-submit-fb" onclick="submitFeedback()" disabled>Submit Correction</button>
+        <button class="btn-cancel-fb" onclick="cancelFeedback()">Cancel</button>
+      </div>
+    </div>`;
+}
+
+function selectLabel(btn, label) {
+  _selectedLabel = label;
+  // Clear all selections
+  document.querySelectorAll('.label-btn').forEach(b => {
+    b.className = 'label-btn';
+  });
+  const cls = label.startsWith('HIGH') ? 'selected-high' : label === 'MODERATE_RISK' ? 'selected-moderate' : 'selected-low';
+  btn.classList.add(cls);
+  document.getElementById('btn-submit-fb').disabled = false;
+}
+
+async function submitFeedback() {
+  if (!_selectedLabel || !_currentAnalysisData) return;
+  const comment = document.getElementById('fb-comment')?.value || '';
+  const predictedLabel = _currentAnalysisData.classification?.risk_level || '';
+  const analysisId = _currentAnalysisData.analysis_id || 'unknown';
+  const text = _currentAnalysisData.text || '';
+
+  document.getElementById('btn-submit-fb').disabled = true;
+  document.getElementById('btn-submit-fb').textContent = 'Saving…';
+
+  try {
+    await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        analysis_id: analysisId,
+        correct_label: _selectedLabel,
+        predicted_label: predictedLabel,
+        text: text,
+        user_comment: comment,
+      }),
+    });
+  } catch(_) {}
+
+  document.getElementById('feedback-bar').innerHTML =
+    '<div class="feedback-sent">✓ Correction saved — thank you! This will improve future detections.</div>';
+  document.getElementById('feedback-form-area').innerHTML = '';
+}
+
+function cancelFeedback() {
+  document.getElementById('feedback-form-area').innerHTML = '';
+}
+
+/* ================================================================
    CONFIDENCE RING ANIMATION
 ================================================================ */
 function animateConfRing(conf, rc) {
@@ -1591,14 +1799,15 @@ function renderHistory() {
     return;
   }
   el.innerHTML = hist.slice(0, 10).map(h => {
-    const rc = riskClass(h.risk_level);
-    const dc = dotColor(h.risk_level);
+    const rc  = riskClass(h.risk_level);
+    const dc  = dotColor(h.risk_level);
     const ago = timeAgo(h.ts);
     return `
       <div class="history-item" onclick="reloadHistory(${JSON.stringify(JSON.stringify(h)).slice(1,-1)})">
         <div class="h-dot" style="background:${dc}"></div>
-        <span class="h-text" title="${escHtml(h.text)}">${escHtml(h.text.slice(0,55))}…</span>
+        <span class="h-text" title="${escHtml(h.text)}">${escHtml(h.text.slice(0,45))}…</span>
         <span class="h-score ${rc}">${Math.round(h.risk_score)}</span>
+        <span class="h-time">${ago}</span>
       </div>`;
   }).join('');
 }
@@ -1626,21 +1835,14 @@ function timeAgo(ts) {
 /* ================================================================
    GLOBAL STATS (from server)
 ================================================================ */
-async function fetchGlobalStats() {
-  try {
-    const r = await fetch('/api/stats');
-    if (!r.ok) return;
-    const s = await r.json();
-    const el = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
-    el('stat-total', s.total_analyses || 0);
-    el('stat-high',  s.risk_level_counts?.HIGH_RISK || 0);
-    el('stat-avg-ms', s.average_processing_time_ms ? Math.round(s.average_processing_time_ms)+'ms' : 'N/A');
-    const hr = s.cache?.hit_rate;
-    el('stat-cache', hr != null ? Math.round(hr*100)+'%' : 'N/A');
-  } catch(_) {}
-}
-fetchGlobalStats();
-setInterval(fetchGlobalStats, 30000);
+// Operational stats are admin-only (/dashboard). The public page shows no numbers
+// rather than placeholders that look like live data.
+(function markStatsAdminOnly() {
+  for (const id of ['stat-total', 'stat-high', 'stat-avg-ms', 'stat-cache']) {
+    const e = document.getElementById(id);
+    if (e) { e.textContent = '—'; e.title = 'Available to administrators on /dashboard'; }
+  }
+})();
 
 /* ================================================================
    MODAL

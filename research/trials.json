@@ -1,0 +1,590 @@
+[
+ {
+  "nct": "NCT02468466",
+  "title": "A Community-based Depression Screening Intervention for Middle-aged Suicide",
+  "status": "COMPLETED",
+  "interventions": [
+   "Multi-level suicide prevention programs",
+   "Suicide prevention program as usual"
+  ],
+  "primary_outcomes": [
+   "Change in suicide rates among adults aged 40-64 years between the 4-year pre- and implementation periods."
+  ],
+  "enrollment": 89700,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT02900989",
+  "title": "Validation of the French Version of Ask Suicide-Screening Questions (ASQ) in Adolescents Managed in Pediatric Emergency Unit",
+  "status": "COMPLETED",
+  "interventions": [
+   "Suicide screening"
+  ],
+  "primary_outcomes": [
+   "Proportion of adolescents detected at suicide risk by the French version of Ask Suicide-Screening Questions and by the SIQ or SIQ Junior"
+  ],
+  "enrollment": 200,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT07962864",
+  "title": "Suicide Screening and Safety Planning for Youth in Ethiopian Hospitals",
+  "status": "RECRUITING",
+  "interventions": [
+   "Suicide Screening, Safety Planning, and Referral Package",
+   "Implementation Strategies: Training and Facilitation"
+  ],
+  "primary_outcomes": [
+   "Clinician-Reported Acceptability of the Intervention Package",
+   "Clinician-Reported Feasibility of the Intervention Package",
+   "Clinician Competency in Delivering the Intervention Package"
+  ],
+  "enrollment": 1511,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT05699057",
+  "title": "Tendency to Suicide as a Sequel of Computer Vision Syndrome",
+  "status": "COMPLETED",
+  "interventions": [
+   "Suicide GROUP"
+  ],
+  "primary_outcomes": [
+   "Tendency to suicide",
+   "Depression",
+   "Screen-time"
+  ],
+  "enrollment": 3512,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT02140177",
+  "title": "Ask Suicide-Screening Questions to Everyone in Medical Settings (asQ em): Development of a Suicide Risk Screening Instrument for Adult Medical Inpatients",
+  "status": "COMPLETED",
+  "interventions": [],
+  "primary_outcomes": [
+   "Short measures of suicide risk"
+  ],
+  "enrollment": 740,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT05312437",
+  "title": "Clinical Decision Support to Prevent Suicide",
+  "status": "COMPLETED",
+  "interventions": [
+   "Interruptive Alert, CDS",
+   "Passive Prompt, CDS"
+  ],
+  "primary_outcomes": [
+   "Face-to-face screening by clinician"
+  ],
+  "enrollment": 596,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT04888533",
+  "title": "Efficient, Holistic, Heuristic and Semi-structured Suicide Assessment Tool (EHSSA) - Very Accurate Prediction of Risk.",
+  "status": "COMPLETED",
+  "interventions": [
+   "EHSSA- An Efficient and Holistic/Heuristic Semi-structured Suicide Assessment Tool"
+  ],
+  "primary_outcomes": [
+   "Rate or number of completed or attempted suicide."
+  ],
+  "enrollment": 1505,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT01598519",
+  "title": "School-based Comprehensive Suicide Intervention in Shanghai, China",
+  "status": "UNKNOWN",
+  "interventions": [
+   "suicide intervention"
+  ],
+  "primary_outcomes": [
+   "students' score of mediating factors and suicide behaviors"
+  ],
+  "enrollment": 3000,
+  "has_results": false,
+  "topic": "suicide screening"
+ },
+ {
+  "nct": "NCT01360736",
+  "title": "A Brief Intervention to Reduce Suicide Risk in Military Service Members and Veterans - Study 2 (SAFEMIL)",
+  "status": "COMPLETED",
+  "interventions": [
+   "Safety Planning - Military (SAFE MIL)"
+  ],
+  "primary_outcomes": [
+   "Suicide Ideation",
+   "Acceptability and Initiation of Mental Health Care and Substance Use Treatment",
+   "Suicide-related Coping"
+  ],
+  "enrollment": 102,
+  "has_results": false,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT07783490",
+  "title": "Suicide Safety Planning",
+  "status": "NOT_YET_RECRUITING",
+  "interventions": [
+   "Local Care Continuity",
+   "Centralized Care Navigation"
+  ],
+  "primary_outcomes": [
+   "Suicide attempt",
+   "Receipt of a safety plan",
+   "Treatment initiation/follow-up"
+  ],
+  "enrollment": 176000,
+  "has_results": false,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT07012824",
+  "title": "Couple-Based Crisis Safety Planning",
+  "status": "NOT_YET_RECRUITING",
+  "interventions": [
+   "Crisis Response Planning",
+   "Couples-based Crisis Response Planning"
+  ],
+  "primary_outcomes": [
+   "Acceptability of Intervention Measure (AIM)",
+   "Feasibility Measure of Intervention (FIM)",
+   "Intervention Appropriateness Measure (IAM)",
+   "Suicide Crisis Inventory-2",
+   "Recruitment Engagement"
+  ],
+  "enrollment": 100,
+  "has_results": false,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT02759172",
+  "title": "Suicide Prevention Intervention for At-Risk Individuals in Transition",
+  "status": "COMPLETED",
+  "interventions": [
+   "Safety Planning Intervention"
+  ],
+  "primary_outcomes": [
+   "Suicide Events"
+  ],
+  "enrollment": 800,
+  "has_results": true,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT04230434",
+  "title": "Implementability and Effectiveness of the Safety Planning Intervention for Suicidal Behavior",
+  "status": "COMPLETED",
+  "interventions": [
+   "Safety Plan Intervention"
+  ],
+  "primary_outcomes": [
+   "Feasibility of Safety Plan Implementation"
+  ],
+  "enrollment": 58,
+  "has_results": false,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT05669976",
+  "title": "Suicide Prevention for Sexual and Gender Minority Youth (Randomized Controlled Trial)",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "interventions": [
+   "Safety Planning Intervention with Navigation Services",
+   "Safety Planning Intervention"
+  ],
+  "primary_outcomes": [
+   "Columbia-Suicide Severity Rating Scale (C-SSRS)"
+  ],
+  "enrollment": 170,
+  "has_results": false,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT07469917",
+  "title": "Safety Planning Intervention in Swedish Healthcare: A Multisite Study for Suicide Prevention",
+  "status": "RECRUITING",
+  "interventions": [
+   "Safety Planning Intervention (SPI)"
+  ],
+  "primary_outcomes": [
+   "Monthly rate of emergency visits for suicide attempts"
+  ],
+  "enrollment": 8000,
+  "has_results": false,
+  "topic": "suicide safety planning"
+ },
+ {
+  "nct": "NCT07661901",
+  "title": "Reward Sensitivity Digital Intervention for Suicide Risk",
+  "status": "RECRUITING",
+  "interventions": [
+   "Suicide prevention treatment"
+  ],
+  "primary_outcomes": [
+   "Acceptability of Digital Suicide Prevention Intervention",
+   "Usability of Digital Suicide Prevention Intervention"
+  ],
+  "enrollment": 20,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT05351645",
+  "title": "Digital Narrative Bibliotherapy as a Scalable Intervention for Suicidal Thoughts",
+  "status": "COMPLETED",
+  "interventions": [
+   "Treatment"
+  ],
+  "primary_outcomes": [
+   "Suicidal Thoughts"
+  ],
+  "enrollment": 864,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT07150832",
+  "title": "Efficacy of the I-CARE Digital Health Intervention",
+  "status": "RECRUITING",
+  "interventions": [
+   "Improving Care, Accelerating Recovery & Education (ICARE)"
+  ],
+  "primary_outcomes": [
+   "Depression Anxiety Stress Scales Youth Version (DASS-Y )",
+   "9-item Concise Health Risk Tracking - Self-Report (CHRT-SR9)",
+   "Harkavy-Asnis Suicide Scale (HASS)"
+  ],
+  "enrollment": 173,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT07862803",
+  "title": "Gamified Virtual Reality Exercise for Suicidal Ideation in Older Adults",
+  "status": "COMPLETED",
+  "interventions": [
+   "Gamified VR-Based Exercise Program",
+   "Conventional Exercise Program"
+  ],
+  "primary_outcomes": [
+   "Suicidal Ideation Severity Score"
+  ],
+  "enrollment": 200,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT05045677",
+  "title": "Digital Dialectical Behavioral Therapy (d-DBT) Skills for Acute Suicidality in Psychiatric Inpatients",
+  "status": "COMPLETED",
+  "interventions": [
+   "digital DBT skills intervention",
+   "Standard Care"
+  ],
+  "primary_outcomes": [
+   "Recruitment and retention rates",
+   "Client Satisfaction Questionnaire 8 (CSQ-8)",
+   "User Experience Questionnaire (UXQ)"
+  ],
+  "enrollment": 42,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT07063914",
+  "title": "Stratified-Care School-Based Intervention for Adolescent Suicidal Ideation",
+  "status": "RECRUITING",
+  "interventions": [
+   "Reframe-IT and CARIBOU"
+  ],
+  "primary_outcomes": [
+   "Acceptability of the CARIBOU Program",
+   "Feasibility Recruitment",
+   "Feasibility Attendance to eligibility interviews",
+   "Feasibility Response rates to questionnaires",
+   "Feasibility Session attendance",
+   "Feasibility Attrition",
+   "Implementation Fidelity"
+  ],
+  "enrollment": 60,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT05770388",
+  "title": "App-based Intervention to Promote Mental Health Help-seeking Among University Students",
+  "status": "COMPLETED",
+  "interventions": [
+   "App Take Care of Your Mood",
+   "Reminder messages and counseling"
+  ],
+  "primary_outcomes": [
+   "Response, drop-out and adherence rates",
+   "Acceptance",
+   "User Satisfaction",
+   "User Experience"
+  ],
+  "enrollment": 60,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT06454136",
+  "title": "Pilot Trial of Mobile Technology for Adolescent Suicidality",
+  "status": "ENROLLING_BY_INVITATION",
+  "interventions": [
+   "OTX-207",
+   "Comparator App + Treatment as Usual (TAU)"
+  ],
+  "primary_outcomes": [
+   "Scale for Suicide Ideation (SSI)"
+  ],
+  "enrollment": 228,
+  "has_results": false,
+  "topic": "suicidal ideation digital intervention"
+ },
+ {
+  "nct": "NCT06128239",
+  "title": "Comparing Suicide Prevention Interventions to Guide Follow-up Care: The SPRING Trial",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "interventions": [
+   "Caring Contacts"
+  ],
+  "primary_outcomes": [
+   "Suicidal behavior"
+  ],
+  "enrollment": 854,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT07043764",
+  "title": "Caring Contacts Via Text Message for Suicidal Adolescents After Emergency Department Discharge",
+  "status": "RECRUITING",
+  "interventions": [
+   "Caring Contacts Text Messages"
+  ],
+  "primary_outcomes": [
+   "Columbia-Suicide Severity Rating Scale (C-SSRS) Self-Report Recent"
+  ],
+  "enrollment": 56,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT05294549",
+  "title": "Implementation of Caring Contacts",
+  "status": "COMPLETED",
+  "interventions": [
+   "Caring Contact"
+  ],
+  "primary_outcomes": [
+   "Feedback questionnaire",
+   "Focus group responses",
+   "Hopkins Symptom Checklist-25 (HSCL-25)",
+   "The Entrapment Scale",
+   "Beck Scale for Suicidal Ideation (BSI)"
+  ],
+  "enrollment": 28,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT04456062",
+  "title": "Using Caring Contacts to Reduce Psychiatric Morbidity Following Hospitalization During the COVID-19 Pandemic",
+  "status": "COMPLETED",
+  "interventions": [
+   "Caring Contacts"
+  ],
+  "primary_outcomes": [
+   "Hopkins Symptom Checklist-25 (HSCL-25)"
+  ],
+  "enrollment": 102,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT05579600",
+  "title": "Suicide Prevention for Criminal Legal Involved Managed Care Subscribers",
+  "status": "COMPLETED",
+  "interventions": [
+   "Caring Contacts letters"
+  ],
+  "primary_outcomes": [
+   "Suicide Attempt"
+  ],
+  "enrollment": 45155,
+  "has_results": true,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT02825771",
+  "title": "Caring Contacts: A Strength-based, Suicide Prevention Trial in 4 Native Communities",
+  "status": "UNKNOWN",
+  "interventions": [
+   "Caring Contacts Messages",
+   "Usual Care"
+  ],
+  "primary_outcomes": [
+   "Suicidal Ideation Questionnaire (SIQ)",
+   "Suicide Attempt and Self-Injury Count (SASI-Count)",
+   "Suicide-related hospitalizations"
+  ],
+  "enrollment": 711,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT06136234",
+  "title": "Caring for Vets and Service Members: Caring Contacts for Stressed and Distressed Veterans and Service Members",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "interventions": [
+   "Caring Contacts",
+   "Best Available Resources Alone"
+  ],
+  "primary_outcomes": [
+   "Suicide risk Visual Analog Scales (VAS)",
+   "Suicidal Ideation",
+   "Suicide Cognitions"
+  ],
+  "enrollment": 521,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT04893447",
+  "title": "Suicide Prevention Among Recipients of Care",
+  "status": "COMPLETED",
+  "interventions": [
+   "SPI+",
+   "SP+CC (Caring Contacts)"
+  ],
+  "primary_outcomes": [
+   "Suicidal Ideation & Behavior; measured using the Columbia Suicide Severity Rating Scale (C-SSRS) since-last-contact screener (self-assessment)"
+  ],
+  "enrollment": 1520,
+  "has_results": false,
+  "topic": "caring contacts suicide"
+ },
+ {
+  "nct": "NCT07160465",
+  "title": "Efficacy of a Smartphone Suicide Prevention App",
+  "status": "NOT_YET_RECRUITING",
+  "interventions": [
+   "emma application"
+  ],
+  "primary_outcomes": [
+   "occurrence of a suicidal event"
+  ],
+  "enrollment": 632,
+  "has_results": false,
+  "topic": "suicide prevention app"
+ },
+ {
+  "nct": "NCT05427734",
+  "title": "Drivers of Suicide Mobile App Study",
+  "status": "COMPLETED",
+  "interventions": [
+   "WisePath for Adults",
+   "Active-Control app + electronic wellness resources brochure"
+  ],
+  "primary_outcomes": [
+   "Change in Self-Injurious Thoughts and Behaviors Interview-Revised",
+   "Change in Self-Injurious Thoughts and Behaviors Interview-Revised",
+   "Change in Suicide-Related Coping Scale",
+   "Change in the Patient-Reported Outcome Measurement Information System (PROMIS)"
+  ],
+  "enrollment": 127,
+  "has_results": true,
+  "topic": "suicide prevention app"
+ },
+ {
+  "nct": "NCT04896593",
+  "title": "Mobile Technology for Reducing and Preventing Adolescent Suicide",
+  "status": "COMPLETED",
+  "interventions": [
+   "Smartphone App"
+  ],
+  "primary_outcomes": [
+   "App Usability 1 Week",
+   "App Usability 4 Weeks",
+   "App Usability 8 Weeks",
+   "App Usability 12 Weeks",
+   "App Usability 16 Weeks"
+  ],
+  "enrollment": 22,
+  "has_results": true,
+  "topic": "suicide prevention app"
+ },
+ {
+  "nct": "NCT04446468",
+  "title": "Suicide Prevention Study of VA-BIC in the Veteran Population",
+  "status": "COMPLETED",
+  "interventions": [
+   "PEACE",
+   "Standard Psychiatric Hospital Discharge Care"
+  ],
+  "primary_outcomes": [
+   "Beck Scale for Suicide Ideation (BSS)"
+  ],
+  "enrollment": 92,
+  "has_results": true,
+  "topic": "suicide prevention app"
+ },
+ {
+  "nct": "NCT06378541",
+  "title": "Smartphone App Enhanced Facilitation Among Veterans in a Mental Health Inpatient Setting (Project HOPE)",
+  "status": "RECRUITING",
+  "interventions": [
+   "Virtual Hope Box Enhanced Facilitation",
+   "Enhanced Usual Care"
+  ],
+  "primary_outcomes": [
+   "6 month Suicide Behaviors (measured by the Columbia Suicide Severity Rating Scale [C-SSRS])"
+  ],
+  "enrollment": 928,
+  "has_results": false,
+  "topic": "suicide prevention app"
+ },
+ {
+  "nct": "NCT03473535",
+  "title": "BEACON Suicide Prevention in Men Study",
+  "status": "UNKNOWN",
+  "interventions": [
+   "BEACON + Problem Solving Therapy",
+   "Problem-Solving Therapy"
+  ],
+  "primary_outcomes": [
+   "Change in Measure of Suicidality - 24-Item Beck Scale for Suicidal Ideation (BSS)"
+  ],
+  "enrollment": 100,
+  "has_results": false,
+  "topic": "suicide prevention app"
+ },
+ {
+  "nct": "NCT04054947",
+  "title": "Suicide Prevention in Rural Veterans During High-risk Care Transition Scenarios",
+  "status": "COMPLETED",
+  "interventions": [
+   "Suicide Prevention Program"
+  ],
+  "primary_outcomes": [
+   "The Beck Scale for Suicidal Ideation (BSS)"
+  ],
+  "enrollment": 60,
+  "has_results": true,
+  "topic": "suicide prevention app"
+ }
+]

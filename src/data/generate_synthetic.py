@@ -445,7 +445,7 @@ def generate_dataset(
         writer.writeheader()
         writer.writerows(all_rows)
 
-    print(f"\nSaved {len(all_rows)} rows  →  {output_path}")
+    print(f"\nSaved {len(all_rows)} rows -> {output_path}")
     print_stats(all_rows)
     return all_rows
 
