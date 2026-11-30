@@ -116,7 +116,9 @@ def harm_gate(a: Answers) -> bool:
 
 
 def phq2_positive(a: Answers) -> bool:
-    return _sum(a, ["phq1", "phq2"]) >= 3 or any_ideation_signal(a)
+    # >= 2, not the classic >= 3: PHQ-2 >= 2 then PHQ-9 matches full-PHQ-9 accuracy (Levis et al., JAMA 2020);
+    # the Stage D adaptive lab showed >= 3 missing ~19% of PHQ-9 >= 10 for 0.9 fewer questions (docs/ADAPTIVE_REPORT.md).
+    return _sum(a, ["phq1", "phq2"]) >= 2 or any_ideation_signal(a)
 
 
 def gad2_positive(a: Answers) -> bool:

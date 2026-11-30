@@ -56,7 +56,7 @@ Answered steps are skipped, so a re-ordered plan always continues from where the
 |---|---|
 | Life follow-ups (sleep, home safety, work, money, loss, substances, health) | The matching life area was chosen |
 | PHQ-9 items 1, 2, 9 | Always |
-| PHQ-9 items 3 to 8 | PHQ-2 is 3 or more, or any ideation signal |
+| PHQ-9 items 3 to 8 | PHQ-2 is 2 or more (Levis 2020; see docs/ADAPTIVE_REPORT.md), or any ideation signal |
 | GAD-7 items 3 to 7 | GAD-2 is 3 or more |
 | ASQ 1 to 4 (NIMH, exact wording) | **Always, for everyone.** Not gated by PHQ-2, GAD-2 or any score |
 | ASQ 5 (acuity: "right now?") | Any ASQ 1 to 4 is yes. Yes means crisis |
