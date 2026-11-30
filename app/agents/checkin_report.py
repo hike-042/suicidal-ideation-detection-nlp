@@ -21,8 +21,10 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
+from app.agents import report_visuals as V
+
 C = {k: colors.HexColor(v) for k, v in {
-    "ink": "#24313A", "paper": "#F7F7F3", "blue": "#376A91", "teal": "#397E75", "amber": "#B77925",
+    "ink": "#24313A", "paper": "#F7F4EE", "card": "#FFFDF9", "blue": "#376A91", "teal": "#397E75", "amber": "#B77925",
     "red": "#B64E4E", "grey": "#87939A", "pale": "#E8F0F5", "line": "#DDE3E6", "tealpale": "#E4F0EE",
     "amberpale": "#F7EDDC", "redpale": "#F6E3E3", "bluemid": "#9DB9CE"}.items()}
 BANDS = [colors.HexColor(c) for c in ("#EEF3F6", "#DCE7EF", "#C3D6E4", "#A7C2D7", "#89ABC7")]
@@ -32,13 +34,14 @@ W = A4[0] - 30 * mm
 _b = ParagraphStyle("b", fontName="Helvetica", fontSize=10.5, leading=15.5, textColor=C["ink"])
 S = {
     "kicker": ParagraphStyle("k", _b, fontName="Helvetica-Bold", fontSize=8, leading=11, textColor=C["blue"], spaceAfter=3),
-    "title": ParagraphStyle("t", _b, fontName="Helvetica-Bold", fontSize=24, leading=29, spaceAfter=4),
+    "title": ParagraphStyle("t", _b, fontName="Times-Roman", fontSize=28, leading=32, spaceAfter=4),
     "sub": ParagraphStyle("s", _b, fontSize=11, leading=15, textColor=C["grey"], spaceAfter=12),
-    "h2": ParagraphStyle("h2", _b, fontName="Helvetica-Bold", fontSize=15, leading=19, spaceBefore=12, spaceAfter=6),
+    "h2": ParagraphStyle("h2", _b, fontName="Times-Roman", fontSize=17, leading=21, spaceBefore=12, spaceAfter=6),
+    "num": ParagraphStyle("num", _b, fontName="Times-Italic", fontSize=11, leading=13, textColor=C["grey"], spaceBefore=6),
     "h3": ParagraphStyle("h3", _b, fontName="Helvetica-Bold", fontSize=11, leading=14.5, spaceAfter=3),
     "p": ParagraphStyle("p", _b, spaceAfter=4),
     "small": ParagraphStyle("sm", _b, fontSize=9, leading=12.5, textColor=C["grey"]),
-    "quote": ParagraphStyle("q", _b, fontName="Helvetica-Oblique", fontSize=11, leading=16, textColor=C["ink"]),
+    "quote": ParagraphStyle("q", _b, fontName="Times-Italic", fontSize=12.5, leading=17, textColor=C["ink"]),
     "chip": ParagraphStyle("c", _b, fontName="Helvetica-Bold", fontSize=7.5, leading=10, textColor=C["blue"]),
     "white": ParagraphStyle("w", _b, textColor=colors.white),
     "cell": ParagraphStyle("cell", _b, fontSize=9.5, leading=13),
@@ -52,7 +55,7 @@ def P(text: str, style: str = "p") -> Paragraph:
 
 
 def panel(content: list, bg, border=None, pad: float = 10, width: float = W) -> Table:
-    t = Table([[content]], colWidths=[width])
+    t = Table([[content]], colWidths=[width], cornerRadii=[8, 8, 8, 8])
     style = [("BACKGROUND", (0, 0), (-1, -1), bg), ("LEFTPADDING", (0, 0), (-1, -1), pad + 2),
              ("RIGHTPADDING", (0, 0), (-1, -1), pad), ("TOPPADDING", (0, 0), (-1, -1), pad),
              ("BOTTOMPADDING", (0, 0), (-1, -1), pad), ("VALIGN", (0, 0), (-1, -1), "TOP")]
@@ -141,137 +144,197 @@ def who_chip(who: str) -> Paragraph:
 
 
 # --------------------------------------------------------------------------- pages
+def section(num: str, title: str) -> list:
+    return [P(num, "num"), P(title, "h2")]
+
+
 def page_experience(r: dict) -> list:
-    out = header("Mental health check-in  ·  personal report  ·  " + r["date"],
-                 "Understanding what you've been going through",
-                 "Thank you for taking the time to do this. Talking about hard things isn't easy. You don't need to read "
-                 "everything at once. Start with your next step.")
     pr = r["plan"]["priority"]
+    out = []
     if r["show_safety_first"]:
         out += [panel([P("Your safety comes first", "whiteh"), P(r["urgency_text"], "white"),
-                       P("Tele-MANAS 14416 (India, 24/7)  ·  Emergency 112  ·  findahelpline.com", "white")], C["red"]), Spacer(1, 10)]
-    nxt = [P("YOUR NEXT STEP", "kicker"), P(pr["title"], "h3"), P(pr["step"]), who_chip(pr["who"])]
+                       P("Tele-MANAS 14416 (India, 24/7)  ·  Emergency 112  ·  findahelpline.com", "white")], C["red"]), Spacer(1, 8)]
+    out += [V.hero(W, 205, "Your personal check-in report", "Understanding what you've been going through",
+                   "A clear, compassionate summary of how you've been feeling lately, what might be weighing on you, "
+                   "and what's helping you."), Spacer(1, 10)]
+    leaf = Drawing(34, 34)
+    leaf.add(V.Circle(17, 17, 16, fillColor=C["tealpale"], strokeColor=None))
+    leaf.add(V.icon("leaf", 8, 7, 18, C["teal"]))
+    body = [P("YOUR NEXT STEP", "kicker")]
     if r["urgency"] in ("soon", "today"):
-        nxt.insert(1, P(r["urgency_text"]))
-    out += [panel(nxt, C["pale"], C["blue"]), Spacer(1, 6)]
-    out += [P("What you shared", "h2")] + [P(t) for t in r["reflection"][:4]]
-    if r["heaviest"]:
-        out += [P("What feels heaviest right now", "h2"),
-                P("Based on the areas you chose, not a measure of how severe each one is.", "small"), Spacer(1, 4)]
-        rows = [[P(f"{i}", "h3"), P(x)] for i, x in enumerate(r["heaviest"], 1)]
-        t = Table(rows, colWidths=[10 * mm, W - 10 * mm])
-        t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -2), 0.4, C["line"]), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                               ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                               ("TEXTCOLOR", (0, 0), (0, -1), C["amber"])]))
-        out.append(t)
-    out += [Spacer(1, 10), panel([P("SOMETHING WORTH REMEMBERING", "kicker"), P(r["support"]["remember"])],
-                                 C["tealpale"], C["teal"])]
+        body.append(P(r["urgency_text"], "small"))
+    body += [P(f"{pr['title']}. {pr['step']}", "h3")]
+    card = Table([[leaf, body, P(pr["who"].upper(), "chip")]], colWidths=[14 * mm, W - 52 * mm, 34 * mm],
+                 cornerRadii=[10, 10, 10, 10])
+    card.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), C["card"]), ("BOX", (0, 0), (-1, -1), 0.6, C["line"]),
+                              ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 10),
+                              ("BOTTOMPADDING", (0, 0), (-1, -1), 10), ("LEFTPADDING", (0, 0), (-1, -1), 8)]))
+    out += [card, Spacer(1, 6)]
+    half = (W - 8 * mm) / 2
+    left = section("01", "What feels heaviest right now") + [P("The areas you shared as most challenging.", "small"), Spacer(1, 4),
+                                                            V.ranked_pills(r["heaviest"] or ["Nothing chosen"], half)]
+    right = section("02", "Pressure and support") + [P("What weighs on you, and what is helping.", "small"), Spacer(1, 4),
+                                                     V.flow(r["heaviest"], r["support"]["strengths"], half)]
+    cols = Table([[left, right]], colWidths=[half + 4 * mm, half + 4 * mm])
+    cols.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                              ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm)]))
+    out += [cols, Spacer(1, 8), V.quote_card("Something worth remembering: " + r["support"]["remember"][0].lower()
+                                           + r["support"]["remember"][1:], W)]
     return out
+
+
+BLURBS = {
+    "Mood and how you see yourself": "How often you've felt low, lost interest, or been hard on yourself.",
+    "Sleep, energy and appetite": "How your body has been coping: rest, energy and eating.",
+    "Concentration and movement": "Focus, and feeling slowed down or restless.",
+}
+CLUSTER_ICON = {"Mood and how you see yourself": "self", "Sleep, energy and appetite": "sleep",
+                "Concentration and movement": "energy"}
 
 
 def page_snapshot(r: dict, ins: dict) -> list:
     s = r["snapshot"]
-    out = header("Your emotional health snapshot", "How the past two weeks have felt",
-                 "Screening results, not a diagnosis.")
-    cuts = {g["key"]: g["cuts"] for g in ins["gauges"]}
+    out = [P("How the past two weeks have felt", "title"),
+           P("Your mood, worry and everyday experiences over the last 14 days. Screening results, not a diagnosis.", "sub")]
+    gw = (W - 6 * mm) / 2
+    cells = []
     for g in ins["gauges"]:
-        block = [scale(g["name"], g, cuts[g["key"]])]
-        txt = s["severity_text"].get(g["key"])
-        if txt:
-            block.append(P(txt, "small"))
-        out += [KeepTogether(block + [Spacer(1, 8)])]
-    out += [P(s["explainer"], "small")]
+        txt = s["severity_text"].get(g["key"]) or "You answered the short screen, so the full questionnaire wasn't needed."
+        cells.append([V.gauge(g["name"], g["score"], g["max"], g["band"], g["complete"], gw), Spacer(1, 4), P(txt, "small")])
+    gt = Table([cells], colWidths=[gw + 3 * mm] * 2)
+    gt.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                            ("RIGHTPADDING", (0, 0), (-1, -1), 3 * mm)]))
+    out += [gt, Spacer(1, 2), P("A score sums up your answers; it is not a diagnosis. A lower score does not mean your "
+                                "problems aren't real.", "small")]
     if s["mood_asked"]:
-        out += [P("How often each experience came up", "h2"),
-                P(f"You reported {s['frequent_count']} of {s['mood_asked']} mood experiences on more than half the days.", "p"),
-                P("Mood", "h3"), freq_bars(s["mood"]), Spacer(1, 2), P("Worry", "h3"), freq_bars(s["worry"])]
+        out += section("03", "How often have you experienced these?")
+        out += [P(f"You reported {s['frequent_count']} of {s['mood_asked']} mood experiences on more than half the days.", "small"),
+                Spacer(1, 4)]
+        mt = Table([[V.dot_matrix("Mood (PHQ-9)", s["mood"], gw), V.dot_matrix("Worry (GAD-7)", s["worry"], gw)]],
+                   colWidths=[gw + 3 * mm] * 2)
+        mt.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                                ("RIGHTPADDING", (0, 0), (-1, -1), 3 * mm)]))
+        out.append(mt)
     if s["clusters"]:
-        out += [KeepTogether([P("Patterns within your mood answers", "h2"),
-                              P("Average of related answers (0 = not at all, 3 = nearly every day). An exploratory view, "
-                                "not a validated sub-score.", "small"), Spacer(1, 4), clusters_chart(s["clusters"])])]
+        cw = (W - 8 * mm) / 3
+        cards = [V.pattern_card(c["name"], c["mean"], BLURBS.get(c["name"], ""), cw, CLUSTER_ICON.get(c["name"], "dot"))
+                 for c in s["clusters"]]
+        ct = Table([cards], colWidths=[cw + 4 * mm] * (len(cards) - 1) + [cw])
+        ct.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm),
+                                ("RIGHTPADDING", (-1, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0)]))
+        out += [KeepTogether(section("04", "Key patterns in your answers")
+                             + [P("Exploratory groupings of related answers, not validated sub-scores.", "small"), Spacer(1, 4), ct])]
     return out
+
+
+SUPPORT_DESC = {
+    "Crisis lines, any time": ("Crisis lines", "Immediate, confidential support when you feel overwhelmed.", "phone"),
+    "Someone to listen": ("Someone to listen", "A trusted friend, family member or someone you feel safe with.", "someone"),
+    "Professional support": ("Professional support", "A doctor, counsellor or mental-health professional.", "professional"),
+}
+
+
+def _step_icon(text: str, who: str) -> str:
+    t = text.lower()
+    for keys, ic in ((("doctor", "counsellor", "tele-manas", "professional", "follow-up"), "professional"),
+                     (("message", "someone", "person", "talk", "tell one"), "someone"),
+                     (("sleep", "wake", "caffeine", "screens"), "sleep"), (("walk", "activity", "exercise"), "exercise"),
+                     (("breath", "worry", "calm"), "leaf"), (("write", "plan", "warning", "task"), "calendar"),
+                     (("alcohol", "drink"), "alcohol"), (("anger", "angry"), "anger"), (("money", "rent", "welfare"), "money")):
+        if any(k in t for k in keys):
+            return ic
+    return {"With someone": "someone", "With a professional": "professional"}.get(who, "leaf")
+
+
+def two_up(left, right, gap: float = 4 * mm) -> Table:
+    half = (W - gap) / 2
+    t = Table([[left, right]], colWidths=[half + gap / 2] * 2)
+    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                           ("RIGHTPADDING", (0, 0), (-1, -1), gap / 2)]))
+    return t
 
 
 def page_life(r: dict) -> list:
     sup = r["support"]
-    out = header("Your life and support", "What weighs on you, and what helps",
-                 "Counts describe what you chose. They don't measure how strong each one is.")
-    left = [P(f"PRESSURES  ·  {len(r['heaviest'])}", "kicker")] + dot_list(r["heaviest"], C["amber"], "None chosen")
-    right = [P(f"WHAT HELPS  ·  {len(sup['strengths'])}", "kicker")] + dot_list(sup["strengths"], C["teal"], "Still finding them, and that's okay")
-    t = Table([[left, right]], colWidths=[W / 2 - 3 * mm, W / 2 - 3 * mm], spaceBefore=4)
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, 0), C["amberpale"]), ("BACKGROUND", (1, 0), (1, 0), C["tealpale"]),
-                           ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 12),
-                           ("TOPPADDING", (0, 0), (-1, -1), 10), ("BOTTOMPADDING", (0, 0), (-1, -1), 10)]))
-    out += [t, P("Who could support you", "h2")]
-    rows = [[P(x), P("AVAILABLE", "chip")] for x in sup["available"]] + [[P(x), P("NOT YET FOUND", "chipamber")] for x in sup["gaps"]]
-    st = Table(rows, colWidths=[W - 40 * mm, 40 * mm])
-    st.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -2), 0.4, C["line"]), ("TOPPADDING", (0, 0), (-1, -1), 5),
-                            ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
-    out.append(st)
+    out = [P("Your life and support", "title"),
+           P("A look at the support around you, and what could make it stronger right now.", "sub"),
+           V.band(W, 58), Spacer(1, 4)]
+    out += section("05", "Who could support you")
+    out += [P("Support can come in different forms. Here is what your support network looks like right now.", "small"),
+            Spacer(1, 4)]
+    rows = [(x, True) for x in sup["available"]] + [(x, False) for x in sup["gaps"]]
+    for name, ok in rows:
+        title, desc, ic = SUPPORT_DESC.get(name, (name, "", "someone"))
+        out += [V.support_row(title, desc, ok, W, ic), Spacer(1, 3)]
     if sup["wanted"]:
-        out += [Spacer(1, 4), P("You said you'd like: " + ", ".join(sup["wanted"]) + ".", "small")]
-    out += [P("Your safety and support", "h2"), P(r["safety_note"])]
-    out += [Spacer(1, 8), panel([P("WHAT I WANT SOMEONE TO UNDERSTAND", "kicker"),
-                                 P("A page you can show a person you trust, if you choose to. It leaves out private details.", "small"),
-                                 Spacer(1, 4)] + [P(x, "quote") for x in r["understand"]], C["paper"], C["teal"])]
+        out += [P("You said you'd like: " + ", ".join(sup["wanted"]) + ".", "small")]
+    out += [Spacer(1, 8),
+            panel([P("Your safety and support", "quote"), P(r["safety_note"], "small")], C["tealpale"], C["teal"])]
+    understand = [P("WHAT I WANT SOMEONE TO UNDERSTAND", "kicker"),
+                  P("You choose who sees this. It leaves out private details.", "small"), Spacer(1, 6)]
+    understand += [P(x, "quote") for x in r["understand"]]
+    out += [Spacer(1, 10), panel(understand, C["card"], C["amber"], pad=14)]
     return out
 
 
 def page_plan(r: dict) -> list:
     pl = r["plan"]
     pr = pl["priority"]
-    out = header("Your action plan", "One step at a time",
-                 "You don't need to do everything here. Start with your first priority.")
-    out += [panel([P("YOUR FIRST PRIORITY", "kicker"), P(pr["title"], "h3"), P(pr["step"]), who_chip(pr["who"])],
-                  C["pale"], C["blue"]), Spacer(1, 10)]
-
-    def col(title: str, steps: list[dict]) -> list:
-        body = [P(title.upper(), "kicker")]
-        for s in steps:
-            body += [P(s["text"]), who_chip(s["who"]), Spacer(1, 6)]
-        return body or [P("-", "small")]
-
+    out = [P("Your action plan", "title"),
+           P("A simple, practical plan to help you feel more supported, steady and in control, one step at a time.", "sub")]
+    heroimg = V.Drawing(46 * mm, 30 * mm)
+    V.landscape(heroimg, 0, 0, 46 * mm, 30 * mm)
+    body = [P("YOUR FIRST PRIORITY", "kicker"), P(pr["title"] + ".", "h2"), P(pr["step"], "small"),
+            P(pr["who"].upper(), "chip")]
+    hc = Table([[body, heroimg]], colWidths=[W - 50 * mm, 50 * mm], cornerRadii=[10, 10, 10, 10])
+    hc.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), C["card"]), ("BOX", (0, 0), (-1, -1), 0.6, C["line"]),
+                            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (0, 0), 14),
+                            ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
+    out += [hc, Spacer(1, 10), V.timeline_head(W), Spacer(1, 4)]
     cw = (W - 8 * mm) / 3
-    t = Table([[col("Today", pl["today"] or [{"text": pr["step"], "who": pr["who"]}]), col("This week", pl["this_week"]),
-                col("This month", pl["this_month"])]], colWidths=[cw] * 3)
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBEFORE", (1, 0), (-1, -1), 0.5, C["line"]),
-                           ("LEFTPADDING", (0, 0), (-1, -1), 8), ("RIGHTPADDING", (0, 0), (-1, -1), 8)]))
-    out += [t, Spacer(1, 6), panel([P("WHAT THIS CHECK-IN CAN DO FOR YOU", "kicker"), P("  ·  ".join(pl["service_offers"]) + ".", "small")],
-                                   C["paper"], None, pad=8)]
-    steps = [pr["step"]] + [s["text"] for s in pl["today"] + pl["this_week"]][:2]
-    rows = [["Day", "One small step", "Done"]] + [[str(d), P(steps[(d - 1) % len(steps)], "cell"), tick_box()] for d in range(1, 8)]
-    tr = Table(rows, colWidths=[14 * mm, W - 34 * mm, 20 * mm], repeatRows=1)
-    tr.setStyle(TableStyle([("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, -1), 9),
-                            ("TEXTCOLOR", (0, 0), (-1, 0), C["blue"]), ("LINEBELOW", (0, 0), (-1, -1), 0.4, C["line"]),
-                            ("ALIGN", (2, 0), (2, -1), "CENTER"),
-                            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-                            ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5)]))
-    out += [KeepTogether([P("My seven-day small steps", "h2"),
-                          P("Tick a day only if you want to. Missing a day is not failure.", "small"), Spacer(1, 4), tr])]
+    today = pl["today"] or [{"text": pr["step"], "who": pr["who"]}]
+
+    def column(steps):
+        cells = []
+        for st in steps:
+            cells += [V.step_card(st["text"], st["who"], cw, _step_icon(st["text"], st["who"])), Spacer(1, 4)]
+        return cells
+    t = Table([[column(today), column(pl["this_week"]), column(pl["this_month"])]], colWidths=[cw + 4 * mm] * 2 + [cw])
+    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                           ("RIGHTPADDING", (0, 0), (-1, -1), 4 * mm), ("RIGHTPADDING", (-1, 0), (-1, -1), 0)]))
+    out += [t]
+    import datetime as _dt
+    steps = [pr["step"]] + [x["text"] for x in pl["today"] + pl["this_week"]]
+    steps = list(dict.fromkeys(steps))[:4]
+    out += [KeepTogether(section("06", "My seven-day small steps")
+                         + [P("A simple tracker to build momentum. Tick a circle when you do it.", "small"), Spacer(1, 4),
+                            V.tracker([(x, _step_icon(x, "")) for x in steps], _dt.date.fromisoformat(r["date"]), W), Spacer(1, 6),
+                            panel([P("Missing a day is not failure. Progress is about showing up again.", "quote")],
+                                  C["tealpale"], None, pad=8)])]
+    out += [Spacer(1, 6), P("What this check-in can do for you: " + "; ".join(pl["service_offers"]).lower() + ".", "small")]
     return out
 
 
 def page_next(r: dict, resources: list[dict]) -> list:
+    import datetime as _dt
     fu = r["follow_up"]
-    out = header("Your next chapter", "Keeping this useful after today")
-    out += [panel([P("WHAT TO SAY TO A DOCTOR OR COUNSELLOR", "kicker"), P("“" + r["doctor_script"] + "”", "quote"),
-                   Spacer(1, 3), P("You can read this out, show it, or change the words.", "small")], C["paper"], C["blue"])]
-    out += [P("Your next check-in", "h2"), P((f"Suggested date: {fu['date']}. " if fu["date"] else "") + fu["text"]),
-            P("Changes worth noticing: sleep, energy, interest in things, how often worry takes over, and whether you have "
-              "someone to talk to. On the mood questionnaire, a change of about 5 to 6 points is usually more than "
-              "day-to-day ups and downs. A smaller change can still matter to you.", "small")]
-    out += [P("People you can talk to", "h2")]
-    rt = Table([[P(x["name"]), P(x["contact"], "h3")] for x in resources], colWidths=[W - 55 * mm, 55 * mm])
-    rt.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -2), 0.4, C["line"]), ("TOPPADDING", (0, 0), (-1, -1), 4),
-                            ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
-    out.append(rt)
-    card = Table([[[P("MY SUPPORT CARD", "kicker"),
-                    P("If things get hard: move somewhere safer, contact someone I trust, use my safety plan, "
-                      "or call for help.", "small"),
-                    P("Tele-MANAS  14416   ·   Emergency  112", "h3")]]], colWidths=[88 * mm])
-    card.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, C["grey"], None, (3, 3)), ("LEFTPADDING", (0, 0), (-1, -1), 10),
-                              ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
-    out += [Spacer(1, 12), KeepTogether([P("✂  Cut out and keep in your wallet", "small"), Spacer(1, 3), card])]
+    out = [P("Your next chapter", "title"),
+           P("A few final tools and reminders to keep you supported and moving forward.", "sub")]
+    out += [V.speech_bubble("What to say to a doctor or counsellor", "\u201c" + r["doctor_script"] + "\u201d", W),
+            P("You can read this out, show it, or change the words.", "small"), Spacer(1, 8)]
+    when = _dt.date.fromisoformat(fu["date"]).strftime("%d %b %Y") if fu["date"] else "Support first"
+    out += [V.calendar_tile(when, fu["text"], W), Spacer(1, 4),
+            P("Worth noticing next time: sleep, energy, interest in things, and how often worry takes over. A change of "
+              "about 5 to 6 points on the mood questionnaire is usually more than day-to-day ups and downs.", "small")]
+    out += section("07", "Useful helplines and support")
+    desc = {"Tele-MANAS (India, 24/7, free)": "Free, 24/7 mental health support from trained professionals.",
+            "Emergency (India)": "If you are in immediate danger or need urgent medical help.",
+            "Find a helpline in your country": "Verified helplines in most countries."}
+    for x in resources:
+        if x["name"] in desc:
+            out.append(V.helpline_row(x["name"].split(" (")[0], desc[x["name"]], x["contact"].split(" or ")[0], W,
+                                      "web" if x["href"].startswith("https") else "phone"))
+    out += [Spacer(1, 12), KeepTogether([V.wallet_card(W * 0.82)])]
     return out
 
 
@@ -308,6 +371,16 @@ def page_professional(r: dict) -> list:
 
 def _footer(canvas, doc) -> None:
     canvas.saveState()
+    canvas.setFillColor(C["paper"])
+    canvas.rect(0, 0, A4[0], A4[1], stroke=0, fill=1)
+    canvas.setFont("Helvetica", 7.5)
+    canvas.setFillColor(C["ink"])
+    canvas.drawString(15 * mm, A4[1] - 9 * mm, "YOUR WELLBEING REPORT")
+    canvas.drawRightString(A4[0] - 15 * mm, A4[1] - 9 * mm, getattr(doc, "report_date", ""))
+    canvas.setStrokeColor(C["line"])
+    canvas.setLineWidth(0.5)
+    canvas.line(15 * mm, A4[1] - 11 * mm, A4[0] - 15 * mm, A4[1] - 11 * mm)
+    canvas.line(15 * mm, 13 * mm, A4[0] - 15 * mm, 13 * mm)
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(C["grey"])
     canvas.drawString(15 * mm, 9 * mm, "Screening support tool, not a diagnosis.  In crisis: Tele-MANAS 14416  ·  Emergency 112")
@@ -323,7 +396,9 @@ def build_pdf(result: dict, mode: str = "personal") -> bytes:
         story = (page_experience(r) + [PageBreak()] + page_snapshot(r, result["insights"]) + [PageBreak()]
                  + page_life(r) + [PageBreak()] + page_plan(r) + [PageBreak()] + page_next(r, result["resources"]))
     buf = io.BytesIO()
-    SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=15 * mm, bottomMargin=16 * mm,
+    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=17 * mm,
                       title="My check-in report" if mode != "professional" else "Check-in summary for a professional",
-                      author="Guided check-in").build(story, onFirstPage=_footer, onLaterPages=_footer)
+                      author="Guided check-in")
+    doc.report_date = r["date"]
+    doc.build(story, onFirstPage=_footer, onLaterPages=_footer)
     return buf.getvalue()
