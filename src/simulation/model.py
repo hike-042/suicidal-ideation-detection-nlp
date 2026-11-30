@@ -106,7 +106,7 @@ def evaluate(rows: list[dict], target: str, seed: int) -> dict:
             "threshold": t, "certified": certified, "auc": roc_auc_score(yt, p), "brier": brier_score_loss(yt, p),
             "rule": _rates(yt, rt), "model": _rates(yt, mt), "rule_or_model": _rates(yt, rt | mt),
             "per_agent": dict(per_agent), "top_features": coefs[:12],
-            "export": {"features": feature_names(), "mean": model[0].mean_.tolist(), "scale": model[0].scale_.tolist(),
+            "export": {"trained_on": "synthetic", "simulator": "src/simulation/cohort.py", "features": feature_names(), "mean": model[0].mean_.tolist(), "scale": model[0].scale_.tolist(),
                        "coef": lr.coef_[0].tolist(), "intercept": float(lr.intercept_[0]), "threshold": t}}
 
 
