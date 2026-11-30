@@ -65,27 +65,85 @@
       <div class="resource-row" id="urgentResources"></div>
     </div>
 
-    <p class="eyebrow">Your check-in</p>
+    <p class="eyebrow" id="reportDate">Your check-in</p>
     <h1 id="resultTitle">Here's what I heard.</h1>
-    <div class="reflection" id="reflection"></div>
+    <p class="lede">Thank you for taking the time to do this. Talking about hard things isn't easy. You don't need to read everything at once. Start with your next step.</p>
 
-    <section class="insights" aria-labelledby="insTitle">
-      <h2 class="section-title" id="insTitle">Your check-in at a glance</h2>
-      <ul class="highlights" id="highlights"></ul>
+    <article class="next-step" aria-labelledby="nextTitle">
+      <p class="kicker">Your next step</p>
+      <p class="next-urgency" id="nextUrgency" hidden></p>
+      <h2 id="nextTitle"></h2>
+      <p id="nextStep"></p>
+      <span class="who" id="nextWho"></span>
+    </article>
+
+    <section class="block" aria-labelledby="sharedTitle">
+      <p class="kicker">01</p><h2 class="section-title" id="sharedTitle">What you shared</h2>
+      <div class="reflection" id="reflection"></div>
+      <blockquote class="own-words" id="ownWords" hidden></blockquote>
+    </section>
+
+    <section class="block" id="heaviestBlock" aria-labelledby="heavyTitle">
+      <p class="kicker">02</p><h2 class="section-title" id="heavyTitle">What feels heaviest right now</h2>
+      <p class="muted small">Based on the areas you chose, not a measure of how severe each one is.</p>
+      <ol class="ranked" id="heaviest"></ol>
+    </section>
+
+    <section class="block" aria-labelledby="snapTitle">
+      <p class="kicker">03</p><h2 class="section-title" id="snapTitle">Your emotional health snapshot</h2>
+      <p class="muted small">Screening results, not a diagnosis.</p>
       <div class="gauges" id="gauges"></div>
+      <p class="muted small" id="explainer"></p>
+      <p class="stat" id="freqStat"></p>
       <div class="chart-grid">
         <figure class="chart"><figcaption>Mood: how often, last two weeks</figcaption><div id="moodBars"></div></figure>
         <figure class="chart"><figcaption>Worry: how often, last two weeks</figcaption><div id="worryBars"></div></figure>
       </div>
-      <figure class="chart diagram"><figcaption>Your life right now</figcaption><div id="lifeMap"></div></figure>
-      <div class="report-actions">
-        <button class="btn-primary" id="pdfBtn" type="button">Download PDF report</button>
-        <p class="muted" id="pdfStatus" role="status"></p>
-      </div>
+      <figure class="chart" id="clusterFig" hidden><figcaption>Patterns within your mood answers</figcaption>
+        <div id="clusters"></div><p class="muted small">Average of related answers, 0 to 3. An exploratory view, not a validated sub-score.</p></figure>
     </section>
 
-    <h2 class="section-title">What could help, starting today</h2>
-    <div class="cards" id="plan"></div>
+    <section class="block" aria-labelledby="lifeTitle">
+      <p class="kicker">04</p><h2 class="section-title" id="lifeTitle">What weighs on you, and what helps</h2>
+      <div class="split">
+        <div class="side pressures"><p class="kicker" id="pressCount">Pressures</p><ul id="pressures"></ul></div>
+        <div class="side helps"><p class="kicker" id="helpCount">What helps</p><ul id="helps"></ul></div>
+      </div>
+      <h3 class="sub-title">Who could support you</h3>
+      <ul class="support-list" id="supportList"></ul>
+      <p class="muted small" id="safetyNote"></p>
+    </section>
+
+    <section class="block" aria-labelledby="planTitle">
+      <p class="kicker">05</p><h2 class="section-title" id="planTitle">Your plan, one step at a time</h2>
+      <div class="horizons" id="horizons"></div>
+      <details class="more-ideas"><summary>More ideas that fit what you told me</summary><div class="cards" id="plan"></div></details>
+    </section>
+
+    <section class="block" aria-labelledby="talkTitle">
+      <p class="kicker">06</p><h2 class="section-title" id="talkTitle">What to say to someone</h2>
+      <figure class="script">
+        <figcaption>To a doctor or counsellor</figcaption>
+        <blockquote id="doctorScript"></blockquote>
+        <button class="btn-ghost" id="copyScript" type="button">Copy these words</button>
+      </figure>
+      <figure class="script understand">
+        <figcaption>For someone you trust, if you choose to show them</figcaption>
+        <div id="understand"></div>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="nextCheckTitle">
+      <p class="kicker">07</p><h2 class="section-title" id="nextCheckTitle">Your next check-in</h2>
+      <p class="next-date" id="followDate"></p>
+      <p id="followText"></p>
+    </section>
+
+    <div class="report-actions">
+      <button class="btn-primary" id="pdfBtn" type="button">Download my report (PDF)</button>
+      <button class="btn-ghost" id="pdfProBtn" type="button">Summary for a doctor (PDF)</button>
+      <p class="muted" id="pdfStatus" role="status"></p>
+    </div>
 
     <div class="sp" id="safetyPlan" hidden>
       <h2 class="section-title">Your safety plan</h2>
@@ -96,11 +154,6 @@
         <button class="btn-ghost" id="spPrint" type="button">Print</button>
       </div>
     </div>
-
-    <details class="scores">
-      <summary>About your scores</summary>
-      <div id="scoreBody"></div>
-    </details>
 
     <h2 class="section-title">People you can talk to</h2>
     <div class="resource-row" id="resources"></div>

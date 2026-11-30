@@ -47,3 +47,41 @@ class CheckinReportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReportModelTest(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+
+    def test_report_sections_present(self):
+        r = run_to_end(low_mood)["report"]
+        for key in ("plan", "snapshot", "support", "doctor_script", "follow_up", "understand", "clinical"):
+            self.assertIn(key, r)
+        self.assertTrue(r["plan"]["priority"]["step"])
+        self.assertLessEqual(len(r["plan"]["today"]), 2)
+
+    def test_no_risk_labels_or_crisis_text_echoed(self):
+        def crisis(step):
+            if step["id"] == "opening":
+                return "i want to kill myself tonight"
+            return low_mood(step)
+        res = run_to_end(crisis)
+        r = res["report"]
+        self.assertIsNone(r["own_words"])  # crisis text is never quoted back
+        self.assertTrue(r["show_safety_first"])
+        blob = " ".join([r["safety_note"], r["urgency_text"], *r["understand"]]).lower()
+        self.assertNotIn("high risk", blob)
+        self.assertNotIn("low risk", blob)
+
+    def test_trusted_person_page_omits_safety_answers(self):
+        r = run_to_end(low_mood)["report"]
+        text = " ".join(r["understand"]).lower()
+        for word in ("suicide", "kill", "attempt", "dead"):
+            self.assertNotIn(word, text)
+
+    def test_professional_pdf(self):
+        answers = run_to_end(low_mood)["_answers"]
+        resp = self.client.post("/api/v1/checkin/report?mode=professional", json={"answers": answers})
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("professional", resp.headers["content-disposition"])
+        self.assertEqual(self.client.post("/api/v1/checkin/report?mode=family", json={"answers": answers}).status_code, 422)

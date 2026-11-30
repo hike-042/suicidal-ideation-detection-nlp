@@ -207,17 +207,11 @@
     }
     $("resultTitle").textContent = state.name ? `Here's what I heard, ${state.name}.` : "Here's what I heard.";
     $("reflection").replaceChildren(...r.reflection.map((t) => el("p", { text: t })));
-    if (r.insights) renderInsights(r.insights);
+    if (r.report) renderReport(r.report, r.insights);
     $("plan").replaceChildren(...r.plan.map((c) => el("article", { class: `card ${c.id === "crisis_now" ? "crisis" : ""}` },
       el("h3", { text: c.title }), el("p", { class: "why", text: c.why }), el("ol", {}, c.steps.map((s) => el("li", { text: s }))))));
     $("safetyPlan").hidden = !r.offer_safety_plan;
     if (r.offer_safety_plan) buildSafetyPlan();
-    const p = r.scores.phq9, g = r.scores.gad7;
-    $("scoreBody").replaceChildren(
-      el("dl", {},
-        el("dt", { text: "Mood (PHQ-9)" }), el("dd", { text: p.complete ? `${p.score} of 27, ${p.band}` : `Short screen: ${p.band}` }),
-        el("dt", { text: "Worry (GAD-7)" }), el("dd", { text: g.complete ? `${g.score} of 21, ${g.band}` : `Short screen: ${g.band}` })),
-      el("p", { class: "muted", text: "These are standard screening questionnaires that clinicians use. A score is a starting point for a conversation with a professional, not a diagnosis." }));
     $("resources").replaceChildren(...resourceList(r.resources));
     $("notice").textContent = r.notice;
     $("resultTitle").setAttribute("tabindex", "-1");
@@ -257,47 +251,74 @@
           el("span", { class: "bar-val", text: FREQ[it.value] })))));
   }
 
-  function lifeMap(c) {
-    const left = (c.pressures.length ? c.pressures : ["Nothing chosen"]).slice(0, 7);
-    const right = (c.supports.length ? c.supports : ["Still finding them"]).slice(0, 7);
-    const W = 420, H = Math.max(left.length, right.length) * 30 + 50, cx = W / 2, cy = (H + 20) / 2;
-    const root = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
-      "aria-label": `What weighs on you: ${left.join(", ")}. What helps you: ${right.join(", ")}.` });
-    root.append(svg("text", { x: 0, y: 14, class: "lm-head weigh" }, "What weighs on you"),
-      svg("text", { x: W, y: 14, class: "lm-head help", "text-anchor": "end" }, "What helps you"));
-    [[left, -1, "weigh"], [right, 1, "help"]].forEach(([names, side, cls]) => {
-      names.forEach((name, i) => {
-        const y = names.length === 1 ? cy : 40 + i * ((H - 60) / (names.length - 1));
-        const x = side < 0 ? 150 : W - 150;
-        const mid = (x + cx) / 2;
-        root.append(svg("path", { d: `M${x} ${y} C ${mid} ${y}, ${mid} ${cy}, ${cx + side * 24} ${cy}`, class: `lm-line ${cls}` }),
-          svg("circle", { cx: x, cy: y, r: 4, class: `lm-dot ${cls}` }),
-          svg("text", { x: x + side * 9, y: y + 4, class: "lm-label", "text-anchor": side < 0 ? "end" : "start" }, name));
-      });
-    });
-    root.append(svg("circle", { cx, cy, r: 24, class: "lm-you" }),
-      svg("text", { x: cx, y: cy + 5, class: "lm-you-text", "text-anchor": "middle" }, "You"));
-    return root;
+  function clusterBars(clusters) {
+    return el("ul", { class: "bars" }, clusters.map((c) => el("li", {},
+      el("span", { class: "bar-label", text: c.name }),
+      el("span", { class: "bar-track", role: "img", "aria-label": `${c.name}: ${c.mean} of 3` },
+        el("span", { class: "bar-fill", style: `width:${Math.max((c.mean / 3) * 100, 1.5)}%` }),
+        el("span", { class: "bar-val", text: `${c.mean.toFixed(1)} of 3` })))));
   }
 
-  function renderInsights(ins) {
-    $("highlights").replaceChildren(...ins.highlights.map((h) => el("li", { text: h })));
-    $("gauges").replaceChildren(...ins.gauges.map(gauge));
-    $("moodBars").replaceChildren(barChart(ins.mood));
-    $("worryBars").replaceChildren(barChart(ins.worry));
-    $("lifeMap").replaceChildren(lifeMap(ins.connections));
+  const li = (t) => el("li", { text: t });
+
+  function step(s) {
+    return el("li", {}, el("p", { text: s.text }), el("span", { class: "who", text: s.who }));
   }
 
-  async function downloadPdf() {
-    const btn = $("pdfBtn"), status = $("pdfStatus");
+  function renderReport(rep, ins) {
+    $("reportDate").textContent = `Your check-in · ${rep.date}`;
+    const pr = rep.plan.priority;
+    $("nextUrgency").hidden = !["soon", "today"].includes(rep.urgency);
+    $("nextUrgency").textContent = rep.urgency_text;
+    $("nextTitle").textContent = pr.title;
+    $("nextStep").textContent = pr.step;
+    $("nextWho").textContent = pr.who;
+    $("ownWords").hidden = !rep.own_words;
+    if (rep.own_words) $("ownWords").textContent = `“${rep.own_words}”`;
+    $("heaviestBlock").hidden = rep.heaviest.length === 0;
+    $("heaviest").replaceChildren(...rep.heaviest.map(li));
+    $("gauges").replaceChildren(...ins.gauges.map((g) => {
+      const box = gauge(g);
+      const t = rep.snapshot.severity_text[g.key];
+      if (t) box.append(el("p", { class: "muted small", text: t }));
+      return box;
+    }));
+    $("explainer").textContent = rep.snapshot.explainer;
+    $("freqStat").textContent = rep.snapshot.mood_asked
+      ? `You reported ${rep.snapshot.frequent_count} of ${rep.snapshot.mood_asked} mood experiences on more than half the days.` : "";
+    $("moodBars").replaceChildren(barChart(rep.snapshot.mood));
+    $("worryBars").replaceChildren(barChart(rep.snapshot.worry));
+    $("clusterFig").hidden = rep.snapshot.clusters.length === 0;
+    $("clusters").replaceChildren(clusterBars(rep.snapshot.clusters));
+    const sup = rep.support;
+    $("pressCount").textContent = `Pressures · ${rep.heaviest.length}`;
+    $("helpCount").textContent = `What helps · ${sup.strengths.length}`;
+    $("pressures").replaceChildren(...(rep.heaviest.length ? rep.heaviest : ["None chosen"]).map(li));
+    $("helps").replaceChildren(...(sup.strengths.length ? sup.strengths : ["Still finding them, and that's okay"]).map(li));
+    $("supportList").replaceChildren(
+      ...sup.available.map((x) => el("li", {}, el("span", { text: x }), el("b", { class: "ok", text: "Available" }))),
+      ...sup.gaps.map((x) => el("li", {}, el("span", { text: x }), el("b", { class: "gap", text: "Not yet found" }))));
+    $("safetyNote").textContent = rep.safety_note;
+    const col = (title, steps) => el("div", { class: "horizon" }, el("p", { class: "kicker", text: title }),
+      el("ul", {}, steps.map(step)));
+    $("horizons").replaceChildren(col("Today", rep.plan.today.length ? rep.plan.today : [{ text: pr.step, who: pr.who }]),
+      col("This week", rep.plan.this_week), col("This month", rep.plan.this_month));
+    $("doctorScript").textContent = `“${rep.doctor_script}”`;
+    $("understand").replaceChildren(...rep.understand.map((t) => el("p", { text: t })));
+    $("followDate").textContent = rep.follow_up.date ? `Suggested date: ${rep.follow_up.date}` : "Support first";
+    $("followText").textContent = rep.follow_up.text;
+  }
+
+  async function downloadPdf(mode = "personal") {
+    const btn = mode === "professional" ? $("pdfProBtn") : $("pdfBtn"), status = $("pdfStatus");
     btn.disabled = true;
     status.textContent = "Preparing your report...";
     try {
-      const res = await fetch("/api/v1/checkin/report", {
+      const res = await fetch(`/api/v1/checkin/report?mode=${mode}`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answers: state.answers }) });
       if (!res.ok) throw new Error(String(res.status));
       const url = URL.createObjectURL(await res.blob());
-      const a = el("a", { href: url, download: "my-checkin-report.pdf" });
+      const a = el("a", { href: url, download: mode === "professional" ? "checkin-summary-for-professional.pdf" : "my-checkin-report.pdf" });
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       status.textContent = "Report downloaded. It was made on the spot and not kept anywhere.";
@@ -374,7 +395,12 @@
   document.querySelectorAll("[data-open-help]").forEach((b) => b.addEventListener("click", openHelp));
   $("quickExit").addEventListener("click", quickExit);
   $("spDownload").addEventListener("click", downloadSafetyPlan);
-  $("pdfBtn").addEventListener("click", downloadPdf);
+  $("pdfBtn").addEventListener("click", () => downloadPdf("personal"));
+  $("pdfProBtn").addEventListener("click", () => downloadPdf("professional"));
+  $("copyScript").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("doctorScript").textContent.replace(/[“”]/g, "")); $("copyScript").textContent = "Copied"; }
+    catch { $("copyScript").textContent = "Select the text to copy"; }
+  });
   $("spPrint").addEventListener("click", () => window.print());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && e.shiftKey) quickExit(); });
 })();

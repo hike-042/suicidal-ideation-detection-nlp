@@ -309,6 +309,11 @@ def insights(a: Answers, sc: dict, sf: dict) -> dict:
 FREQ_WORDS = ("not at all", "several days", "more than half the days", "nearly every day")
 
 
+def _report(a: Answers, sc: dict, sf: dict) -> dict:
+    from app.agents.report_model import build_report  # local import: report_model imports from this module
+    return build_report(a, sc, sf, plan(a, sc, sf), reflection(a, sc, sf))
+
+
 def assess(a: Answers) -> dict:
     sc = scores(a)
     sf = safety(a, sc)
@@ -318,6 +323,7 @@ def assess(a: Answers) -> dict:
         "reflection": reflection(a, sc, sf),
         "plan": plan(a, sc, sf),
         "insights": insights(a, sc, sf),
+        "report": _report(a, sc, sf),
         "offer_safety_plan": needs_safety_plan(a) or sf["urgency"] == "now",
         "resources": RESOURCES,
         "answered": len(a),
