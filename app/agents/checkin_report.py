@@ -197,6 +197,9 @@ def page_snapshot(r: dict, ins: dict) -> list:
     cells = []
     for g in ins["gauges"]:
         txt = s["severity_text"].get(g["key"]) or "You answered the short screen, so the full questionnaire wasn't needed."
+        rng = r["deep"]["phq_range"] if g["key"] == "phq9" else None
+        if rng:
+            txt = f"Likely range {rng['low']} to {rng['high']} (measurement error). " + txt
         cells.append([V.gauge(g["name"], g["score"], g["max"], g["band"], g["complete"], gw), Spacer(1, 4), P(txt, "small")])
     gt = Table([cells], colWidths=[gw + 3 * mm] * 2)
     gt.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),

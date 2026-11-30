@@ -353,3 +353,49 @@ table.dots .na { font-style: italic; color: var(--muted); font-size: .78rem; }
 .breath .breath-label { font-size: 1.35rem; margin: 2px 0 4px; }
 .breath-btn { margin-top: 8px; }
 @media (max-width: 420px) { .breath { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+
+/* ---------------------------------------------------------------- report layout: rails on wide screens */
+main:has(#result:not([hidden])) { max-width: 1360px; }
+.report-layout { display: flex; flex-direction: column; }
+.report-main, .report-side { display: contents; }
+.report-nav { display: none; }
+.report-hero { order: 1; } .next-step { order: 2; } .report-side .breath { order: 3; }
+.report-main > :not(.report-hero):not(.next-step) { order: 10; } .report-side > :not(.breath) { order: 20; }
+.side-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; margin-top: 16px; }
+.side-card .report-actions { margin-top: 6px; flex-direction: column; align-items: stretch; }
+.side-card .report-actions button { width: 100%; }
+.contacts .contact { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.contacts .contact:last-child { border-bottom: 0; }
+.contacts .contact b { color: var(--teal); font-size: 1.1rem; } .contacts .contact span { color: var(--muted); font-size: .85rem; text-align: right; }
+.deep-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-bottom: 16px; }
+.meter { margin-bottom: 12px; }
+.meter-head { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; margin-bottom: 4px; }
+.meter-head b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter-track { display: block; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
+.meter-fill { display: block; height: 100%; border-radius: 99px; background: var(--blue); }
+.meter.teal .meter-fill { background: var(--teal); }
+.links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.links li { padding: 10px 14px 10px 38px; border-radius: var(--r-sm); position: relative; background: color-mix(in srgb, var(--line) 25%, transparent); }
+.links li::before { position: absolute; left: 14px; top: 10px; font-weight: 700; }
+.links li.match::before { content: "\2713"; color: var(--teal); }
+.links li.hidden::before { content: "!"; color: var(--amber); }
+.links li.context::before { content: "\2022"; color: var(--muted); }
+.range { font-size: .85rem; color: var(--ink-2); margin: 8px 0 0; }
+@media (min-width: 1100px) {
+  .report-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+  .report-main, .report-side { display: block; }
+  .report-nav { display: block; position: sticky; top: 92px; }
+  .report-side { position: sticky; top: 92px; }
+  .report-side .breath { margin-top: 0; grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .report-side .breath-stage, .report-side .breath-circle { width: 96px; height: 96px; }
+  .nav-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; }
+  .glance { margin: 0 0 14px; display: grid; gap: 2px; }
+  .glance dt { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .glance dd { margin: 0; font-weight: 600; font-size: .92rem; }
+  .toc { list-style: none; padding: 12px 0 0; margin: 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+  .toc a { display: block; padding: 6px 8px; border-radius: 8px; color: var(--ink-2); text-decoration: none; font-size: .88rem; }
+  .toc a:hover, .toc a.active { background: var(--blue-soft); color: var(--blue); }
+}
+html { scroll-padding-top: 96px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

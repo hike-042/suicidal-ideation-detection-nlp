@@ -305,7 +305,42 @@
     $("doctorScript").textContent = `“${rep.doctor_script}”`;
     $("understand").replaceChildren(...rep.understand.map((t) => el("p", { text: t })));
     $("followDate").textContent = rep.follow_up.date ? `Suggested date: ${rep.follow_up.date}` : "Support first";
+    renderDeep(rep, ins);
     $("followText").textContent = rep.follow_up.text;
+  }
+
+  function meter(label, pct, sub, cls = "") {
+    return el("div", { class: `meter ${cls}` },
+      el("div", { class: "meter-head" }, el("span", { text: label }), el("b", { text: sub })),
+      el("span", { class: "meter-track", role: "img", "aria-label": `${label}: ${sub}` },
+        el("span", { class: "meter-fill", style: `width:${Math.max(pct, 1.5)}%` })));
+  }
+
+  function renderDeep(rep, ins) {
+    const d = rep.deep;
+    const box = $("gauges").querySelector(".gauge-svg");
+    if (d.phq_range && box && !box.querySelector(".range")) {
+      box.insertBefore(el("p", { class: "range", text: `Likely range ${d.phq_range.low} to ${d.phq_range.high}, allowing for measurement error (about \u00b1${d.phq_range.plus_minus}).` }),
+        box.querySelector(".band-pill").nextSibling);
+    }
+    $("drivers").replaceChildren(...(d.drivers.length ? d.drivers.map((x) => meter(x.group, x.share, `${x.share}%`))
+      : [el("p", { class: "muted small", text: "Shown when the full PHQ-9 was answered." })]));
+    $("planReasons").replaceChildren(...d.plan_reasons.map((x, i) => meter(x.title, x.relevance, i === 0 ? "top match" : `${x.relevance}`, "teal")));
+    $("links").replaceChildren(...(d.links.length ? d.links.map((x) => el("li", { class: x.kind, text: x.text }))
+      : [el("li", { class: "context", text: "Your life areas and symptom answers didn't point in different directions." })]));
+    const c = d.coverage;
+    const done = [["PHQ-9", c.phq9], ["GAD-7", c.gad7], ["ASQ", c.asq], ["C-SSRS screener", c.cssrs]];
+    $("coverage").textContent = `Based on ${c.answered} answers. Complete: ${done.filter((x) => x[1]).map((x) => x[0]).join(", ") || "short screens only"}.`;
+    // left rail: key numbers and section links
+    const g = ins.gauges;
+    const glance = [["Next step", rep.plan.priority.title], ...g.map((x) => [x.name, x.complete ? `${x.score} of ${x.max}, ${x.band}` : x.band]),
+      ["Next check-in", rep.follow_up.date || "after you get support"]];
+    $("glance").replaceChildren(...glance.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })]));
+    const secs = [...document.querySelectorAll("#result .report-main .section-title")].filter((h) => !h.closest("[hidden]"));
+    $("toc").replaceChildren(...secs.map((h) => {
+      if (!h.id) h.id = `sec-${Math.random().toString(36).slice(2, 8)}`;
+      return el("li", {}, el("a", { href: `#${h.id}`, text: h.textContent }));
+    }));
   }
 
   async function downloadPdf(mode = "personal") {

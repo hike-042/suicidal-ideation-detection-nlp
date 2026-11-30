@@ -149,6 +149,11 @@ def _clinical(a: Answers, sc: dict, sf: dict) -> dict:
     return build(a, sc, sf)
 
 
+def _deep(a: Answers, sc: dict, sf: dict) -> dict:
+    from app.agents.insights_engine import build
+    return build(a, sc, sf)
+
+
 def build_report(a: Answers, sc: dict, sf: dict, cards: list[dict], reflection: list[str], today: date | None = None) -> dict:
     today = today or date.today()
     mood, worry = _items(a, PHQ, _PHQ_SHORT), _items(a, GAD, _GAD_SHORT)
@@ -208,4 +213,5 @@ def build_report(a: Answers, sc: dict, sf: dict, cards: list[dict], reflection: 
         "understand": understand, "doctor_script": doctor_script,
         "follow_up": _follow_up(sc, sf, today),
         "clinical": _clinical(a, sc, sf),
+        "deep": _deep(a, sc, sf),
     }

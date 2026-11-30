@@ -65,6 +65,16 @@
       <div class="resource-row" id="urgentResources"></div>
     </div>
 
+    <div class="report-layout">
+    <nav class="report-nav" aria-label="Report sections">
+      <div class="nav-card">
+        <p class="kicker">At a glance</p>
+        <dl class="glance" id="glance"></dl>
+        <ol class="toc" id="toc"></ol>
+      </div>
+    </nav>
+    <div class="report-main">
+
     <header class="report-hero">
       <div class="hero-art-wrap" id="heroArt"></div>
       <div class="hero-text">
@@ -82,15 +92,6 @@
       <span class="who" id="nextWho"></span>
     </article>
 
-    <section class="breath" id="breathCard" aria-labelledby="breathTitle">
-      <div class="breath-stage" aria-hidden="true"><span class="breath-circle"></span></div>
-      <div>
-        <p class="kicker">Take one minute</p>
-        <h2 id="breathTitle" class="breath-label" aria-live="polite">Five slow breaths. About one minute.</h2>
-        <p class="muted small breath-count" aria-live="polite"></p>
-        <button class="btn-primary breath-btn" type="button">Start</button>
-      </div>
-    </section>
 
     <section class="block" aria-labelledby="sharedTitle">
       <p class="kicker">01</p><h2 class="section-title" id="sharedTitle">What you shared</h2>
@@ -132,6 +133,18 @@
       <details class="more-ideas"><summary>More ideas that fit what you told me</summary><div class="cards" id="plan"></div></details>
     </section>
 
+    <section class="block" aria-labelledby="deepTitle" id="deepBlock">
+      <p class="kicker">Deeper look</p><h2 class="section-title" id="deepTitle">What your answers add up to</h2>
+      <div class="deep-grid">
+        <figure class="chart"><figcaption>What is driving your mood score</figcaption><div id="drivers"></div>
+          <p class="muted small">Share of your PHQ-9 total from each group of questions.</p></figure>
+        <figure class="chart"><figcaption>Why this plan</figcaption><div id="planReasons"></div>
+          <p class="muted small">How strongly each suggestion matched your answers, compared with the top one.</p></figure>
+      </div>
+      <figure class="chart"><figcaption>Connections in what you told us</figcaption><ul class="links" id="links"></ul></figure>
+      <p class="muted small" id="coverage"></p>
+    </section>
+
     <section class="block" aria-labelledby="talkTitle">
       <p class="kicker">06</p><h2 class="section-title" id="talkTitle">What to say to someone</h2>
       <figure class="script">
@@ -151,12 +164,6 @@
       <p id="followText"></p>
     </section>
 
-    <div class="report-actions">
-      <button class="btn-primary" id="pdfBtn" type="button">Download my report (PDF)</button>
-      <button class="btn-ghost" id="pdfProBtn" type="button">Summary for a doctor (PDF)</button>
-      <button class="btn-ghost" id="wallpaperBtn" type="button">Support card for my phone</button>
-      <p class="muted" id="pdfStatus" role="status"></p>
-    </div>
 
     <div class="sp" id="safetyPlan" hidden>
       <h2 class="section-title">Your safety plan</h2>
@@ -174,6 +181,34 @@
     <p class="fine" id="notice"></p>
     <div class="end-actions">
       <button class="btn-ghost" id="restartBtn" type="button">Start a new check-in</button>
+    </div>
+    </div>
+    <aside class="report-side" aria-label="Tools and contacts">
+      <section class="breath" id="breathCard" aria-labelledby="breathTitle">
+      <div class="breath-stage" aria-hidden="true"><span class="breath-circle"></span></div>
+      <div>
+        <p class="kicker">Take one minute</p>
+        <h2 id="breathTitle" class="breath-label" aria-live="polite">Five slow breaths. About one minute.</h2>
+        <p class="muted small breath-count" aria-live="polite"></p>
+        <button class="btn-primary breath-btn" type="button">Start</button>
+      </div>
+    </section>
+      <div class="side-card">
+        <p class="kicker">Keep this</p>
+    <div class="report-actions">
+      <button class="btn-primary" id="pdfBtn" type="button">Download my report (PDF)</button>
+      <button class="btn-ghost" id="pdfProBtn" type="button">Summary for a doctor (PDF)</button>
+      <button class="btn-ghost" id="wallpaperBtn" type="button">Support card for my phone</button>
+      <p class="muted" id="pdfStatus" role="status"></p>
+    </div>
+      </div>
+      <div class="side-card contacts">
+        <p class="kicker">Talk to someone now</p>
+        <a class="contact" href="tel:14416"><b>14416</b><span>Tele-MANAS, free, 24/7</span></a>
+        <a class="contact" href="tel:112"><b>112</b><span>Emergency</span></a>
+        <a class="contact" href="https://findahelpline.com" target="_blank" rel="noopener noreferrer"><b>findahelpline.com</b><span>Other countries</span></a>
+      </div>
+    </aside>
     </div>
   </section>
 </main>
