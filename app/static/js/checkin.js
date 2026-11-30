@@ -5,7 +5,7 @@
   "use strict";
 
   const API = "/api/v1/checkin/next";
-  const AUTO_ADVANCE_MS = 260;
+  const AUTO_ADVANCE_MS = 420;
   const $ = (id) => document.getElementById(id);
 
   const state = { answers: {}, history: [], step: null, name: "", draft: null, busy: false };
@@ -27,6 +27,34 @@
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   };
 
+  // ---------------------------------------------------------------- motion
+  // Calm, interruptible transitions via the Web Animations API. Everything is skipped
+  // when the person prefers reduced motion.
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+  let direction = 1; // 1 forward, -1 back
+
+  function leaveQuestion() {
+    const wrap = $("qWrap");
+    if (reduceMotion() || $("convo").hidden) return Promise.resolve();
+    return wrap.animate(
+      [{ opacity: 1, transform: "none", filter: "blur(0)" },
+        { opacity: 0, transform: `translateY(${-12 * direction}px)`, filter: "blur(4px)" }],
+      { duration: 240, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }).finished.catch(() => {});
+  }
+
+  function enterQuestion(sectionChanged) {
+    const wrap = $("qWrap");
+    wrap.getAnimations().forEach((a) => a.cancel());
+    if (reduceMotion()) return;
+    const parts = [sectionChanged ? $("qSection") : null, $("qPrompt"), $("qHint"),
+      ...$("qInput").querySelectorAll(".opt, textarea")].filter((n) => n && (n.tagName === "TEXTAREA" || n.textContent.trim() !== ""));
+    parts.forEach((node, i) => node.animate(
+      [{ opacity: 0, transform: `translateY(${14 * direction}px)`, filter: "blur(6px)" },
+        { opacity: 1, transform: "none", filter: "blur(0)" }],
+      { duration: 560, delay: 40 + i * 55, easing: EASE_OUT, fill: "backwards" }));
+  }
+
   // ---------------------------------------------------------------- network
   async function advance() {
     if (state.busy) return;
@@ -34,6 +62,7 @@
     $("nextBtn").disabled = true;
     hideError();
     try {
+      const exit = leaveQuestion();
       const res = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -41,6 +70,7 @@
       });
       if (!res.ok) throw new Error(res.status === 429 ? "Too many requests. Please wait a moment." : "Something went wrong on our side.");
       const data = await res.json();
+      await exit;
       setProgress(data.progress);
       if (data.done) renderResult(data.result);
       else renderStep(data.step);
@@ -63,14 +93,14 @@
   function renderStep(step) {
     state.step = step;
     state.draft = state.answers[step.id] ?? null; // prefill when returning via Back
-    show("convo");
+    const sectionChanged = $("qSection").textContent !== step.section;
+    if ($("convo").hidden) show("convo");
     $("qSection").textContent = step.section;
     $("qPrompt").textContent = personalise(step.prompt, step.id);
     $("qHint").textContent = step.hint || "";
     const box = $("qInput");
     box.replaceChildren(buildInput(step));
-    const wrap = $("qWrap");
-    wrap.classList.remove("enter"); void wrap.offsetWidth; wrap.classList.add("enter");
+    enterQuestion(sectionChanged);
     $("backBtn").hidden = state.history.length === 0;
     $("skipBtn").hidden = !(step.optional || step.kind === "text");
     $("nextBtn").hidden = !(step.kind === "text" || step.kind === "multi");
@@ -91,8 +121,9 @@
       return el("div", { class: "opts grid", role: "group", "aria-labelledby": "qPrompt" },
         step.options.map((label) => {
           const b = el("button", { type: "button", class: "opt", "aria-pressed": String(chosen.has(label)) }, el("span", { class: "dot", "aria-hidden": "true" }), el("span", { text: label }));
-          b.addEventListener("click", () => {
+          b.addEventListener("click", (e) => {
             chosen.has(label) ? chosen.delete(label) : chosen.add(label);
+            if (chosen.has(label)) ripple(b, e);
             b.setAttribute("aria-pressed", String(chosen.has(label)));
             state.draft = step.options.filter((o) => chosen.has(o));
           });
@@ -106,9 +137,11 @@
       const value = byIndex ? i : label;
       const b = el("button", { type: "button", class: "opt", role: "radio", "aria-checked": String(state.draft === value), tabindex: "-1" },
         el("span", { class: "dot", "aria-hidden": "true" }), el("span", { text: label }));
-      b.addEventListener("click", () => {
+      b.addEventListener("click", (e) => {
         buttons.forEach((x) => x.setAttribute("aria-checked", "false"));
         b.setAttribute("aria-checked", "true");
+        ripple(b, e);
+        group.classList.add("decided");
         state.draft = value;
         setTimeout(submit, AUTO_ADVANCE_MS);
       });
@@ -125,6 +158,14 @@
     return group;
   }
 
+  function ripple(button, event) {
+    const r = button.getBoundingClientRect();
+    const fromPointer = event && event.clientX;
+    button.style.setProperty("--x", `${fromPointer ? event.clientX - r.left : r.width / 2}px`);
+    button.style.setProperty("--y", `${fromPointer ? event.clientY - r.top : r.height / 2}px`);
+    button.classList.remove("ripple"); void button.offsetWidth; button.classList.add("ripple");
+  }
+
   function submit(skip = false) {
     const step = state.step;
     if (!step || state.busy) return;
@@ -137,12 +178,15 @@
     advance();
   }
 
-  function back() {
+  async function back() {
     const prev = state.history.pop();
-    if (!prev) return;
+    if (!prev || state.busy) return;
     hideError();
+    direction = -1;
+    await leaveQuestion();
     renderStep(prev);
     delete state.answers[prev.id];
+    direction = 1;
   }
 
   // ---------------------------------------------------------------- result
