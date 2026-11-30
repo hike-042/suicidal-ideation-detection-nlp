@@ -19,7 +19,8 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
+from reportlab.platypus import (Flowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
+                                TableStyle)
 
 from app.agents import report_visuals as V
 
@@ -319,6 +320,50 @@ def page_next(r: dict, resources: list[dict]) -> list:
     return out
 
 
+SAFETY_PLAN = [
+    ("My warning signs", "Thoughts, feelings or situations that tell me a hard moment is starting"),
+    ("Things I can do on my own", "To get through a wave: a walk, music, a cold shower"),
+    ("People and places that take my mind off things", "Someone to text, somewhere to go"),
+    ("People I can ask for help", "Names and phone numbers"),
+    ("Professionals and crisis lines", "My doctor or counsellor; Tele-MANAS 14416; emergency 112"),
+    ("Making my space safer", "What I can put away, or ask someone to keep for now"),
+    ("My reason for living", "The one thing that matters most to me right now"),
+]
+
+
+class FillField(Flowable):
+    """A labelled box the person can type into in any PDF reader (AcroForm text field)."""
+
+    def __init__(self, name: str, label: str, hint: str, width: float, height: float = 46):
+        super().__init__()
+        self.name, self.label, self.hint, self.width, self.height = name, label, hint, width, height + 26
+
+    def wrap(self, aw, ah):
+        return self.width, self.height
+
+    def draw(self):
+        c = self.canv
+        c.setFont("Helvetica-Bold", 9.5)
+        c.setFillColor(C["ink"])
+        c.drawString(0, self.height - 10, self.label)
+        c.setFont("Helvetica", 7.5)
+        c.setFillColor(C["grey"])
+        c.drawString(0, self.height - 21, self.hint)
+        c.acroForm.textfield(name=self.name, x=0, y=0, width=self.width, height=self.height - 26,
+                             borderColor=C["line"], fillColor=C["card"], textColor=C["ink"], borderWidth=0.8,
+                             forceBorder=True, fontName="Helvetica", fontSize=10, fieldFlags="multiline",
+                             relative=True, tooltip=self.label)
+
+
+def page_safety_plan() -> list:
+    out = [P("My safety plan", "title"),
+           P("Type into the boxes on your phone or computer, or print and write. Fill it in while things feel a "
+             "little calmer. Keep it where you can find it quickly.", "sub")]
+    for i, (label, hint) in enumerate(SAFETY_PLAN, 1):
+        out += [FillField(f"safety_plan_{i}", f"{i}. {label}", hint, W), Spacer(1, 8)]
+    return out
+
+
 def _grid(rows: list[list], widths: list[float], head: bool = True) -> Table:
     t = Table([[P(str(c), "cell") if not isinstance(c, Paragraph) else c for c in row] for row in rows],
               colWidths=widths, repeatRows=1 if head else 0)
@@ -391,6 +436,8 @@ def build_pdf(result: dict, mode: str = "personal") -> bytes:
     else:
         story = (page_experience(r) + [PageBreak()] + page_snapshot(r, result["insights"]) + [PageBreak()]
                  + page_life(r) + [PageBreak()] + page_plan(r) + [PageBreak()] + page_next(r, result["resources"]))
+        if result.get("offer_safety_plan"):
+            story += [PageBreak()] + page_safety_plan()
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=16 * mm, bottomMargin=17 * mm,
                       title="My check-in report" if mode != "professional" else "Check-in summary for a professional",

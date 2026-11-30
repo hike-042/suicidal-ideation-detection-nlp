@@ -453,7 +453,13 @@ def wallet_card(w: float) -> Drawing:
     d.add(_text(12, h - 30, "My support card", 15, "Times-Italic", C["ink"]))
     _wrap(d, 12, h - 46, "If things get hard: move somewhere safer, call someone I trust, or call one of these numbers.",
           w * 0.42, 7.5, SANS, C["grey"], 9.5)
-    x = w * 0.52
+    from reportlab.graphics.barcode.qr import QrCodeWidget
+    qr = QrCodeWidget("tel:14416", barBorder=0, barWidth=40, barHeight=40)
+    qg = Group(qr)
+    qg.translate(w - 52, 10)
+    d.add(qg)
+    d.add(_text(w - 32, 4, "scan to call", 5.5, SANS, C["grey"], "middle"))
+    x = w * 0.46
     for i, (nm, num, ic) in enumerate((("Tele-MANAS", "14416  ·  free, 24/7", "phone"),
                                        ("Emergency", "112", "phone"), ("findahelpline.com", "other countries", "web"))):
         y = h - 26 - i * 28

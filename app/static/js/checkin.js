@@ -277,8 +277,10 @@
     if (rep.own_words) $("ownWords").textContent = `“${rep.own_words}”`;
     $("heaviestBlock").hidden = rep.heaviest.length === 0;
     $("heaviest").replaceChildren(...rep.heaviest.map(li));
+    if (!$("heroArt").firstChild) $("heroArt").append(ReportViz.hero());
     $("gauges").replaceChildren(...ins.gauges.map((g) => {
-      const box = gauge(g);
+      const box = el("div", { class: "gauge-svg" }, el("p", { class: "kicker", text: g.name }), ReportViz.gauge(g),
+        el("span", { class: "band-pill", text: g.band }));
       const t = rep.snapshot.severity_text[g.key];
       if (t) box.append(el("p", { class: "muted small", text: t }));
       return box;
@@ -286,15 +288,12 @@
     $("explainer").textContent = rep.snapshot.explainer;
     $("freqStat").textContent = rep.snapshot.mood_asked
       ? `You reported ${rep.snapshot.frequent_count} of ${rep.snapshot.mood_asked} mood experiences on more than half the days.` : "";
-    $("moodBars").replaceChildren(barChart(rep.snapshot.mood));
-    $("worryBars").replaceChildren(barChart(rep.snapshot.worry));
+    $("moodBars").replaceChildren(ReportViz.dots(rep.snapshot.mood));
+    $("worryBars").replaceChildren(ReportViz.dots(rep.snapshot.worry));
     $("clusterFig").hidden = rep.snapshot.clusters.length === 0;
     $("clusters").replaceChildren(clusterBars(rep.snapshot.clusters));
     const sup = rep.support;
-    $("pressCount").textContent = `Pressures · ${rep.heaviest.length}`;
-    $("helpCount").textContent = `What helps · ${sup.strengths.length}`;
-    $("pressures").replaceChildren(...(rep.heaviest.length ? rep.heaviest : ["None chosen"]).map(li));
-    $("helps").replaceChildren(...(sup.strengths.length ? sup.strengths : ["None chosen"]).map(li));
+    $("flowFig").replaceChildren(ReportViz.flow(rep.heaviest, sup.strengths));
     $("supportList").replaceChildren(
       ...sup.available.map((x) => el("li", {}, el("span", { text: x }), el("b", { class: "ok", text: "Available" }))),
       ...sup.gaps.map((x) => el("li", {}, el("span", { text: x }), el("b", { class: "gap", text: "Not yet found" }))));
@@ -397,6 +396,10 @@
   $("spDownload").addEventListener("click", downloadSafetyPlan);
   $("pdfBtn").addEventListener("click", () => downloadPdf("personal"));
   $("pdfProBtn").addEventListener("click", () => downloadPdf("professional"));
+  $("wallpaperBtn").addEventListener("click", () => ReportViz.wallpaper().catch(() => {
+    $("pdfStatus").textContent = "Couldn't make the image on this device.";
+  }));
+  ReportViz.breathing($("breathCard"));
   $("copyScript").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("doctorScript").textContent.replace(/[“”]/g, "")); $("copyScript").textContent = "Copied"; }
     catch { $("copyScript").textContent = "Select the text to copy"; }

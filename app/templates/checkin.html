@@ -65,9 +65,14 @@
       <div class="resource-row" id="urgentResources"></div>
     </div>
 
-    <p class="eyebrow" id="reportDate">Your check-in</p>
-    <h1 id="resultTitle">Here's what I heard.</h1>
-    <p class="lede">What you told us, and what to do next.</p>
+    <header class="report-hero">
+      <div class="hero-art-wrap" id="heroArt"></div>
+      <div class="hero-text">
+        <p class="eyebrow" id="reportDate">Your check-in</p>
+        <h1 id="resultTitle">Here's what I heard.</h1>
+        <p class="lede">What you told us, and what to do next.</p>
+      </div>
+    </header>
 
     <article class="next-step" aria-labelledby="nextTitle">
       <p class="kicker">Your next step</p>
@@ -76,6 +81,16 @@
       <p id="nextStep"></p>
       <span class="who" id="nextWho"></span>
     </article>
+
+    <section class="breath" id="breathCard" aria-labelledby="breathTitle">
+      <div class="breath-stage" aria-hidden="true"><span class="breath-circle"></span></div>
+      <div>
+        <p class="kicker">Take one minute</p>
+        <h2 id="breathTitle" class="breath-label" aria-live="polite">Five slow breaths. About one minute.</h2>
+        <p class="muted small breath-count" aria-live="polite"></p>
+        <button class="btn-primary breath-btn" type="button">Start</button>
+      </div>
+    </section>
 
     <section class="block" aria-labelledby="sharedTitle">
       <p class="kicker">01</p><h2 class="section-title" id="sharedTitle">What you shared</h2>
@@ -96,8 +111,8 @@
       <p class="muted small" id="explainer"></p>
       <p class="stat" id="freqStat"></p>
       <div class="chart-grid">
-        <figure class="chart"><figcaption>Mood: how often, last two weeks</figcaption><div id="moodBars"></div></figure>
-        <figure class="chart"><figcaption>Worry: how often, last two weeks</figcaption><div id="worryBars"></div></figure>
+        <figure class="chart"><figcaption>Mood (PHQ-9): how often, last two weeks</figcaption><div id="moodBars"></div></figure>
+        <figure class="chart"><figcaption>Worry (GAD-7): how often, last two weeks</figcaption><div id="worryBars"></div></figure>
       </div>
       <figure class="chart" id="clusterFig" hidden><figcaption>Patterns within your mood answers</figcaption>
         <div id="clusters"></div><p class="muted small">Average of related answers, 0 to 3. An exploratory view, not a validated sub-score.</p></figure>
@@ -105,10 +120,7 @@
 
     <section class="block" aria-labelledby="lifeTitle">
       <p class="kicker">04</p><h2 class="section-title" id="lifeTitle">What weighs on you, and what helps</h2>
-      <div class="split">
-        <div class="side pressures"><p class="kicker" id="pressCount">Pressures</p><ul id="pressures"></ul></div>
-        <div class="side helps"><p class="kicker" id="helpCount">What helps</p><ul id="helps"></ul></div>
-      </div>
+      <figure class="chart flow" id="flowFig"></figure>
       <h3 class="sub-title">Who could support you</h3>
       <ul class="support-list" id="supportList"></ul>
       <p class="muted small" id="safetyNote"></p>
@@ -142,6 +154,7 @@
     <div class="report-actions">
       <button class="btn-primary" id="pdfBtn" type="button">Download my report (PDF)</button>
       <button class="btn-ghost" id="pdfProBtn" type="button">Summary for a doctor (PDF)</button>
+      <button class="btn-ghost" id="wallpaperBtn" type="button">Support card for my phone</button>
       <p class="muted" id="pdfStatus" role="status"></p>
     </div>
 
@@ -174,6 +187,7 @@
   <form method="dialog"><button class="btn-primary" type="submit">Close</button></form>
 </dialog>
 
+<script src="/static/js/report-visuals.js" defer></script>
 <script src="/static/js/checkin.js" defer></script>
 </body>
 </html>

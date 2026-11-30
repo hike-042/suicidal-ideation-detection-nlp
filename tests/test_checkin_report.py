@@ -106,3 +106,16 @@ class NoFillerTest(unittest.TestCase):
         for phrase in FILLER:
             with self.subTest(phrase=phrase):
                 self.assertNotIn(phrase, text)
+
+
+class SafetyPlanPdfTest(unittest.TestCase):
+    def test_fillable_safety_plan_only_when_offered(self):
+        import io
+        from pypdf import PdfReader
+        from app.agents.checkin import turn
+        from app.agents.checkin_report import build_pdf
+        from tests.test_personalised_reports import GRIEF, STUDENT, persona
+        for spec, expect in ((GRIEF, True), (STUDENT, False)):
+            res = run_to_end(persona(spec)); res.pop("_answers")
+            fields = PdfReader(io.BytesIO(build_pdf(res))).get_fields() or {}
+            self.assertEqual(any(k.startswith("safety_plan_") for k in fields), expect)
